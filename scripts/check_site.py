@@ -26,7 +26,7 @@ if dupes: errors.append(f"duplicate ids: {sorted(dupes)}")
 # files referenced from attributes and from script string literals
 refs = set(p.refs) | set(re.findall(r"['\"`](img/[\w.-]+\.(?:jpe?g|png|webp)|js/[\w.-]+\.js)['\"`]", html))
 # names built with the I('name') helper in the page script
-refs |= {f"img/{n}.jpg" for n in re.findall(r"['\"]((?:exp|apt|lux|tharu|lwang|cafe|school|res|pati|misc|th)-[\w-]+)['\"]", html)}
+refs |= {f"img/{n}.jpg" for n in re.findall(r"['\"]((?:exp|apt|lux|tharu|lwang|cafe|school|res|pati|misc|th|mus)-[\w-]+)['\"]", html)}
 missing = sorted(r for r in refs if not (ROOT / r).is_file())
 if missing: errors.append("missing files: " + ", ".join(missing))
 big = [f"{f.relative_to(ROOT)} ({f.stat().st_size//1024} KB)" for f in ROOT.rglob("*") if f.is_file() and f.stat().st_size > 5_000_000]

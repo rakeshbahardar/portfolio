@@ -231,10 +231,13 @@ function startGL(){if(started||!alive)return;let R;try{R=new THREE.WebGLRenderer
    u.base=u.g.position.y;u.k=k});
   /* camera: orbit slightly, frame the stack */
   const ang=Math.PI/4+.28-t*.045,dist=300,cy=top*.42;cam.position.set(Math.cos(ang)*dist,dist*.62+cy,Math.sin(ang)*dist);cam.lookAt(0,cy,0);
-  const half=(82+top*.72)/2,asp=W/H;let vh=Math.max(half,(104/asp));cam.left=-vh*asp*.9;cam.right=vh*asp*1.1;cam.top=vh;cam.bottom=-vh;cam.updateProjectionMatrix();
+  const half=(82+top*.72)/2,asp=W/H;const nar=W<640;let vh=Math.max(half,((nar?94:104)/asp));cam.left=-vh*asp*(nar?1:.9);cam.right=vh*asp*(nar?1:1.1);cam.top=vh;cam.bottom=-vh;cam.updateProjectionMatrix();
+  if(nar){let mn=1e9,mxx=-1e9;for(const x of[-74,63])for(const z of[-48,57])for(const y of[-2,top]){P.set(x,y,z).project(cam);mn=Math.min(mn,P.x);mxx=Math.max(mxx,P.x)}
+   const hw=vh*asp,ext=(mxx-mn)/2;if(ext>.96){vh*=ext/.96}const sh=(mn+mxx)/2*hw;cam.left=-vh*asp+sh;cam.right=vh*asp+sh;cam.top=vh;cam.bottom=-vh;cam.updateProjectionMatrix()}
   R.render(sc,cam);
   /* labels */
   const fs=Math.max(11,Math.min(13,W/90));
+  if(W<640)el.querySelectorAll('.lab3').forEach(d=>d.style.display='none');
   U.forEach(u=>{if(!u.g.visible)return;const [sx,sy]=proj(u.anchor[0],u.base+u.n*FH*.5,u.anchor[1]);u.el.style.transform=`translate(${(sx+14).toFixed(1)}px,${(sy-8).toFixed(1)}px)`;u.el.style.opacity=(cl(u.k*1.6)*(1-comp)).toFixed(2);u.el.style.fontSize=fs+'px'});
   {const a=podium(0).reduce((m,q)=>q[0]-q[1]>m[0]-m[1]?q:m);const [sx,sy]=proj(a[0],FH*.5,a[1]);gl.style.transform=`translate(${(sx+14).toFixed(1)}px,${(sy-8).toFixed(1)}px)`;gl.style.opacity=(cl((t-.4)/.3)*(1-cl((t-.75)/.2))).toFixed(2);gl.style.fontSize=fs+'px'}
   if(!named3&&t>2.9){named3=true;document.getElementById('inm').classList.add('on')}
@@ -395,6 +398,7 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
 .nw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .now .lab{color:inherit;opacity:.6}.now h2{margin:10px 0 18px}.now p{opacity:.78;max-width:56ch;margin:0 0 14px}
 .now .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}.now .btn.lt{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.nowph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 0}.nowph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
 .now ul{list-style:none;padding:0;margin:20px 0 26px;display:flex;flex-wrap:wrap;gap:8px}.now li{font-size:14px;padding:5px 12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:999px}
 .wall{background:color-mix(in srgb,var(--bg) 6%,transparent);border-radius:14px;padding:22px}.wall svg{width:100%;height:auto;display:block}
 .wall figcaption{font-size:13px;opacity:.6;margin-top:10px}
@@ -407,8 +411,9 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
       <h2>Building with earth in Upper Mustang</h2>
       <p>Through the 2026 season I was Site Architect on a rammed earth residence in Upper Mustang — coordinating local craftsmen, contractors and suppliers, preparing BOQs and procurement schedules, and supervising timber, EPS/XPS insulation, RCC and traditional earthen walls at altitude.</p>
       <p>It’s the kind of building I want to do more of: low-carbon, rooted in place, and built to last.</p>
+      <div class="nowph"><img src="img/mus-walls.jpg" alt="Rammed earth walls rising between RCC columns" loading="lazy"><img src="img/mus-ramming.jpg" alt="Craftsmen ramming a wall section" loading="lazy"><img src="img/mus-lifts.jpg" alt="Finished rammed earth lifts" loading="lazy"></div>
       <ul><li>Rammed earth</li><li>Timber</li><li>EPS/XPS insulation</li><li>RCC</li><li>Craftsmen coordination</li></ul>
-      <a class="btn lt" href="https://www.instagram.com/_wandering_architect/">Follow the build on Instagram</a> <a class="btn" href="#writing">Read the article</a>
+      <a class="btn lt" href="#p-mustang">See the site photos</a> <a class="btn" href="https://www.instagram.com/_wandering_architect/">Follow on Instagram</a> <a class="btn" href="#writing">Read the article</a>
     </div>
     <figure class="wall" style="margin:0">
       <svg viewBox="0 0 420 330" role="img" aria-label="Typical wall build-up: timber roof, ring beam, compacted earth lifts with insulation, stone plinth">
@@ -597,6 +602,15 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
 {let g='';for(let y=94,i=0;y<300;y+=17.2,i++)g+=`<rect x="70" y="${y.toFixed(1)}" width="116" height="17.2" fill="currentColor" fill-opacity="${[.32,.22,.4,.26][i%4]}"/>`;const n=document.getElementById('nowLifts');if(n)n.innerHTML=g}
 const I=n=>'img/'+n+'.jpg';
 const DEF=[
+ {id:'mustang',kind:'project',order:0,title:'Rammed Earth Residence',sub:'Private residence — site architecture',badge:'Site work · 2026',cats:['Residential','Earthen'],place:'Upper Mustang, Nepal',area:'',m2:0,tools:'',focus:'Site Architect — coordination, BOQ and procurement, supervision',materials:'Rammed earth, timber, EPS/XPS insulation, RCC',
+  extra:[['Client','Private — details withheld'],['Role','Site Architect'],['Season','2026 construction season']],
+  desc:'A private residence built in rammed earth in Upper Mustang. Through the 2026 season I worked as Site Architect, carrying the design from drawings into construction at altitude: coordinating local craftsmen, contractors and suppliers, preparing BOQs and procurement schedules, and supervising the earthen walls, timber, insulation and RCC work. At the client’s request, the location and owner are kept private.',
+  pts:[],
+  groups:[{name:'On site',imgs:['mus-ramming','mus-formwork','mus-lifts','mus-walls'].map(I),caps:['Ramming a wall section inside braced formwork','Formwork ready for the next lift, with mesh laid on the compacted earth','Finished lifts and the formwork moving on to the next panel','Walls rising between RCC columns, with rebar waiting for the ring beam']}],
+  story:[
+   {h:'Building with earth at altitude',p:'Local soil is mixed, placed into plywood formwork in layers and compacted by hand, lift by lift, until each wall panel reaches its height. The striped texture of the finished walls is the record of every lift.'},
+   {h:'Structure',list:['Rammed earth wall panels on a stone and concrete plinth.','RCC columns between panels, tied together by a ring beam at the top.','Plastic mesh laid between lifts and left projecting, ready to bind with the finish later.']},
+   {h:'My role on site',list:['Coordinated craftsmen, contractors and suppliers through the season.','Prepared quantity estimates, BOQs and procurement schedules.','Supervised timber, EPS/XPS insulation, RCC and earthen wall works.','Ran site inspections and resolved construction issues as they came up.']}]},
  {id:'experience',kind:'project',order:1,title:'Experience Center',sub:'Where entertainment meets commerce',badge:'B.Arch Thesis · 2025',cats:['Commercial','Academic'],place:'Biratnagar, Koshi Province',area:'12,096 m² site · 39,902 m² built-up',m2:12096,tools:'AutoCAD, Revit, Enscape, Photoshop',focus:'Research, programming, design and documentation',
   extra:[['Degree','Bachelor of Architecture'],['Institution','Cosmos College of Management and Technology, Pokhara University'],['Supervisor','Ar. Kailash Suwal'],['Completed','August 2025'],['Site','126 × 96 m, tropical savanna climate'],['Levels','Ground + 12 floors, two basements']],
   desc:'My B.Arch thesis: a commercial building for Biratnagar that brings retail, entertainment and nature together in one urban hub. It rethinks the shopping mall through biophilic design, natural ventilation and daylight, interactive programmes such as AR/VR and gaming zones, and public plazas open to every income group — turning the city’s industrial core into a green civic destination.',
@@ -638,7 +652,7 @@ const DEF=[
    .map((x,i)=>({id:'ph-'+x[0],kind:'photo',order:i+1,title:x[1],type:x[2],imgs:[I(x[0])]}))
 ];
 for(const d of DEF)if(d.groups&&!d.imgs)d.imgs=d.groups.flatMap(g=>g.imgs);
-const CATS=['Commercial','Residential','Interior','Conservation','Practice','Academic'];
+const CATS=['Commercial','Residential','Interior','Earthen','Conservation','Practice','Academic'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okImg=r=>typeof r==='string'&&/^(img\/[\w.-]+|\/_blob\/[\w.-]+)$/.test(r);
