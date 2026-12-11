@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rakesh Bahardar — Architect</title>
+<meta name="description" content="Rakesh Bahardar, architect in Lalitpur, Nepal: architectural and interior design, drawings and municipal approval, 3D visualisation, site supervision, and rammed earth construction.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, precise, generous white space — the work does the talking
+   IDEA: a clean drawing sheet; hairline rules like a title block, images as plates
+   PICTURE: one wide plate of the latest work that changes slowly, then image-led grids
+   COLOUR and TYPE: paper white, graphite ink, one small terracotta mark from his earth work; Instrument Sans
+   LAYOUT: name as a strong headline, wide plate, then Work / Writing / Sketches & Photography / About / Contact */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#111213);--card:light-dark(#ffffff,#18191b);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#6c6b67,#9b9a95);--line:light-dark(#e4e3de,#2a2b2e);--soft:light-dark(#f1f0ec,#1d1e21);--acc:light-dark(#b0502a,#e0805a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lab{font-size:14px;color:var(--mute)}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding-bottom:6vh;cursor:pointer;transition:opacity .5s,visibility .5s}
+.intro.out{opacity:0;visibility:hidden}
+.intro canvas{width:100%;height:100%;display:block}
+.intro .nm{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;text-align:center}
+.intro .nm.on{opacity:1;transform:none}
+.intro .nm b{display:block;font-weight:600;font-size:clamp(24px,4vw,32px)}.intro .nm span{font-size:14px;color:var(--mute)}
+.intro .skip{position:absolute;right:20px;top:16px;font-size:13px;color:var(--mute)}
+.intro{transition:background-color .6s}.intro canvas{transition:opacity .45s}
+.intro.ph2 canvas{opacity:0}
+.intro canvas.gl{position:absolute;inset:0;transition:opacity .45s}
+.lab3{position:absolute;left:0;top:0;font-weight:600;color:#a8322a;white-space:nowrap;pointer-events:none;padding-left:18px;transition:opacity .2s}.lab3::before{content:'';position:absolute;left:0;top:50%;width:12px;height:1px;background:currentColor}
+:root[data-theme=dark] .lab3{color:#ef8c78}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lab3{color:#ef8c78}}
+.lab3.wt{color:var(--ink)}
+.ishot{position:absolute;opacity:0;transition:opacity .4s;pointer-events:none}
+.intro.ph2 .ishot{opacity:1}
+.ishot .im{position:absolute;inset:0;overflow:hidden}
+.ishot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ishot .a{clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.6,0,.2,1) .1s}
+.ishot .b{clip-path:polygon(0 0,0 0,0 0,0 0);transition:clip-path .5s cubic-bezier(.6,0,.2,1) .6s}
+.ishot .c{clip-path:circle(0% at 52% 52%);transition:clip-path .55s cubic-bezier(.6,0,.2,1) 1.1s}
+.intro.ph2 .ishot .a{clip-path:inset(0 0 0 0)}
+.intro.ph2 .ishot .b{clip-path:polygon(0 0,140% 0,100% 140%,0 100%)}
+.intro.ph2 .ishot .c{clip-path:circle(80% at 52% 52%)}
+.isteps{position:absolute;left:0;right:0;top:calc(100% + 12px);display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;font-size:13px;color:var(--mute);transition:opacity .3s}
+.isteps span{display:flex;align-items:center;gap:8px;opacity:.35;transition:opacity .3s,color .3s}
+.isteps span::before{content:"";width:18px;height:1px;background:currentColor}
+.intro.ph2 .isteps span:nth-child(1){opacity:1;transition-delay:.1s}
+.intro.ph2 .isteps span:nth-child(2){opacity:1;transition-delay:.6s}
+.intro.ph2 .isteps span:nth-child(3){opacity:1;color:var(--ink);transition-delay:1.1s}
+.intro.ph3{background-color:transparent}.intro.ph3 .nm,.intro.ph3 .isteps,.intro.ph3 .skip{opacity:0}
+.intro.ph3 .ishot{transition:left .8s cubic-bezier(.65,0,.25,1),top .8s cubic-bezier(.65,0,.25,1),width .8s cubic-bezier(.65,0,.25,1),height .8s cubic-bezier(.65,0,.25,1)}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+</style>
+<div class="intro" id="intro" aria-hidden="true"><span class="skip">Click to skip</span><canvas id="ic"></canvas><div class="ishot" id="ishot"><div class="im a"><img src="img/th-axo-3.jpg" alt=""></div><div class="im b"><img src="img/th-axo-1.jpg" alt=""></div><div class="im c"><img src="img/th-axo-2.jpg" alt=""></div><div class="isteps"><span>Line study</span><span>Massing</span><span>Rendered</span></div></div><div class="nm" id="inm"><b>Rakesh Bahardar</b><span>Architect · Experience Center, B.Arch thesis</span></div></div>
+<script>
+{
+const el=document.getElementById('intro'),cv=document.getElementById('ic'),cx=cv.getContext('2d');
+let alive=true;const done=()=>{if(!alive)return;alive=false;el.remove()};
+el.addEventListener('click',done);setTimeout(done,9000);
+try{if(localStorage.getItem('rb-intro')&&location.hash!=='#intro')done();else localStorage.setItem('rb-intro','1')}catch(e){}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)done();
+const css=getComputedStyle(document.documentElement),dark=matchMedia('(prefers-color-scheme:dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+const C=dark?{top:'#d9d1cc',edge:'#8fcfb7',glass:'rgba(120,200,175,.55)',body:'rgba(90,150,135,.75)',line:'#2c5b4e',plate:'#355a3a',plateS:'#24402a',road:'#3a3b3e',tree:'#4f8a49',tree2:'#3a6c37',guide:'#e0805a',ink:'#ecebe7',mute:'#9b9a95'}
+ :{top:'#f3e9e6',edge:'#a8e2cd',glass:'rgba(150,215,192,.6)',body:'rgba(120,185,165,.7)',line:'#5c9c86',plate:'#5d8c55',plateS:'#456b3f',road:'#55575b',tree:'#6fa55f',tree2:'#4d8044',guide:'#d0693f',ink:'#151515',mute:'#6c6b67'};
+/* plan outline from metaball circles */
+function blob(cs,N=84){const ox=cs.reduce((a,c)=>a+c[0]*c[2],0)/cs.reduce((a,c)=>a+c[2],0),oy=cs.reduce((a,c)=>a+c[1]*c[2],0)/cs.reduce((a,c)=>a+c[2],0);
+ const f=(x,y)=>cs.reduce((a,c)=>a+c[2]*c[2]/((x-c[0])**2+(y-c[1])**2+1e-3),0);const p=[];
+ for(let k=0;k<N;k++){const a=k/N*Math.PI*2,dx=Math.cos(a),dy=Math.sin(a);let r=0;for(let s=2;s<320;s+=2)if(f(ox+dx*s,oy+dy*s)>=1)r=s;p.push([ox+dx*r,oy+dy*r])}return p}
+const scale=(p,s)=>{const mx=p.reduce((a,q)=>a+q[0],0)/p.length,my=p.reduce((a,q)=>a+q[1],0)/p.length;return p.map(q=>[mx+(q[0]-mx)*s,my+(q[1]-my)*s])};
+const U=[],LBL=['1st','2nd','3rd','4th','5th','6th–12th','Roof'],NF=[1,1,1,1,1,7,1];
+for(let i=0;i<5;i++)U.push(blob([[-78+i*3,34,82-i*7],[66,-22,92-i*2],[-10,0,40]]));
+U.push(blob([[52,-8,62],[86,-40,58]]));U.push(blob([[52,-8,68],[86,-40,64]]));
+const units=U.map((p,i)=>({p,n:NF[i],inner:scale(p,.9),lab:LBL[i],t0:.5+i*.2,seed:p.map((_,k)=>((k*9301+i*49297)%233280)/233280)}));
+const trees=[];for(let k=0;k<46;k++){const s=((k*7919)%997)/997,side=k%4,u=-170+s*340,m=165;const pos=side===0?[u,-m]:side===1?[m,u]:side===2?[u,m]:[-m,u];trees.push([pos[0]+(s-.5)*12,pos[1]+((k*31)%7-3)*3,6+s*5])}
+let W,H,S,ox,oy;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const P=(x,y,z)=>[ox+(x-y)*.866*S,oy+(x+y)*.5*S-z*S];
+function poly(pts,z,fill,stroke){cx.beginPath();pts.forEach((q,i)=>{const r=P(q[0],q[1],z);i?cx.lineTo(r[0],r[1]):cx.moveTo(r[0],r[1])});cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=.8;cx.stroke()}}
+function prism(pts,zb,zt,side,top,mull){const n=pts.length;cx.fillStyle=side;
+ for(let k=0;k<n;k++){const a=pts[k],b=pts[(k+1)%n];const nx=b[1]-a[1],ny=-(b[0]-a[0]);if(nx+ny<=0)continue;const A=P(a[0],a[1],zt),B=P(b[0],b[1],zt),Cc=P(b[0],b[1],zb),D=P(a[0],a[1],zb);
+  cx.beginPath();cx.moveTo(...A);cx.lineTo(...B);cx.lineTo(...Cc);cx.lineTo(...D);cx.closePath();cx.fill();
+  if(mull&&k%mull===0){cx.strokeStyle=C.line;cx.globalAlpha*=.5;cx.lineWidth=.6;cx.beginPath();cx.moveTo(...A);cx.lineTo(...D);cx.stroke();cx.globalAlpha/=.5}}
+ cx.beginPath();for(let k=0;k<n;k++){const a=pts[k],b=pts[(k+1)%n];if((b[1]-a[1])-(b[0]-a[0])<=0)continue;const D=P(a[0],a[1],zb),E=P(b[0],b[1],zb);cx.moveTo(...D);cx.lineTo(...E)}cx.strokeStyle=C.line;cx.lineWidth=.8;cx.stroke();
+ if(top)poly(pts,zt,top,C.line)}
+function blobAt(x,y,r,z,fill){cx.beginPath();for(let k=0;k<18;k++){const a=k/18*Math.PI*2,rr=r*(1+.18*Math.sin(a*3+x));const q=P(x+Math.cos(a)*rr,y+Math.sin(a)*rr,z);k?cx.lineTo(...q):cx.moveTo(...q)}cx.closePath();cx.fillStyle=fill;cx.fill()}
+function detail(u,i,z){const zz=z+.2;cx.save();cx.globalAlpha*=.55;poly(scale(u.p,.78),zz,null,C.line);
+ const c=u.p.reduce((a,q)=>[a[0]+q[0]/u.p.length,a[1]+q[1]/u.p.length],[0,0]);
+ cx.beginPath();for(let k=0;k<u.p.length;k+=Math.floor(u.p.length/7)){const q=u.p[k],a=P(c[0]+(q[0]-c[0])*.78,c[1]+(q[1]-c[1])*.78,zz),b=P(c[0]+(q[0]-c[0])*.42,c[1]+(q[1]-c[1])*.42,zz);cx.moveTo(...a);cx.lineTo(...b)}cx.strokeStyle=C.line;cx.lineWidth=.6;cx.stroke();cx.restore();
+ const pk=j=>u.p[Math.floor(u.seed[j]*u.p.length)%u.p.length],pt=(q,f)=>[c[0]+(q[0]-c[0])*f,c[1]+(q[1]-c[1])*f];
+ for(let j=0;j<3;j++){const q=pt(pk(j*5+1),.6);blobAt(q[0],q[1],7+u.seed[j]*5,zz,C.tree)}
+ if(i===2||i===4){const q=pt(pk(11),.55);blobAt(q[0],q[1],16,zz,'#8cc8dc')}
+ if(i===units.length-1){prism([[c[0]-10,c[1]-10],[c[0]+10,c[1]-10],[c[0]+10,c[1]+10],[c[0]-10,c[1]+10]],zz,zz+7,'#b9a48c','#cdb79c',0);blobAt(c[0]-28,c[1]+18,9,zz,C.tree);blobAt(c[0]+26,c[1]-20,8,zz,C.tree)}}
+const cl=x=>Math.max(0,Math.min(1,x)),eo=x=>1-(1-x)**3,eb=x=>{const c=1.5;x=x-1;return 1+(c+1)*x*x*x+c*x*x},eio=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const H1=5,H2=7,GAP=58;let T0=performance.now(),named=false,outed=false;
+const sh=document.getElementById('ishot');
+function place(){const w=Math.min(W*.86,(H*.58)*16/9),h=w*9/16;Object.assign(sh.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:Math.max(16,(H-h)/2-H*.06)+'px'})}
+function phase2(){const ims=[...sh.querySelectorAll('img')];if(!ims.every(i=>i.complete&&i.naturalWidth)){el.classList.add('out');setTimeout(done,550);return}
+ place();requestAnimationFrame(()=>el.classList.add('ph2'));
+ setTimeout(()=>{if(!alive)return;const hi=document.getElementById('heroImg'),r=hi&&hi.getBoundingClientRect();
+  if(!r||r.top>H||r.width<10){el.classList.add('out');setTimeout(done,550);return}
+  el.classList.add('ph3');requestAnimationFrame(()=>Object.assign(sh.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}));
+  setTimeout(()=>{el.classList.add('out');setTimeout(done,450)},850)},1950)}
+function frame(){if(!alive)return;const t=(performance.now()-T0)/1000;cx.clearRect(0,0,W,H);
+ const comp=eio(cl((t-2.3)/.55)),gap=GAP*(1-comp),FH=H1+H2,top=8+13*FH+units.length*gap;let zc=8;
+ S=Math.min(W/720,(H-30)/(400+top));ox=W/2-30*S*(1-comp);oy=H/2+top*S/2;
+ /* site plate */
+ const pa=eo(cl(t/.5));cx.globalAlpha=pa;
+ const sq=[[-185,-185],[185,-185],[185,185],[-185,185]];prism(sq,-10*(1-pa),8-10*(1-pa),C.plateS,C.plate,0);
+ poly([[-185,120],[185,120],[185,150],[-185,150]],8.1,C.road);
+ for(const[x,y,r]of trees){const g=eb(cl((t-.15-((x+y+400)/800)*.35)/.35));if(g<=0)continue;const q=P(x,y,8+r*g);cx.fillStyle=C.tree2;cx.beginPath();cx.ellipse(q[0]+1.5*S,q[1]+2*S,r*S*g,r*.75*S*g,0,0,7);cx.fill();cx.fillStyle=C.tree;cx.beginPath();cx.ellipse(q[0],q[1],r*S*g,r*.75*S*g,0,0,7);cx.fill()}
+ cx.globalAlpha=1;
+ /* guide lines */
+ const ga=cl((t-.35)/.3)*(1-comp);if(ga>0){cx.save();cx.setLineDash([3,4]);cx.strokeStyle=C.guide;cx.globalAlpha=ga*.8;cx.lineWidth=1;
+  for(const[x,y]of[[-60,70],[40,40],[100,-70],[-110,-10]]){const a=P(x,y,8),b=P(x,y,8+(top-8)*cl((t-.35)/.8));cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.stroke()}cx.restore()}
+ /* floors */
+ units.forEach((u,i)=>{const zb=zc;zc+=u.n*FH+gap;const k=cl((t-u.t0)/.45);if(k<=0)return;const z=zb+(1-eb(k))*110;cx.globalAlpha=cl(k*2.2);
+  for(let f=0;f<u.n;f++){const zf=z+f*FH;prism(u.inner,zf,zf+H1,C.body,null,3);prism(u.p,zf+H1,zf+H1+H2,C.glass,f===u.n-1?C.top:null,2)}
+  detail(u,i,z+u.n*FH);
+  /* creepers */
+  const cg=cl((t-2.65-i*.04)/.4);if(cg>0){cx.strokeStyle=C.tree2;cx.lineWidth=1.1*S;cx.beginPath();for(let f=0;f<u.n;f++){const zf=z+f*FH+H1;u.p.forEach((q,j)=>{const n=u.p[(j+1)%u.p.length];if((j+f)%3||(n[1]-q[1])-(n[0]-q[0])<=0)return;const a=P(q[0],q[1],zf),b=P(q[0],q[1],zf-(3+u.seed[j]*7)*cg);cx.moveTo(...a);cx.lineTo(...b)})}cx.stroke()}
+  /* label */
+  const la=cl(k*1.5)*(1-comp);if(u.lab&&la>0){let rx=-1e9,ry=0;for(const q of u.p){const r=P(q[0],q[1],z+u.n*FH);if(r[0]>rx){rx=r[0];ry=r[1]}}
+   const lx=ox+230*S;cx.globalAlpha=la;cx.strokeStyle=C.mute;cx.lineWidth=.7;cx.beginPath();cx.moveTo(rx+4,ry);cx.lineTo(lx-6,ry);cx.stroke();
+   cx.fillStyle=C.ink;cx.font=`500 ${Math.max(11,12*S)}px "Instrument Sans",sans-serif`;cx.textBaseline='middle';cx.fillText(u.lab,lx,ry)}
+  cx.globalAlpha=1});
+ if(!named&&t>2.85){named=true;document.getElementById('inm').classList.add('on')}
+ if(!outed&&t>2.8){outed=true;phase2()}
+ if(t<3.5)requestAnimationFrame(frame)}
+/* ---- 3D exploded axonometric (three.js), legacy canvas above is the fallback ---- */
+let started=false;
+function startLegacy(){if(started||!alive)return;started=true;T0=performance.now();requestAnimationFrame(frame)}
+function startGL(){if(started||!alive)return;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){startLegacy();return}started=true;
+ const T=THREE,cv3=R.domElement;cv3.className='gl';el.insertBefore(cv3,cv);cv.style.visibility='hidden';
+ const dpr=Math.min(2,devicePixelRatio||1);R.setPixelRatio(dpr);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=dark?1.1:.95;
+ const sc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-1000,2000);
+ sc.add(new T.HemisphereLight(0xf4f1ff,0x8a7f70,dark?.55:.75));
+ const sun=new T.DirectionalLight(0xfff3e2,dark?1.0:1.25);sun.position.set(-70,120,110);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110,near:1,far:500});sun.shadow.bias=-.0008;sun.shadow.radius=3;sc.add(sun);
+ const M=(c,o={})=>{const m=new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o));m.color.convertSRGBToLinear();return m};
+ const mSlab=M(0xf2e4e0,{roughness:.7}),mGlass=M(0x6fb3a3,{roughness:.06,metalness:.45,transparent:true,opacity:.6,depthWrite:false}),
+  mBal=M(0x9fe0cc,{roughness:.05,metalness:.3,transparent:true,opacity:.55,depthWrite:false,side:T.DoubleSide}),mWhite=M(0xfafafa,{roughness:.6}),mGlassS=M(0x6fb3a3,{roughness:.06,metalness:.45,transparent:true,opacity:.55,depthWrite:false,side:T.DoubleSide}),
+  mGreen=M(0x5f9a4c),mGreen2=M(0x4a7f3b),mTrunk=M(0x6b5240),mGrass=M(0x739c5c),mRoad=M(0x3d3e42,{roughness:.95}),mPave=M(0xe8dfd3),mWater=M(0x7cc4dd,{roughness:.1,metalness:.1}),mPart=M(0xe6dcd6),mWood=M(0xb58f66);
+ const FH=4.5,SL=.5;
+ const v2=p=>p.map(q=>new T.Vector2(q[0],-q[1]));
+ const shape=(pts,holes=[])=>{const s=new T.Shape(v2(pts));holes.forEach(h=>s.holes.push(new T.Path(v2(h))));return s};
+ const extr=(pts,holes,h,mat,y=0)=>{const g=new T.ExtrudeGeometry(shape(pts,holes),{depth:h,bevelEnabled:false,curveSegments:1});g.rotateX(-Math.PI/2);const m=new T.Mesh(g,mat);m.position.y=y;m.castShadow=m.receiveShadow=mat.transparent?false:true;return m};
+ const circle=(x,y,r,n=40)=>Array.from({length:n},(_,k)=>[x+Math.cos(k/n*6.2832)*r,y+Math.sin(k/n*6.2832)*r]);
+ function ribbon(pts,y0,h,mat){const pos=[];const n=pts.length;for(let k=0;k<n;k++){const a=pts[k],b=pts[(k+1)%n];pos.push(a[0],y0,a[1],b[0],y0,b[1],b[0],y0+h,b[1],a[0],y0,a[1],b[0],y0+h,b[1],a[0],y0+h,a[1])}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();return new T.Mesh(g,mat)}
+ function rail(pts,y,col=0xffffff){const g=new T.BufferGeometry().setFromPoints(pts.map(q=>new T.Vector3(q[0],y,q[1])));return new T.LineLoop(g,new T.LineBasicMaterial({color:col}))}
+ const box=new T.BoxGeometry(1,1,1),sph=new T.IcosahedronGeometry(1,1),cyl=new T.CylinderGeometry(1,1,1,10);
+ const m4=new T.Matrix4(),q4=new T.Quaternion(),v3=new T.Vector3(),s3=new T.Vector3(),Y=new T.Vector3(0,1,0);
+ function inst(geo,mat,list,shadow=true){const im=new T.InstancedMesh(geo,mat,list.length);list.forEach((L,i)=>{q4.setFromAxisAngle(Y,L[6]||0);m4.compose(v3.set(L[0],L[1],L[2]),q4,s3.set(L[3],L[4],L[5]));im.setMatrixAt(i,m4)});im.castShadow=shadow;im.receiveShadow=true;return im}
+ const sc2=(p,s,c)=>{c=c||p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);return p.map(q=>[c[0]+(q[0]-c[0])*s,c[1]+(q[1]-c[1])*s])};
+ const rnd=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+ const front=(a,b)=>(b[1]-a[1])-(b[0]-a[0])>0;
+ /* plan: podium = two lobes around a central atrium, tower on the east lobe */
+ const HOLE=circle(-3,2,10,36);
+ const podium=k=>blob([[-30+k*1.5,8,30-k*2.6],[24,-6,31-k*.6],[-2,24,15-k],[6,-26,17-k*.8]],96);
+ const towerP=blob([[24,-8,16],[31,-17,13]],64),roofP=blob([[24,-8,17],[31,-17,14]],64);
+ /* floor builders */
+ function podiumFloor(i,pts){const g=new T.Group();const hole=sc2(HOLE,1,[-3,2]);
+  g.add(extr(pts,[hole],SL,mSlab));
+  const inner=sc2(pts,.9),ih=sc2(HOLE,1.14,[-3,2]);g.add(ribbon(inner,SL,FH-SL,mGlassS));g.add(ribbon(ih,SL,FH-SL,mGlassS));
+  const bal=ribbon(pts,SL,1.1,mBal);g.add(bal);g.add(rail(pts,SL+1.1));g.add(rail(inner,FH-.02,0xdfe9e5));
+  const mul=[],part=[],pl=[],cr=[];
+  inner.forEach((q,k)=>{if(k%3===0)mul.push([q[0],SL+(FH-SL)/2,q[1],.18,FH-SL,.18])});
+  ih.forEach((q,k)=>{if(k%4===0)mul.push([q[0],SL+(FH-SL)/2,q[1],.18,FH-SL,.18])});
+  const c=[-3,2];for(let k=0;k<inner.length;k+=7){const a=inner[k],dx=a[0]-c[0],dy=a[1]-c[1],L=Math.hypot(dx,dy),r0=10*1.25;const len=L*.93-r0;if(len<3)continue;const ux=dx/L,uy=dy/L,mx=c[0]+ux*(r0+len/2),my=c[1]+uy*(r0+len/2);part.push([mx,SL+1.4,my,len,2.8,.22,-Math.atan2(uy,ux)])}
+  pts.forEach((q,k)=>{const n=pts[(k+1)%pts.length];if(k%5===0){const p=sc2([q],.95,undefined)[0];}if(front(q,n)&&k%2===0)cr.push([q[0],0,q[1],.35,1.6+rnd(k+i*31)*2.4,.35])});
+  sc2(pts,.955).forEach((q,k)=>{if(k%6===i%6)pl.push([q[0],SL+.9,q[1],1.1,.8,1.1])});
+  g.add(inst(box,mWhite,mul));g.add(inst(box,mPart,part));g.add(inst(sph,mGreen,pl));
+  const crm=inst(box,mGreen2,cr.map(L=>[L[0],-L[4]/2,L[2],L[3],L[4],L[5]]),false);crm.userData.creeper=true;g.add(crm);
+  if(i===2||i===4){const pc=i===2?[-30,12]:[18,10];g.add(extr(circle(pc[0],pc[1],6,24).map((q,k)=>[q[0]+Math.sin(k)*1.2,q[1]]),[],.15,mWater,SL))}
+  return g}
+ function towerFloor(f,pts,last){const g=new T.Group();g.add(extr(pts,[],SL,mSlab));const inner=sc2(pts,.88);g.add(ribbon(inner,SL,FH-SL,mGlassS));g.add(ribbon(pts,SL,1.1,mBal));g.add(rail(pts,SL+1.1));
+  const fin=[],gr=[];inner.forEach((q,k)=>{if(k%4===0)fin.push([q[0],SL+(FH-SL)/2,q[1],.45,FH-SL,.45])});pts.forEach((q,k)=>{if((k+f)%5===0){const p=sc2([q],.95,[27,-12])[0];gr.push([p[0],SL+.7,p[1],.9,.7,.9])}});
+  g.add(inst(box,mWhite,fin));g.add(inst(sph,mGreen,gr));return g}
+ function roofUnit(){const g=new T.Group();g.add(extr(roofP,[],SL+.3,mSlab));g.add(ribbon(roofP,SL+.3,1.1,mBal));g.add(rail(roofP,SL+1.4));
+  const c=[27,-12];g.add(inst(box,mWood,[[c[0],SL+2.2,c[1],7,.3,7],[c[0]-3.2,SL+1.2,c[1]-3.2,.3,2,.3],[c[0]+3.2,SL+1.2,c[1]-3.2,.3,2,.3],[c[0]-3.2,SL+1.2,c[1]+3.2,.3,2,.3],[c[0]+3.2,SL+1.2,c[1]+3.2,.3,2,.3]]));
+  const tr=[],tk=[];sc2(roofP,.72).forEach((q,k)=>{if(k%5===0){tr.push([q[0],SL+2.6,q[1],1.7,1.5,1.7]);tk.push([q[0],SL+1.3,q[1],.18,1.6,.18])}});g.add(inst(sph,mGreen,tr));g.add(inst(cyl,mTrunk,tk));
+  g.add(extr(sc2(roofP,.45),[],.12,mGrass,SL+.3));return g}
+ /* site */
+ const site=new T.Group();{const pl=new T.Mesh(new T.BoxGeometry(126,2.4,96),mGrass);pl.receiveShadow=true;pl.position.y=-1.2;site.add(pl)}
+ const sideM=M(0x4f6e3f);const skirt=new T.Mesh(new T.BoxGeometry(126.2,2.2,96.2),sideM);skirt.position.y=-1.35;site.add(skirt);
+ [[0,.06,52,150,.12,10],[-69,.06,0,10,.12,140]].forEach(L=>{const r=new T.Mesh(box,mRoad);r.position.set(L[0],L[1]-1.2,L[2]);r.scale.set(L[3],2.5,L[5]);r.receiveShadow=true;site.add(r)});
+ const dash=[];for(let x=-70;x<75;x+=7)dash.push([x,.05,52,3,.05,.3]);for(let z=-65;z<45;z+=7)dash.push([-69,.05,z,.3,.05,3]);site.add(inst(box,M(0xf2f2ee),dash,false));
+ site.add(extr(sc2(podium(0),1.16),[],.06,mPave));site.add(extr(circle(36,30,7,28),[],.08,mWater,.02));site.add(extr(circle(-38,-30,9,28),[],.07,M(0xd9c7a8),.02));
+ const tr=[],tk=[];for(let k=0;k<96;k++){const side=k%4,u=rnd(k)*2-1;let x,z;if(side===0){x=u*58;z=-44}else if(side===1){x=59;z=u*42}else if(side===2){x=u*58;z=44}else{x=-59;z=u*42}x+=(rnd(k+9)-.5)*3;z+=(rnd(k+5)-.5)*3;const s=1.8+rnd(k+3)*1.6;tr.push([x,2.2+s,z,s,s*.9,s]);tk.push([x,1.2,z,.25,2.4,.25])}
+ const trees=inst(sph,mGreen,tr),trunks=inst(cyl,mTrunk,tk);site.add(trees,trunks);
+ const cars=[];for(let k=0;k<9;k++){cars.push([-60+k*14+rnd(k)*5,.7,50+(k%2?2.5:-2.5),4.2,1.4,2])}site.add(inst(box,M(0xd7d9de,{roughness:.3,metalness:.4}),cars));
+ const gfl=new T.Group();const p0=podium(0);gfl.add(ribbon(sc2(p0,.9),0,FH,mGlassS));gfl.add(ribbon(sc2(HOLE,1.14,[-3,2]),0,FH,mGlassS));gfl.add(rail(sc2(p0,.9),FH-.02,0xdfe9e5));
+ const gm=[];sc2(p0,.9).forEach((q,k)=>{if(k%3===0)gm.push([q[0],FH/2,q[1],.2,FH,.2])});gfl.add(inst(box,mWhite,gm));site.add(gfl);
+ sc.add(site);
+ /* units */
+ const U=[];for(let i=1;i<=5;i++)U.push({lab:['1st','2nd','3rd','4th','5th'][i-1]+' FL',n:1,make:()=>[podiumFloor(i,podium(i))],p:podium(i)});
+ U.push({lab:'6–12th FL',n:7,make:()=>Array.from({length:7},(_,f)=>towerFloor(f,towerP)),p:towerP});U.push({lab:'Roof',n:.2,make:()=>[roofUnit()],p:roofP});
+ U.forEach((u,i)=>{u.g=new T.Group();u.make().forEach((fl,f)=>{fl.position.y=f*FH;u.g.add(fl)});u.g.visible=false;u.t0=.5+i*.22;sc.add(u.g);
+  let mx=-1e9,a=[0,0];u.p.forEach(q=>{const s=q[0]-q[1];if(s>mx){mx=s;a=q}});u.anchor=a;
+  const d=document.createElement('div');d.className='lab3';d.textContent=u.lab;el.appendChild(d);u.el=d});
+ const gl=document.createElement('div');gl.className='lab3';gl.textContent='G. FL';el.appendChild(gl);
+ const GAP=21,PODH=FH*5;
+ function size3(){R.setSize(W,H,false);cv3.style.width=W+'px';cv3.style.height=H+'px'}size3();addEventListener('resize',size3);
+ const P=new T.Vector3();const proj=(x,y,z)=>{P.set(x,y,z).project(cam);return[(P.x+1)/2*W,(1-P.y)/2*H]};
+ const t0=performance.now();let named3=false,out3=false;
+ function loop(){if(!alive){R.dispose();return}const t=(performance.now()-t0)/1000;
+  const comp=eio(cl((t-2.25)/.65)),gap=GAP*(1-comp);
+  /* site + trees grow */
+  const pa=eo(cl(t/.5));site.position.y=-6*(1-pa);site.visible=pa>0;
+  trees.scale.setScalar(1);const tg=eb(cl((t-.2)/.5));trees.scale.set(1,Math.max(.001,tg),1);trunks.scale.set(1,Math.max(.001,tg),1);
+  let y=FH,top=FH;
+  U.forEach((u,i)=>{const k=cl((t-u.t0)/.5);const base=y;y+=u.n*FH+gap;top=Math.max(top,base+u.n*FH);if(k<=0){u.g.visible=false;u.el.style.opacity=0;return}u.g.visible=true;
+   u.g.position.y=base+(1-eb(k))*45;
+   u.g.traverse(o=>{if(o.userData.creeper){const cg=cl((t-2.75-i*.04)/.4);o.visible=cg>0;o.scale.y=Math.max(.001,cg)}});
+   u.base=u.g.position.y;u.k=k});
+  /* camera: orbit slightly, frame the stack */
+  const ang=Math.PI/4+.28-t*.045,dist=300,cy=top*.42;cam.position.set(Math.cos(ang)*dist,dist*.62+cy,Math.sin(ang)*dist);cam.lookAt(0,cy,0);
+  const half=(82+top*.72)/2,asp=W/H;let vh=Math.max(half,(104/asp));cam.left=-vh*asp*.9;cam.right=vh*asp*1.1;cam.top=vh;cam.bottom=-vh;cam.updateProjectionMatrix();
+  R.render(sc,cam);
+  /* labels */
+  const fs=Math.max(11,Math.min(13,W/90));
+  U.forEach(u=>{if(!u.g.visible)return;const [sx,sy]=proj(u.anchor[0],u.base+u.n*FH*.5,u.anchor[1]);u.el.style.transform=`translate(${(sx+14).toFixed(1)}px,${(sy-8).toFixed(1)}px)`;u.el.style.opacity=(cl(u.k*1.6)*(1-comp)).toFixed(2);u.el.style.fontSize=fs+'px'});
+  {const a=podium(0).reduce((m,q)=>q[0]-q[1]>m[0]-m[1]?q:m);const [sx,sy]=proj(a[0],FH*.5,a[1]);gl.style.transform=`translate(${(sx+14).toFixed(1)}px,${(sy-8).toFixed(1)}px)`;gl.style.opacity=(cl((t-.4)/.3)*(1-cl((t-.75)/.2))).toFixed(2);gl.style.fontSize=fs+'px'}
+  if(!named3&&t>2.9){named3=true;document.getElementById('inm').classList.add('on')}
+  if(!out3&&t>3.45){out3=true;cv3.style.opacity=0;el.querySelectorAll('.lab3').forEach(d=>d.remove());phase2()}
+  if(t<4.2)requestAnimationFrame(loop);else R.dispose()}
+ requestAnimationFrame(loop)}
+if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement('script');sEl.src='js/three.min.js';sEl.onload=()=>startGL();sEl.onerror=startLegacy;document.head.appendChild(sEl);setTimeout(()=>{if(!started)startLegacy()},1800)}
+}
+</script>
+
+<style>
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav b{font-weight:600;white-space:nowrap}.nav b i{display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:10px;vertical-align:1px}
+.nav nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px 22px}
+.nav nav{align-items:center}.nav nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:8px 0}.nav nav a:hover{color:var(--ink)}
+.nav nav a.navcta{color:var(--bg);background:var(--ink);padding:8px 16px;border-radius:999px;margin-left:6px}.nav nav a.navcta:hover{color:var(--bg);opacity:.88}
+@media(max-width:640px){.nav{flex-wrap:wrap;gap:0;position:relative}.nav nav{margin-left:0;gap:0 16px}}
+</style>
+<header class="nav"><b><i></i>Rakesh Bahardar</b><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#sketches">Sketches</a><a href="#contact" class="navcta">Start a project</a></nav></header>
+
+<style>
+.hero{padding:clamp(48px,7vw,104px) max(5vw,16px) clamp(32px,4vw,56px)}
+.hero h1{font-size:clamp(44px,8vw,112px);letter-spacing:-.03em;line-height:.98}
+.hero .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;margin-top:26px}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin:0;color:var(--mute)}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 32px;font-size:14px}.hero .facts span{display:block;color:var(--mute)}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:28px}.hcta .lab{margin-left:6px}
+.plate{position:relative;margin:clamp(32px,4vw,56px) 0 0;aspect-ratio:21/9;overflow:hidden;background:var(--soft)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s}
+.plate figcaption{position:absolute;left:0;bottom:0;background:var(--bg);padding:10px 16px 0 0;font-size:14px}
+@media(max-width:700px){.hero .row{grid-template-columns:1fr}.plate{aspect-ratio:4/3}}
+</style>
+<section class="hero wrap" aria-label="Introduction">
+  <div class="lab">Architect — Lalitpur, Nepal</div>
+  <h1>Rakesh Bahardar</h1>
+  <div class="row"><p>Architectural and interior design, documentation and site supervision — with a growing focus on rammed earth and vernacular construction in the Himalaya.</p>
+  <div class="facts"><div>Based in<span>Lalitpur, working across Nepal</span></div><div>Recent<span>Rammed earth, Upper Mustang</span></div><div>B.Arch<span>Cosmos College, 2025</span></div></div></div>
+  <div class="hcta"><a class="btn dark" href="#contact">Start a project</a><a class="btn" href="#work">See the work</a><span class="lab">Open to commissions and collaborations</span></div>
+  <figure class="plate"><img id="heroImg" src="img/th-axo-2.jpg" alt="Experience Center axonometric"><figcaption id="heroCap">Experience Center — B.Arch thesis, axonometric</figcaption></figure>
+</section>
+
+<style>
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;padding-bottom:22px;border-bottom:1px solid var(--ink);margin-bottom:26px}
+.sh p{max-width:50ch;color:var(--mute);margin:0}
+.ctrl{position:sticky;top:69px;z-index:20;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 0;background:var(--bg);margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 14px;border:1px solid var(--line);background:transparent;border-radius:999px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.chip small{font-size:13px;color:var(--mute)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip[aria-pressed=true] small{color:inherit;opacity:.65}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.tools input,.tools select{min-height:40px;font-size:16px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:999px}
+.tools input{width:210px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.seg button{min-height:38px;min-width:52px;padding:0 12px;border:0;background:var(--card);cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.ctrl{position:static}.tools{margin-left:0}}
+@media(max-width:600px){.tools{width:100%}.tools input{flex:1 1 100%;width:100%}.tools select{flex:1}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:40px 28px}
+.card{position:relative;background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:14px}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.025)}
+.card .bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:3px;opacity:0;transition:opacity .3s}.card:hover .bar{opacity:1}.card .bar i{flex:1;height:2px;background:#fff7}.card .bar i.on{background:#fff}
+.card .badge{position:absolute;left:10px;top:10px;z-index:1;background:var(--bg);color:var(--ink);font-size:13px;padding:4px 10px;border-radius:999px}
+.card h3{font-size:21px}.card .meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--mute)}
+.card .cat{font-size:13px;color:var(--acc)}
+.card .blurb{display:none;color:var(--mute);margin:0;max-width:64ch}
+.grid.list{grid-template-columns:1fr;gap:0}
+.grid.list .card{flex-direction:row;gap:28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:center}
+.grid.list .card .ph{width:min(34%,340px);flex:none}.grid.list .card .blurb{display:block}
+@media(max-width:600px){.grid.list .card{flex-direction:column;align-items:stretch;gap:12px}.grid.list .card .ph{width:100%}}
+.empty{padding:40px 0;color:var(--mute);display:none}
+.edit{position:absolute;top:10px;right:10px;z-index:2;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer;box-shadow:0 1px 4px #0002}
+.owner{display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;margin-bottom:26px;border:1px dashed var(--line);border-radius:12px;font-size:15px}
+.owner.on{display:flex}.owner span{color:var(--mute);margin-right:auto}
+</style>
+<style>
+.thesis{background:var(--soft)}
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:center}
+.th h2{margin:10px 0 18px}.th p{color:var(--mute);max-width:54ch;margin:0 0 22px}
+.thf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0 0 26px}
+.thf div{padding:12px 0;border-top:1px solid var(--line);font-size:15px}.thf span{display:block;font-size:13px;color:var(--mute)}
+.th .acts{display:flex;flex-wrap:wrap;gap:10px}
+.thp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thp button{padding:0;border:0;background:var(--card);cursor:zoom-in;position:relative;overflow:hidden}
+.thp button:first-child{grid-column:1/-1;aspect-ratio:16/9}.thp button:not(:first-child){aspect-ratio:4/3}
+.thp img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.thp button:hover img{transform:scale(1.03)}
+.thp small{position:absolute;left:8px;bottom:8px;background:var(--bg);font-size:12px;padding:2px 8px;border-radius:999px}
+@media(max-width:860px){.th{grid-template-columns:1fr}}
+</style>
+<section class="band thesis" id="thesis">
+  <div class="wrap th">
+    <div>
+      <div class="lab">Featured · Academic thesis, B.Arch 2025</div>
+      <h2>Experience Center: where entertainment meets commerce</h2>
+      <p>A commercial hub that breathes — retail, entertainment and nature woven around four public plazas in Biratnagar’s industrial core, shaped by wind, shade and green strategies.</p>
+      <div class="thf"><div><span>Site</span>12,096 m², Biratnagar</div><div><span>Built-up</span>39,902 m²</div><div><span>Levels</span>Ground + 12, two basements</div><div><span>Supervisor</span>Ar. Kailash Suwal</div></div>
+      <div class="acts"><a class="btn dark" href="#p-experience">Open the thesis</a><button class="btn" data-thg="Sheets">See the drawing sheets</button></div>
+    </div>
+    <div class="thp">
+      <button data-thg="Axonometric" aria-label="Axonometric views"><img src="img/th-axo-2.jpg" alt="Axonometric of the Experience Center with landscape" loading="lazy"><small>Axonometric</small></button>
+      <button data-thg="Views" aria-label="Rendered views"><img src="img/th-north.jpg" alt="North elevation view" loading="lazy"><small>Views</small></button>
+      <button data-thg="Sections" aria-label="Sections"><img src="img/th-sec-2.jpg" alt="Rendered section" loading="lazy"><small>Sections</small></button>
+      <button data-thg="Sheets" aria-label="Drawing sheets"><img src="img/th-sh-master.jpg" alt="Master plan sheet" loading="lazy" style="object-position:top"><small>Sheets</small></button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work" style="padding-top:clamp(32px,4vw,56px)">
+  <div class="wrap">
+    <div class="owner" id="ownerBar"><span id="ownerNote">Only you see this. Add work and it appears on the site right away.</span><button class="btn dark" data-add="project">+ Project</button><button class="btn" data-add="article">+ Article</button><button class="btn" data-add="photo">+ Sketch or photo</button></div>
+    <div class="sh"><div><div class="lab">Selected work, 2019 – present</div><h2>Work</h2></div><p>Design, interiors, documentation and research — from homes and cafés in Kathmandu to a village study in Kaski and a commercial hub in Biratnagar. Open any project for drawings, specs and the full set of images.</p></div>
+    <div class="ctrl" role="toolbar" aria-label="Project controls">
+      <div class="chips" id="chips"></div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search projects" aria-label="Search projects">
+        <select id="sort" aria-label="Sort projects"><option value="feat">Featured</option><option value="area">Largest site</option><option value="az">A to Z</option></select>
+        <div class="seg" role="group" aria-label="View"><button id="vGrid" aria-pressed="true">Grid</button><button id="vList" aria-pressed="false">List</button></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">No project matches. <button class="chip" id="reset">Clear filters</button></p>
+  </div>
+</section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;border-top:1px solid var(--line)}
+.svc article{padding:26px 0 28px;border-bottom:1px solid var(--line)}
+.svc h3{font-size:20px;margin-bottom:8px;display:flex;align-items:center;gap:12px}.svc h3 svg{flex:none;width:28px;height:28px;stroke:var(--acc);fill:none;stroke-width:1.4}
+.svc p{margin:0;color:var(--mute);max-width:44ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:6px;right:0;top:6px;height:1px;background:var(--line)}
+.steps div{position:relative;padding-top:30px}.steps div::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.steps div:last-child::before{background:var(--acc);border-color:var(--acc)}
+.steps h4{font-size:17px;font-weight:600;margin:0 0 6px}.steps p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr;gap:28px 20px}.steps::before{display:none}}
+@media(max-width:440px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="services" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sh"><div><div class="lab">What I can do for you</div><h2>Services</h2></div><p>From the first sketch to the last site visit — design, drawings that get approved, and someone who knows how buildings actually go up.</p></div>
+    <div class="svc">
+      <article><h3><svg viewBox="0 0 28 28"><path d="M4 24V12l10-8 10 8v12zM11 24v-7h6v7"/></svg>Architectural design</h3><p>Homes, mixed-use and commercial buildings — site planning, layouts, elevations and form, shaped around how you’ll use them.</p></article>
+      <article><h3><svg viewBox="0 0 28 28"><path d="M4 24h20M7 24V14h14v10M10 14v-3a4 4 0 0 1 8 0v3"/></svg>Interior design</h3><p>Cafés, retail and homes: space planning, furniture, materials and lighting that fit the brand or the family.</p></article>
+      <article><h3><svg viewBox="0 0 28 28"><path d="M6 3h12l4 4v18H6zM18 3v4h4M10 13h8M10 17h8M10 21h5"/></svg>Drawings &amp; approvals</h3><p>Working and detail drawings, plus complete municipal submission sets for building permits.</p></article>
+      <article><h3><svg viewBox="0 0 28 28"><path d="M14 3l10 6v10l-10 6-10-6V9zM14 15l10-6M14 15L4 9M14 15v10"/></svg>3D visualisation</h3><p>3D models and photoreal renders so you can walk through the design and decide with confidence before anything is built.</p></article>
+      <article><h3><svg viewBox="0 0 28 28"><path d="M4 24h20M8 24V10h12v14M8 15h12M12 10V5h4v5"/></svg>Site supervision &amp; estimates</h3><p>BOQs, quantity estimates and procurement schedules, then on-site coordination with contractors and craftsmen.</p></article>
+      <article><h3><svg viewBox="0 0 28 28"><path d="M5 24h18M6 24V8h16v16M6 12h16M6 16h16M6 20h16"/></svg>Earthen &amp; vernacular building</h3><p>Rammed earth and traditional construction — wall build-up, insulation and timber, carried through to execution in the mountains.</p></article>
+    </div>
+    <div class="steps" aria-label="How we work together">
+      <div><h4>Brief and site visit</h4><p>We talk through your needs, budget and timeline, and I study the site.</p></div>
+      <div><h4>Concept and 3D</h4><p>Layouts and 3D views to explore options until the design feels right.</p></div>
+      <div><h4>Drawings and approvals</h4><p>Working drawings, estimates and the municipal set for your permit.</p></div>
+      <div><h4>On site</h4><p>Supervision and coordination so what gets built matches what was designed.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.now{background:var(--ink);color:var(--bg)}
+.nw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.now .lab{color:inherit;opacity:.6}.now h2{margin:10px 0 18px}.now p{opacity:.78;max-width:56ch;margin:0 0 14px}
+.now .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}.now .btn.lt{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.now ul{list-style:none;padding:0;margin:20px 0 26px;display:flex;flex-wrap:wrap;gap:8px}.now li{font-size:14px;padding:5px 12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:999px}
+.wall{background:color-mix(in srgb,var(--bg) 6%,transparent);border-radius:14px;padding:22px}.wall svg{width:100%;height:auto;display:block}
+.wall figcaption{font-size:13px;opacity:.6;margin-top:10px}
+@media(max-width:860px){.nw{grid-template-columns:1fr}}
+</style>
+<section class="band now" id="onsite">
+  <div class="wrap nw">
+    <div>
+      <div class="lab">Site work, 2026 construction season</div>
+      <h2>Building with earth in Upper Mustang</h2>
+      <p>Through the 2026 season I was Site Architect on a rammed earth residence in Upper Mustang — coordinating local craftsmen, contractors and suppliers, preparing BOQs and procurement schedules, and supervising timber, EPS/XPS insulation, RCC and traditional earthen walls at altitude.</p>
+      <p>It’s the kind of building I want to do more of: low-carbon, rooted in place, and built to last.</p>
+      <ul><li>Rammed earth</li><li>Timber</li><li>EPS/XPS insulation</li><li>RCC</li><li>Craftsmen coordination</li></ul>
+      <a class="btn lt" href="https://www.instagram.com/_wandering_architect/">Follow the build on Instagram</a> <a class="btn" href="#writing">Read the article</a>
+    </div>
+    <figure class="wall" style="margin:0">
+      <svg viewBox="0 0 420 330" role="img" aria-label="Typical wall build-up: timber roof, ring beam, compacted earth lifts with insulation, stone plinth">
+        <g stroke="currentColor" fill="none" stroke-width="1.2">
+          <path d="M40 70 L250 22 L250 36 L40 84Z" fill="currentColor" fill-opacity=".18"/><rect x="60" y="84" width="190" height="10" fill="currentColor" fill-opacity=".28"/>
+          <g id="nowLifts"></g>
+          <rect x="186" y="94" width="14" height="206" fill="url(#insN)"/>
+          <rect x="70" y="300" width="140" height="22" fill="currentColor" fill-opacity=".22"/><path d="M100 300v22M150 300v22M125 300v22"/>
+          <path d="M20 322h300" stroke-opacity=".5"/></g>
+        <defs><pattern id="insN" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="currentColor" stroke-opacity=".6"/></pattern></defs>
+        <g font-family="Instrument Sans,sans-serif" font-size="13" fill="currentColor"><g stroke="#e0805a"><path d="M250 30h32M200 150h82M140 220h142M190 312h92M256 89h26"/></g>
+        <text x="288" y="34">Timber roof</text><text x="288" y="93">Ring beam</text><text x="288" y="154">EPS / XPS insulation</text><text x="288" y="224">Rammed earth lifts</text><text x="288" y="316">Stone plinth</text></g>
+      </svg>
+      <figcaption>Typical wall build-up (diagrammatic)</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.arts{display:grid;border-top:1px solid var(--line)}
+.art{position:relative;display:grid;grid-template-columns:140px minmax(0,1fr) 200px;gap:10px 32px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.art time{color:var(--mute);font-size:14px;padding-top:4px}
+.art h3{font-size:clamp(20px,2vw,26px)}.art p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.art .where{font-size:14px;color:var(--mute);margin-top:10px}
+.art .go{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.art img{width:200px;aspect-ratio:4/3;object-fit:cover;display:block}
+.art a.read{font-size:15px;text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
+.art .edit{position:static;box-shadow:none;border:1px solid var(--line)}
+@media(max-width:760px){.art{grid-template-columns:1fr}.art .go{justify-self:start;align-items:flex-start}.art img{width:100%}}
+</style>
+<section class="band" id="writing" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sh"><div><div class="lab">Notes from site and studio</div><h2>Writing</h2></div><p>Articles on building in the Himalaya, earthen construction and the craft of making.</p></div>
+    <div class="arts" id="arts"></div>
+  </div>
+</section>
+
+<style>
+.pgrid{columns:3 280px;column-gap:20px}
+.ph-item{break-inside:avoid;margin:0 0 20px;position:relative;cursor:zoom-in}
+.ph-item img{width:100%;display:block;background:var(--soft)}
+.ph-item figcaption{font-size:14px;color:var(--mute);padding-top:8px;display:flex;justify-content:space-between;gap:10px}
+</style>
+<section class="band" id="sketches">
+  <div class="wrap">
+    <div class="sh"><div><div class="lab">Observation, beyond the drawing set</div><h2>Sketches &amp; Photography</h2></div><p>Urban sketching and photographs of the places, materials and light that shape how I design.</p></div>
+    <div class="chips" id="pchips" style="margin-bottom:24px"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<style>
+.about{border-top:1px solid var(--line)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.ab p{max-width:60ch;margin:0 0 16px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px;font-size:15px}
+.skills h3{font-size:14px;font-weight:500;color:var(--mute);margin-bottom:8px}.skills ul{list-style:none;padding:0;margin:0}.skills li{padding:3px 0}
+.tl article{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px;padding:20px 0;border-top:1px solid var(--line)}
+.tl .when{font-size:14px;color:var(--mute)}.tl h3{font-size:19px}.tl .org{color:var(--mute);margin:2px 0 8px;font-size:15px}
+.tl ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}.tl li{margin:2px 0}
+@media(max-width:860px){.ab{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tl article{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap ab">
+    <div>
+      <div class="lab">About</div><h2 style="margin:8px 0 22px">From drawing board to building site.</h2>
+      <p>I'm an architect working across architectural and interior design, construction documentation and site supervision — turning concepts into buildable work through technical drawings, 3D visualisation and on-site coordination.</p>
+      <p>In 2026 I spent the construction season in Upper Mustang, building a rammed earth residence with timber, insulation and traditional earthen walls, and documenting the process for a wider audience. Outside work I sketch with Urban Sketchers Kathmandu.</p>
+      <div class="skills">
+        <div><h3>Software</h3><ul><li>AutoCAD</li><li>SketchUp</li><li>Revit</li><li>Enscape, D5, Lumion</li><li>Photoshop, InDesign</li></ul></div>
+        <div><h3>Practice</h3><ul><li>Architectural design</li><li>Interior design</li><li>Working drawings</li><li>Site supervision</li><li>BOQ &amp; estimation</li></ul></div>
+        <div><h3>Also</h3><ul><li>3D visualisation</li><li>Furniture design</li><li>Project coordination</li><li>Urban sketching</li></ul></div>
+      </div>
+    </div>
+    <div class="tl">
+      <article><div class="when">2026 – present</div><div><h3>Site Architect</h3><div class="org">Guru Shimiti · Upper Mustang</div><ul><li>Rammed earth building from design coordination through on-site execution.</li><li>Contractors, suppliers and craftsmen; BOQs, procurement and construction documents.</li><li>Timber, EPS/XPS insulation, RCC and earthen wall works; inspections and quality.</li></ul></div></article>
+      <article><div class="when">2025 – 2026</div><div><h3>Architectural Designer</h3><div class="org">MRS And Engineering · Kathmandu</div><ul><li>Residential, commercial, housing and interior projects, concept to presentation.</li><li>Working and detail drawings, 3D renders, BOQ, site visits and client coordination.</li></ul></div></article>
+      <article><div class="when">2023 – 2024</div><div><h3>Intern Architect</h3><div class="org">Shah Consult International · Kathmandu</div><ul><li>Residential redesign and municipal drawings; site measurement and documentation; pati detailing.</li></ul></div></article>
+      <article><div class="when">Ongoing</div><div><h3>Executive member</h3><div class="org">Urban Sketchers Kathmandu</div><ul><li>Helping plan locations for the group's sketchwalks.</li></ul></div></article>
+      <article><div class="when">2025</div><div><h3>Bachelor in Architecture</h3><div class="org">Cosmos College of Management and Technology</div></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.02em}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;margin-top:40px}
+.cl a,.cl div{display:block;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);text-decoration:none}
+.cl span{display:block;font-size:13px;opacity:.6}.cl b{font-weight:500}
+.foot{grid-column:1/-1;margin-top:40px;font-size:14px;opacity:.55;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ci{opacity:.7;max-width:44ch;margin:16px 0 0}.contact .cl{grid-template-columns:1fr;margin-top:28px}
+.qf{background:color-mix(in srgb,var(--bg) 7%,transparent);border-radius:14px;padding:24px;display:grid;gap:12px}
+.qf h3{font-size:20px}.qf label{display:grid;gap:5px;font-size:13px;opacity:.85}
+.qf input,.qf select,.qf textarea{font-size:16px;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent);color:var(--bg)}
+.qf select option{color:#151515}.qf textarea{min-height:110px;resize:vertical}.qf input::placeholder,.qf textarea::placeholder{color:color-mix(in srgb,var(--bg) 50%,transparent)}
+.qf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.contact .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}.contact .btn.lt{background:var(--bg);color:var(--ink)}
+#qSt{font-size:14px;opacity:.8}.qn{font-size:13px;opacity:.55;margin:0}
+@media(max-width:860px){.cg{grid-template-columns:1fr}}@media(max-width:480px){.qf .two{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cg">
+    <div>
+      <div class="lab" style="color:inherit;opacity:.6">Contact</div><h2>Let's build something rooted.</h2>
+      <p class="ci">Tell me about your site, your plans and your timeline.</p>
+      <div class="cl">
+        <a href="mailto:rakeshbahardar1@gmail.com"><span>Email</span><b>rakeshbahardar1@gmail.com</b></a>
+        <a href="tel:+9779766387295"><span>Phone</span><b>+977 976 638 7295</b></a>
+        <a href="https://www.instagram.com/_wandering_architect/"><span>Instagram</span><b>@_wandering_architect</b></a>
+        <div><span>Based in</span><b>Lalitpur, Nepal</b></div>
+      </div>
+    </div>
+    <form class="qf" id="qf" novalidate>
+      <h3>Project enquiry</h3>
+      <div class="two"><label>Your name<input id="qName" autocomplete="name"></label><label>Project type<select id="qType"><option>New home</option><option>Interior design</option><option>Commercial or mixed-use</option><option>Drawings and municipal approval</option><option>Earthen or rammed earth building</option><option>Something else</option></select></label></div>
+      <label>Location<input id="qLoc" placeholder="e.g. Lalitpur"></label>
+      <label>About the project<textarea id="qMsg" placeholder="What you'd like to build, rough budget, timeline…"></textarea></label>
+      <div class="qa"><a class="btn lt" id="qMail" href="mailto:rakeshbahardar1@gmail.com">Email this enquiry</a><button type="button" class="btn" id="qCopy">Copy message</button><span id="qSt" role="status"></span></div>
+      <p class="qn">This opens your email app with the message filled in. If it doesn’t, copy the message and send it to rakeshbahardar1@gmail.com.</p>
+    </form>
+    <div class="foot"><span>© Rakesh Bahardar</span><span><a href="#" id="replay">Replay intro</a></span></div>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;overflow-y:auto}
+.modal.open{display:block}
+.mtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);background:var(--bg);border-bottom:1px solid var(--line)}
+.mtop b{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gal{position:relative;background:var(--soft)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;height:min(70vh,740px);display:grid;place-items:center;padding:16px}
+.track img{max-width:100%;max-height:100%;object-fit:contain}
+.track figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}
+.track figure.cap{grid-template-rows:minmax(0,1fr) auto}
+.gal .nb{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer}
+.gal .pv{left:14px}.gal .nx{right:14px}
+.count{position:absolute;right:16px;top:12px;font-size:13px;color:var(--mute)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px max(4vw,14px);border-bottom:1px solid var(--line)}
+.thumbs button{flex:none;width:84px;height:58px;padding:0;border:2px solid transparent;cursor:pointer;overflow:hidden;background:none;opacity:.55}
+.thumbs button.on{border-color:var(--ink);opacity:1}.thumbs img{width:100%;height:100%;object-fit:cover}
+.mbody{max-width:1240px;margin:0 auto;padding:40px max(4vw,14px) 80px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px}
+.mbody h3{font-size:clamp(28px,3.4vw,40px);margin:6px 0 16px}.mbody p{max-width:66ch}.mbody ul{padding-left:18px;color:var(--mute)}
+.specs{border-top:1px solid var(--ink);margin:0}.specs div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.specs dt{color:var(--mute)}.specs dd{margin:0;text-align:right}
+.gchips{padding:10px max(4vw,14px);border-bottom:1px solid var(--line)}
+.mbody .lead{font-size:18px;max-width:62ch}
+.st{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}.st h4{font-size:19px;font-weight:600;margin:0 0 10px}.st p{color:var(--ink)}.st ul{margin:10px 0 0}
+.bars{display:grid;gap:12px;margin:16px 0 4px}.br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}.br span{color:var(--mute)}.br b{font-weight:500;white-space:nowrap}.br i{grid-column:1/-1;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}.br em{display:block;height:100%;background:var(--acc)}
+@media(min-width:761px){.mbody>div:last-child{position:sticky;top:80px;align-self:start}}
+.mcta{margin-top:28px;padding:20px;background:var(--soft);border-radius:12px}.mcta p{margin:0 0 12px;font-weight:500}
+.mnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+@media(max-width:760px){.mbody{grid-template-columns:1fr}.track figure{height:54vh}}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="mtop"><b id="mBar"></b><button class="btn" id="mClose">Close</button></div>
+  <div class="gchips chips" id="gchips" hidden></div><div class="gal"><div class="track" id="track"></div><button class="nb pv" id="gPrev" aria-label="Previous image">←</button><button class="nb nx" id="gNext" aria-label="Next image">→</button><div class="count" id="count"></div></div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="mbody" id="mbody"><div><div class="lab" id="mType"></div><h3 id="mTitle"></h3><div id="mDesc"></div></div><div><dl class="specs" id="specs"></dl><div class="mcta"><p>Planning something similar?</p><a class="btn dark" href="#contact" id="mCta">Discuss your project</a></div><div class="mnav"><button class="btn" id="mPrevP">← Previous</button><button class="btn" id="mNextP">Next →</button></div></div></div>
+</div>
+
+<style>
+.ed{position:fixed;inset:0;z-index:60;background:#0008;display:none;place-items:start center;overflow-y:auto;padding:4vh 12px}
+.ed.open{display:grid}
+.ed form{width:min(720px,100%);background:var(--bg);border-radius:14px;padding:26px;display:grid;gap:14px}
+.ed h3{font-size:24px}.ed label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+.ed input,.ed select,.ed textarea{font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.ed textarea{min-height:110px;resize:vertical}
+.ed .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ed .cats{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink);font-size:15px}.ed .cats label{display:flex;gap:6px;align-items:center;color:var(--ink)}.ed .cats input{min-height:auto}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.imgs div{position:relative;aspect-ratio:4/3;background:var(--soft)}.imgs img{width:100%;height:100%;object-fit:cover}
+.imgs button{position:absolute;top:4px;min-width:30px;min-height:30px;border:0;border-radius:999px;background:var(--card);cursor:pointer;font-size:13px}.imgs .rm{right:4px}.imgs .cv{left:4px}
+.imgs small{position:absolute;left:4px;bottom:4px;background:var(--ink);color:var(--bg);font-size:11px;padding:1px 6px}
+.drop{border:1px dashed var(--line);border-radius:8px;padding:16px;text-align:center;color:var(--mute);font-size:15px}
+.ed .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.ed .acts .st{margin-right:auto;font-size:14px;color:var(--mute)}
+.btn.warn{color:var(--acc);border-color:var(--acc)}
+@media(max-width:560px){.ed .two{grid-template-columns:1fr}.ed form{padding:18px}}
+</style>
+<div class="ed" id="ed"><form id="edForm" novalidate></form></div>
+
+<script>
+{
+{let g='';for(let y=94,i=0;y<300;y+=17.2,i++)g+=`<rect x="70" y="${y.toFixed(1)}" width="116" height="17.2" fill="currentColor" fill-opacity="${[.32,.22,.4,.26][i%4]}"/>`;const n=document.getElementById('nowLifts');if(n)n.innerHTML=g}
+const I=n=>'img/'+n+'.jpg';
+const DEF=[
+ {id:'experience',kind:'project',order:1,title:'Experience Center',sub:'Where entertainment meets commerce',badge:'B.Arch Thesis · 2025',cats:['Commercial','Academic'],place:'Biratnagar, Koshi Province',area:'12,096 m² site · 39,902 m² built-up',m2:12096,tools:'AutoCAD, Revit, Enscape, Photoshop',focus:'Research, programming, design and documentation',
+  extra:[['Degree','Bachelor of Architecture'],['Institution','Cosmos College of Management and Technology, Pokhara University'],['Supervisor','Ar. Kailash Suwal'],['Completed','August 2025'],['Site','126 × 96 m, tropical savanna climate'],['Levels','Ground + 12 floors, two basements']],
+  desc:'My B.Arch thesis: a commercial building for Biratnagar that brings retail, entertainment and nature together in one urban hub. It rethinks the shopping mall through biophilic design, natural ventilation and daylight, interactive programmes such as AR/VR and gaming zones, and public plazas open to every income group — turning the city’s industrial core into a green civic destination.',
+  pts:[],
+  groups:[
+   {name:'Views',imgs:['exp-hero','th-north','th-east','th-south','th-west','exp-1','exp-2','exp-3','exp-4','exp-5','exp-6'].map(I),caps:['Street view','North elevation view','East elevation view','South elevation view','West elevation view','Interior atrium','Terraces','Green atrium','Plaza','Podium terraces','Facade']},
+   {name:'Axonometric',imgs:['th-axo-2','th-axo-1','th-axo-3','th-axo-4','th-axo-5','exp-axon','th-site','exp-plan'].map(I),caps:['Axonometric — landscape and massing','Axonometric — massing model','Axonometric — line study','Aerial — plazas and site','Aerial — line study','Exploded floor-by-floor axonometric','Rendered site plan','Site plan']},
+   {name:'Sections',imgs:['th-sec-1','th-sec-2','th-sec-3','th-sec-4','th-sec-5','th-sec-6'].map(I),caps:['Section 1','Section 1, rendered','Section 2','Section 2, rendered','Section 3','Section 3, rendered']},
+   {name:'Sheets',imgs:['th-poster','th-sh-master','th-sh-site','th-sh-lb','th-sh-ub','th-sh-ff','th-sh-34','th-sh-56','th-sh-712','th-sh-plaza1','th-sh-plaza2','th-sh-elev','th-sh-sec','th-sh-green'].map(I),caps:['A1 presentation poster','Master plan','Site plan','Lower basement plan','Upper basement plan','First and second floor plans','Third and fourth floor plans','Fifth and sixth floor plans','Seventh to twelfth floor plans','Plaza network — main and market plazas','Community plaza, kids’ play and pool','Elevations','Sections','Green strategies']}],
+  story:[
+   {h:'The brief',p:'Biratnagar is Koshi Province’s largest and fastest-growing city, built on jute and sugar mills — yet it has few places to gather and play. Its malls are retail-only, with no cinemas, arcades, family attractions or real public space. The thesis asks what a commercial building could be if it were also the city’s living room.',list:['Create a central landmark for Biratnagar’s cultural and urban identity.','Design a family-friendly place for social and recreational life.','Combine natural beauty with technology in an innovative public space.']},
+   {h:'Site and climate',list:['12,096 m² (126 × 96 m) in the city’s industrial core.','Tropical savanna climate: April peaks at 36.8 °C, January falls to 12.8 °C.','Southwest monsoon winds from June to September; northwest winds the rest of the year.','Long axis east–west, with north–south openings for cross-ventilation.']},
+   {h:'Programme',p:'39,902 m² built-up, weighted toward rentable space to keep the centre commercially viable, with entertainment and activity woven through it.',bars:[['Rental — offices, co-working, retail',21412,'21,412 m²'],['Circulation — corridors, ramps, lifts, escalators',10472,'10,472 m²'],['Entertainment — cinema, gaming, restaurants, kids’ play',4887,'4,887 m²'],['Services',2077,'2,077 m²'],['Activity — gym, rock climbing',989,'989 m²'],['Food court',65,'65 m²']]},
+   {h:'Concept: a commercial hub that breathes',p:'The form is curvilinear for three reasons: it gives the complex a distinct identity, curves feel open and inviting, and the curvature follows the wind to improve natural ventilation and comfort on the plazas. Retail and public functions fill the terraced podium up to the seventh floor; offices with private terraces rise in the tower from the seventh to the twelfth.',list:['Read the site: roads, climate, wind, neighbours and user flows.','Map problems and opportunities: pollution, harsh sun and poor airflow against ventilation corridors, busy entrances and shade.','Respond strategically: orient for wind, place seating in comfortable zones, shape form and landscape to move air.','Generate the curvilinear form.','Integrate materials, facade detail, greenery and green chimneys.']},
+   {h:'Master plan: four plazas',list:['Main plaza — the heart of the complex, held by the surrounding wings.','Market plaza — the urban gateway, aligned with the main road.','Community plaza — a calm green courtyard at the rear for slower movement and wellness.','Kids’ play plaza and swimming pool — an active family edge.']},
+   {h:'Climate-responsive design',list:['Wind corridors: 10-metre voids cut through the massing channel prevailing winds into the central atrium and plazas.','Wind towers: seven vertical shafts drive stack and Bernoulli ventilation; two rise to the roof for cross-flow, reducing mechanical cooling.','High-performance glass: low-e double-glazed units (SHGC about 0.25–0.4), south overhangs and east–west fins against solar gain.','Green vegetation and creepers, tree planting, green roofs, green pavement and soil-recharge pockets.']},
+   {h:'Method',p:'Literature review; precedent studies of Civil Mall, Labim Mall, Central Mall, Select CITYWALK and Groove @ CentralWorld; site, climate and population analysis; programme formulation; then concept design tested with CFD, solar and daylight simulation and refined through iteration.'}]},
+{id:'lwang',kind:'project',order:2,title:'Conservation — Lwang Village',sub:'Gurung settlement documentation',cats:['Conservation'],place:'Kaski, Gandaki Province',area:'23.24 ha',m2:232462.5,tools:'AutoCAD, SketchUp, Photoshop',focus:'Documentation, measured drawing, drafting, cultural analysis',
+  imgs:['lwang-1','lwang-2','lwang-3','lwang-4','lwang-5','lwang-6','lwang-7'].map(I),
+  desc:'A study documenting, analysing and adaptively reusing traditional Gurung settlements in Lwang Village — their vernacular architecture, construction techniques, and the close tie between building, culture and daily life.',
+  pts:['Settlement master plan and building typologies (residential, homestays, services, monastery, temples).','Measured drawings of 80-year-old stone-and-mud houses: living below, storage in the attic, verandahs facing the sun.','Household stories recorded alongside the drawings — families living from goat farming, animal husbandry and agriculture.']},
+ {id:'tharu',kind:'project',order:3,title:'Tharu Museum Experience Centre',sub:'Museum exhibition & souvenir shop',cats:['Interior'],place:'',area:'1,100 sq ft',m2:102.2,tools:'',focus:'Interior concept, exhibition + retail',materials:'Bamboo, mud, local natural materials',
+  imgs:['tharu-1','tharu-2','tharu-3','tharu-4','tharu-5','tharu-6'].map(I),
+  desc:'An interior concept that enhances the museum visitor journey by combining exhibition and retail in one space. Inspired by Tharu vernacular architecture, it uses bamboo, mud-textured finishes, handcrafted furniture and interpretive displays for an authentic cultural experience.',pts:[]},
+ {id:'luxury',kind:'project',order:4,title:'Swayambhu Luxury Clothing',sub:'Premium store with café below',cats:['Commercial','Interior'],place:'Swayambhu, Kathmandu',area:'1,405 sq ft',m2:130.5,tools:'',focus:'Commercial interior design',
+  imgs:['lux-1','lux-2','lux-3','lux-4','lux-5','lux-6','lux-7','lux-8'].map(I),desc:'A commercial building designed as a premium clothing store, with a café on the lower floor — warm timber displays, sculpted seating and gallery-style lighting.',pts:[]},
+ {id:'apartment',kind:'project',order:5,title:'Swayambhu Apartment',sub:'Mixed-use residential',cats:['Residential','Commercial'],place:'Swayambhu, Kathmandu',area:'1,066.1 sq ft',m2:99,tools:'',focus:'Residential + commercial design',
+  imgs:['apt-5','apt-1','apt-2','apt-3','apt-4','apt-6'].map(I),desc:'A mixed-use building planned as flexible space for short-stay rental or long-term letting, with the lower floor as rentable commercial space for a café.',pts:[]},
+ {id:'cafe',kind:'project',order:6,title:'Food Time Café',sub:'Freelance interior redesign',cats:['Interior','Practice'],place:'Kathmandu, Nepal',area:'',m2:0,tools:'',focus:'Interior redesign',
+  imgs:['cafe-1','cafe-2'].map(I),desc:'Commissioned to redesign an existing café to the client’s brief: a green-themed atmosphere with a selfie-mirror corner — a fresh, social space that fits the café’s aesthetic goals.',pts:[]},
+ {id:'school',kind:'project',order:7,title:'Community School & Park',sub:'Freelance settlement planning',cats:['Practice'],place:'Biratnagar, Nepal',area:'',m2:0,tools:'',focus:'Settlement planning',
+  imgs:['school-1','school-2','school-3','school-4'].map(I),desc:'Planning for a residential settlement: road layouts, street lighting, a community school and a park, for good connectivity and a livable environment.',pts:[]},
+ {id:'thimi',kind:'project',order:8,title:'Residential Redesign, Thimi',sub:'Practicum project',cats:['Residential','Practice'],place:'Thimi, Bhaktapur',area:'',m2:0,tools:'AutoCAD, Revit, Photoshop',focus:'Working and municipal drawings',
+  imgs:['res-1','res-2'].map(I),desc:'Redesigned a mixed-use residential building to new client requirements, adding a lift and a revised elevation, and prepared the complete municipal drawing set for submission.',pts:[]},
+ {id:'pati',kind:'project',order:9,title:'Pati Project',sub:'Brick pattern detailing',cats:['Practice'],place:'Kathmandu, Nepal',area:'',m2:0,tools:'AutoCAD',focus:'Detail design',
+  imgs:['pati-1','pati-2'].map(I),desc:'Tasked with reducing the structural load caused by excessive brick use. Developed brick patterns that cut material weight while keeping the pati’s character and structural integrity.',pts:[]},
+ {id:'a-himalayas',kind:'article',title:'Building in the Himalayas: Reflections from the 2026 Construction Season',date:'2026-12',where:'Medium · Substack · LinkedIn',link:'',excerpt:'Reflections from a construction season on site in Upper Mustang — building with earth, timber and local craftsmen at altitude.',imgs:[]},
+ ...[['misc-1','Newari house facade','Sketch'],['misc-2','Brick courtyard building','Sketch'],['misc-3','Shrine under the tree','Sketch'],['misc-4','River and prayer flags','Sketch'],['misc-5','Temple square through an arch','Photo'],['misc-6','Light along a brick corridor','Photo'],['misc-7','Monsoon lane','Photo']]
+   .map((x,i)=>({id:'ph-'+x[0],kind:'photo',order:i+1,title:x[1],type:x[2],imgs:[I(x[0])]}))
+];
+for(const d of DEF)if(d.groups&&!d.imgs)d.imgs=d.groups.flatMap(g=>g.imgs);
+const CATS=['Commercial','Residential','Interior','Conservation','Practice','Academic'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okImg=r=>typeof r==='string'&&/^(img\/[\w.-]+|\/_blob\/[\w.-]+)$/.test(r);
+const okLink=u=>typeof u==='string'&&/^https:\/\//.test(u);
+const str=(v,n=4000)=>typeof v==='string'?v.slice(0,n):'';
+function clean(d,id){const k=['project','article','photo'].includes(d.kind)?d.kind:null;if(!k)return null;
+ return{id,kind:k,hidden:!!d.hidden,order:Number.isFinite(+d.order)?+d.order:0,title:str(d.title,200),sub:str(d.sub,200),cats:Array.isArray(d.cats)?d.cats.filter(c=>CATS.includes(c)):[],place:str(d.place,200),area:str(d.area,60),m2:Number.isFinite(+d.m2)?+d.m2:0,tools:str(d.tools,200),focus:str(d.focus,200),materials:str(d.materials,200),desc:str(d.desc),pts:Array.isArray(d.pts)?d.pts.map(x=>str(x,600)).filter(Boolean):[],imgs:Array.isArray(d.imgs)?d.imgs.filter(okImg):[],date:str(d.date,10),where:str(d.where,200),link:okLink(d.link)?d.link:'',excerpt:str(d.excerpt,1200),type:d.type==='Photo'?'Photo':'Sketch',badge:str(d.badge,60),extra:Array.isArray(d.extra)?d.extra.filter(x=>Array.isArray(x)).map(x=>[str(x[0],60),str(x[1],300)]).filter(x=>x[0]&&x[1]).slice(0,20):[],groups:Array.isArray(d.groups)?d.groups.map(g=>({name:str(g&&g.name,40),imgs:Array.isArray(g&&g.imgs)?g.imgs.filter(okImg):[],caps:Array.isArray(g&&g.caps)?g.caps.map(c=>str(c,160)):[]})).filter(g=>g.name&&g.imgs.length).slice(0,8):[],story:Array.isArray(d.story)?d.story.slice(0,20).map(x=>({h:str(x&&x.h,200),p:str(x&&x.p,3000),list:Array.isArray(x&&x.list)?x.list.map(y=>str(y,600)).filter(Boolean):[],bars:Array.isArray(x&&x.bars)?x.bars.filter(b=>Array.isArray(b)).map(b=>[str(b[0],120),Number.isFinite(+b[1])?+b[1]:0,str(b[2],40)]):[]})).filter(x=>x.h):[]}}
+let OV={};let ALL=[];
+function merge(){const m=new Map(DEF.map(d=>[d.id,clean(d,d.id)]));for(const[id,d]of Object.entries(OV)){if(d)m.set(id,d)}ALL=[...m.values()].filter(x=>x&&!x.hidden);renderAll()}
+const items=k=>ALL.filter(x=>x.kind===k);
+let st={cat:'All',q:'',sort:'feat',view:'grid',pcat:'All'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('rb-work2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('rb-work2',JSON.stringify({cat:st.cat,sort:st.sort,view:st.view}))}catch(e){}};
+let editor=false;
+
+/* hero rotation */
+const hi=$('#heroImg');const heroSet=[['img/th-axo-2.jpg','Experience Center — B.Arch thesis, axonometric'],['img/exp-hero.jpg','Experience Center, Biratnagar'],['img/tharu-1.jpg','Tharu Museum Experience Centre'],['img/lwang-1.jpg','Lwang Village, Kaski'],['img/th-north.jpg','Experience Center — B.Arch thesis'],['img/exp-3.jpg','Experience Center — green atrium']];let hk=0;
+setInterval(()=>{if(document.hidden||document.getElementById('intro')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;hk=(hk+1)%heroSet.length;hi.style.opacity=0;setTimeout(()=>{hi.src=heroSet[hk][0];$('#heroCap').textContent=heroSet[hk][1];hi.onload=()=>hi.style.opacity=1},800)},6000);
+
+/* projects */
+function chips(){const P=items('project');$('#chips').innerHTML=['All',...CATS].map(c=>{const n=c==='All'?P.length:P.filter(p=>p.cats.includes(c)).length;return n||c==='All'?`<button class="chip" data-c="${c}" aria-pressed="${st.cat===c}">${c}<small>${n}</small></button>`:''}).join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.c;save();chips();renderP()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();renderP()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;save();renderP()});
+const setView=v=>{st.view=v;save();$('#vGrid').setAttribute('aria-pressed',v==='grid');$('#vList').setAttribute('aria-pressed',v==='list');$('#grid').classList.toggle('list',v==='list')};
+$('#vGrid').onclick=()=>setView('grid');$('#vList').onclick=()=>setView('list');
+$('#reset').onclick=()=>{st.cat='All';st.q='';$('#q').value='';chips();renderP()};
+let shown=[];
+const editBtn=id=>editor?`<span class="edit" role="button" tabindex="0" data-edit="${esc(id)}">Edit</span>`:'';
+function renderP(){const P=items('project');if(st.cat!=='All'&&!P.some(p=>p.cats.includes(st.cat)))st.cat='All';
+ shown=P.filter(p=>(st.cat==='All'||p.cats.includes(st.cat))&&(!st.q||[p.title,p.sub,p.place,p.desc,p.tools,p.materials,p.cats.join(' ')].join(' ').toLowerCase().includes(st.q)));
+ shown.sort(st.sort==='area'?(a,b)=>b.m2-a.m2:st.sort==='az'?(a,b)=>a.title.localeCompare(b.title):(a,b)=>a.order-b.order);
+ $('#grid').innerHTML=shown.map(p=>`<div class="card" role="button" tabindex="0" data-id="${esc(p.id)}" aria-label="Open ${esc(p.title)}">${editBtn(p.id)}<div class="ph">${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}${p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="" loading="lazy">`:''}${p.imgs.length>1?`<div class="bar">${p.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div><div><div class="cat">${esc(p.cats.join(' · '))}</div><h3>${esc(p.title)}</h3><div class="meta">${p.place?`<span>${esc(p.place)}</span>`:''}${p.area?`<span>${esc(p.area)}</span>`:''}</div><p class="blurb">${esc(p.desc)}</p></div></div>`).join('');
+ $('#empty').style.display=shown.length?'none':'block'}
+const grid=$('#grid');
+grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c||e.pointerType==='touch')return;const ph=c.querySelector('.ph'),im=ph.querySelector('img');if(!im)return;const r=ph.getBoundingClientRect();if(e.clientY>r.bottom||e.clientY<r.top)return;
+ const p=ALL.find(x=>x.id===c.dataset.id);if(!p)return;const i=Math.min(p.imgs.length-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*p.imgs.length)));
+ if(im.getAttribute('src')!==p.imgs[i]){im.src=p.imgs[i];ph.querySelectorAll('.bar i').forEach((b,k)=>b.classList.toggle('on',k===i))}});
+const act=(e,fn)=>{if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;const ed=e.target.closest('[data-edit]');if(ed){e.preventDefault();e.stopPropagation();openEd(ed.dataset.edit);return}fn()};
+grid.addEventListener('click',e=>act(e,()=>{const c=e.target.closest('.card');if(c)location.hash='p-'+c.dataset.id}));
+grid.addEventListener('keydown',e=>act(e,()=>{const c=e.target.closest('.card');if(c){e.preventDefault();location.hash='p-'+c.dataset.id}}));
+
+/* articles */
+const fmtD=d=>{const m=/^(\d{4})-(\d{2})/.exec(d||'');return m?new Date(+m[1],+m[2]-1,1).toLocaleDateString('en',{month:'short',year:'numeric'}):''};
+function renderA(){const A=items('article').sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('#arts').innerHTML=A.length?A.map(a=>`<article class="art"><time>${esc(fmtD(a.date))}</time><div><h3>${esc(a.title)}</h3>${a.excerpt?`<p>${esc(a.excerpt)}</p>`:''}${a.where?`<div class="where">Published on ${esc(a.where)}</div>`:''}</div><div class="go">${a.imgs[0]?`<img src="${esc(a.imgs[0])}" alt="" loading="lazy">`:''}${a.link?`<a class="read" href="${esc(a.link)}">Read article →</a>`:''}${editor?`<button class="edit" data-edit="${esc(a.id)}">Edit</button>`:''}</div></article>`).join(''):'<p class="lab" style="padding:20px 0">Articles will appear here.</p>'}
+$('#arts').addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(b)openEd(b.dataset.edit)});
+
+/* photos */
+let pshown=[];
+function renderPh(){const Ph=items('photo').sort((a,b)=>a.order-b.order);const types=['All','Sketch','Photo'];
+ $('#pchips').innerHTML=types.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${st.pcat===t}">${t==='All'?'All':t==='Sketch'?'Sketches':'Photographs'}<small>${t==='All'?Ph.length:Ph.filter(p=>p.type===t).length}</small></button>`).join('');
+ pshown=Ph.filter(p=>st.pcat==='All'||p.type===st.pcat).filter(p=>p.imgs[0]);
+ $('#pgrid').innerHTML=pshown.map((p,i)=>`<figure class="ph-item" data-i="${i}" tabindex="0" role="button" aria-label="View ${esc(p.title)}">${editBtn(p.id)}<img src="${esc(p.imgs[0])}" alt="${esc(p.title)}" loading="lazy"><figcaption><span>${esc(p.title)}</span><span>${p.type}</span></figcaption></figure>`).join('')}
+$('#pchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.pcat=b.dataset.t;renderPh()});
+const pg=$('#pgrid');const openPh=e=>act(e,()=>{const f=e.target.closest('.ph-item');if(f){e.preventDefault();openPhotos(+f.dataset.i)}});
+pg.addEventListener('click',openPh);pg.addEventListener('keydown',openPh);
+
+function renderAll(){chips();renderP();renderA();renderPh();if(curP){const p=ALL.find(x=>x.id===curP.id);p?openP(p.id,gi):closeV()}else if(location.hash.startsWith('#p-')&&!M.classList.contains('open'))route()}
+
+/* viewer */
+const M=$('#modal'),tr=$('#track');let curP=null,gi=0,imgs=[],lastFocus=null;
+function fill(list,start){imgs=list;tr.innerHTML=list.map((x,i)=>`<figure class="${x.cap?'cap':''}"><img src="${esc(x.src)}" alt="${esc(x.cap||'Image '+(i+1))}" ${Math.abs(i-start)>1?'loading="lazy"':''}>${x.cap?`<figcaption>${esc(x.cap)}</figcaption>`:''}</figure>`).join('');
+ $('#thumbs').innerHTML=list.map((x,i)=>`<button data-i="${i}" aria-label="Image ${i+1}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`).join('');
+ const one=list.length<2;$('#gPrev').hidden=one;$('#gNext').hidden=one;$('#thumbs').hidden=one;
+ if(!M.classList.contains('open')){lastFocus=document.activeElement;M.classList.add('open');document.body.style.overflow='hidden';M.scrollTop=0}
+ gi=Math.min(start,list.length-1);requestAnimationFrame(()=>{tr.scrollLeft=gi*tr.clientWidth;upd()});$('#mClose').focus({preventScroll:true})}
+let gStarts=[];
+function openP(id,start=0){const p=ALL.find(x=>x.id===id&&x.kind==='project');if(!p)return;curP=p;
+ $('#mBar').textContent=p.title;$('#mTitle').textContent=p.title;$('#mType').textContent=[p.badge,p.cats.filter(c=>c!=='Academic').join(' · '),p.sub].filter(Boolean).join(' — ');
+ const story=p.story.map(x=>{const mx=Math.max(1,...x.bars.map(b=>b[1]));return`<section class="st"><h4>${esc(x.h)}</h4>${x.p?`<p>${esc(x.p)}</p>`:''}${x.bars.length?`<div class="bars">${x.bars.map(b=>`<div class="br"><span>${esc(b[0])}</span><b>${esc(b[2])}</b><i><em style="width:${(b[1]/mx*100).toFixed(1)}%"></em></i></div>`).join('')}</div>`:''}${x.list.length?`<ul>${x.list.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:''}</section>`}).join('');
+ $('#mDesc').innerHTML=(p.desc?`<p class="lead">${esc(p.desc)}</p>`:'')+(p.pts.length?`<ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+story;
+ $('#specs').innerHTML=[['Location',p.place],['Area',p.area],['Typology',p.cats.join(', ')],...p.extra,['Software',p.tools],['Focus',p.focus],['Materials',p.materials]].filter(s=>s[1]).map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('');
+ $('#mbody').hidden=false;
+ const gf=p.groups.flatMap(g=>g.imgs),useG=gf.length&&gf.join('|')===p.imgs.join('|');let list;gStarts=[];
+ if(useG){list=[];p.groups.forEach(g=>{gStarts.push([g.name,list.length]);g.imgs.forEach((src,k)=>list.push({src,cap:g.caps[k]||''}))})}else list=p.imgs.map(s=>({src:s}));
+ $('#gchips').innerHTML=gStarts.map(([n,i],k)=>`<button class="chip" data-gi="${i}" aria-pressed="false">${esc(n)}<small>${(k+1<gStarts.length?gStarts[k+1][1]:list.length)-i}</small></button>`).join('');$('#gchips').hidden=!gStarts.length;
+ fill(list,start)}
+function openPhotos(i){curP=null;gStarts=[];$('#gchips').hidden=true;$('#mBar').textContent='Sketches & Photography';$('#mbody').hidden=true;fill(pshown.map(p=>({src:p.imgs[0],cap:p.title+' — '+p.type})),i)}
+function closeV(){M.classList.remove('open');document.body.style.overflow='';curP=null;if(location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search+'#work');lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+function jump(i){if(!imgs.length)return;gi=Math.max(0,Math.min(i,imgs.length-1));tr.scrollLeft=gi*tr.clientWidth;upd()}
+function go(i){if(!imgs.length)return;gi=(i+imgs.length)%imgs.length;tr.scrollTo({left:gi*tr.clientWidth,behavior:'smooth'});upd()}
+function upd(){$('#count').textContent=`${gi+1} / ${imgs.length}`;let ag=-1;gStarts.forEach(([,i],k)=>{if(gi>=i)ag=k});[...$('#gchips').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===ag));[...$('#thumbs').children].forEach((b,k)=>b.classList.toggle('on',k===gi))}
+let stt;tr.addEventListener('scroll',()=>{clearTimeout(stt);stt=setTimeout(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(i!==gi&&i<imgs.length){gi=i;upd()}},80)});
+$('#gPrev').onclick=()=>go(gi-1);$('#gNext').onclick=()=>go(gi+1);
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('#gchips').addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(b)jump(+b.dataset.gi)});
+$('#mClose').onclick=closeV;
+$('#mCta').addEventListener('click',e=>{e.preventDefault();const t=curP?curP.title:'';closeV();setTimeout(()=>{document.getElementById('contact').scrollIntoView({behavior:'smooth'});const m=document.getElementById('qMsg');if(m&&t&&!m.value){m.value='I saw your '+t+' project and would like to discuss something similar.';m.dispatchEvent(new Event('input'))}},60)});
+const step=d=>{if(!curP)return;const list=shown.length?shown:items('project'),k=list.findIndex(x=>x.id===curP.id);location.hash='p-'+list[(k+d+list.length)%list.length].id};
+$('#mPrevP').onclick=()=>step(-1);$('#mNextP').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if($('#ed').classList.contains('open')){if(e.key==='Escape')closeEd();return}if(!M.classList.contains('open'))return;if(e.key==='Escape')closeV();else if(e.key==='ArrowRight'){e.preventDefault();go(gi+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(gi-1)}});
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith('p-'))openP(h.slice(2));else if(M.classList.contains('open')&&curP)closeV()};
+addEventListener('hashchange',route);
+
+$('#thesis').addEventListener('click',e=>{const b=e.target.closest('[data-thg]');if(!b)return;openP('experience');const g=gStarts.find(x=>x[0]===b.dataset.thg);if(g)requestAnimationFrame(()=>requestAnimationFrame(()=>jump(g[1])))});
+/* enquiry helper */
+const qBody=()=>{const n=$('#qName').value.trim(),t=$('#qType').value,l=$('#qLoc').value.trim(),m=$('#qMsg').value.trim();return{sub:'Project enquiry: '+t+(l?' — '+l:''),body:`Hello Rakesh,\n\n${m||'I would like to talk about a project.'}\n\nProject type: ${t}${l?'\nLocation: '+l:''}\n\n${n?'Thanks,\n'+n:'Thanks'}`}};
+const qUpd=()=>{const q=qBody();$('#qMail').href='mailto:rakeshbahardar1@gmail.com?subject='+encodeURIComponent(q.sub)+'&body='+encodeURIComponent(q.body)};
+['#qName','#qType','#qLoc','#qMsg'].forEach(id=>$(id).addEventListener('input',qUpd));qUpd();
+$('#qCopy').onclick=async()=>{const q=qBody();try{await navigator.clipboard.writeText('To: rakeshbahardar1@gmail.com\nSubject: '+q.sub+'\n\n'+q.body);$('#qSt').textContent='Copied — paste it into an email or message.'}catch(e){$('#qSt').textContent='Couldn’t copy here — select the text and copy it instead.'}};
+$('#replay').onclick=e=>{e.preventDefault();try{localStorage.removeItem('rb-intro')}catch(x){}location.hash='intro';location.reload()};
+/* ---------- owner editing ---------- */
+let db=null,assets=null,edItem=null,edImgs=[],busy=false;
+const F=$('#edForm');
+function field(n,l,v,t='text',extra=''){return`<label>${l}<input name="${n}" type="${t}" value="${esc(v)}" ${extra}></label>`}
+function openEd(id,kind){if(!editor||!db)return;const it=id?ALL.find(x=>x.id===id):null;kind=it?it.kind:kind;edItem={id:it?it.id:kind[0]+'-'+Date.now().toString(36),kind,isNew:!it,builtin:!!(it&&DEF.some(d=>d.id===it.id)),order:it?it.order:-Math.floor(Date.now()/1000)};
+ const v=it||{title:'',sub:'',cats:[],place:'',area:'',m2:0,tools:'',focus:'',materials:'',desc:'',pts:[],imgs:[],date:'',where:'',link:'',excerpt:'',type:'Sketch'};
+ edImgs=v.imgs.map(r=>({ref:r,src:r}));
+ const name={project:'project',article:'article',photo:'sketch or photo'}[kind];
+ let h=`<h3>${it?'Edit':'Add'} ${name}</h3>`;
+ if(kind==='project')h+=field('title','Project name *',v.title,'text','required maxlength="200"')+`<div class="two">${field('sub','Short subtitle',v.sub)}${field('badge','Badge (e.g. B.Arch Thesis · 2025)',v.badge||'')}</div>`
+  +`<div><div class="lab" style="margin-bottom:6px">Typology</div><div class="cats">${CATS.map(c=>`<label><input type="checkbox" name="cats" value="${c}" ${v.cats.includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>`
+  +`<div class="two">${field('place','Location',v.place)}${field('area','Site area (as shown)',v.area,'text','placeholder="e.g. 1,200 sq ft"')}</div>`
+  +`<div class="two">${field('m2','Site area in m² (for sorting)',v.m2||'','number','min="0" step="any"')}${field('tools','Software',v.tools)}</div>`
+  +`<div class="two">${field('focus','Focus / your role',v.focus)}${field('materials','Materials',v.materials)}</div>`
+  +`<label>Description<textarea name="desc">${esc(v.desc)}</textarea></label><label>Key points — one per line<textarea name="pts" style="min-height:80px">${esc(v.pts.join('\n'))}</textarea></label>`;
+ if(kind==='article')h+=field('title','Title *',v.title,'text','required maxlength="200"')+`<div class="two">${field('date','Published (month)',v.date,'month')}${field('where','Published on',v.where,'text','placeholder="Medium · Substack · LinkedIn"')}</div>`
+  +field('link','Link to the article (https://…)',v.link,'url','placeholder="https://"')+`<label>Short summary<textarea name="excerpt">${esc(v.excerpt)}</textarea></label>`;
+ if(kind==='photo')h+=`<div class="two">${field('title','Caption *',v.title,'text','required maxlength="200"')}<label>Type<select name="type"><option ${v.type==='Sketch'?'selected':''}>Sketch</option><option ${v.type==='Photo'?'selected':''}>Photo</option></select></label></div>`;
+ const multi=kind==='project';
+ h+=`<div><div class="lab" style="margin-bottom:6px">${multi?'Images — the first one is the cover':kind==='article'?'Cover image (optional)':'Image *'}</div><div class="imgs" id="edImgs"></div>
+  <label class="drop" style="margin-top:8px;cursor:pointer">Choose or drop ${multi?'images':'an image'} (JPEG, PNG, WebP)<input type="file" id="edFile" accept="image/jpeg,image/png,image/webp,image/gif" ${multi?'multiple':''} hidden></label></div>
+  <div class="acts"><span class="st" id="edSt"></span>${it?`<button type="button" class="btn warn" id="edDel">${edItem.builtin?'Remove from site':'Delete'}</button>`:''}<button type="button" class="btn" id="edCancel">Cancel</button><button class="btn dark" id="edSave">Save</button></div>`;
+ F.innerHTML=h;drawImgs();$('#ed').classList.add('open');document.body.style.overflow='hidden';F.querySelector('input').focus();
+ $('#edFile').onchange=e=>addFiles(e.target.files);
+ const dr=F.querySelector('.drop');dr.ondragover=e=>e.preventDefault();dr.ondrop=e=>{e.preventDefault();addFiles(e.dataTransfer.files)};
+ $('#edCancel').onclick=closeEd;
+ const del=$('#edDel');if(del)del.onclick=()=>{if(del.dataset.sure){doDelete()}else{del.dataset.sure=1;del.textContent='Click again to confirm'}}}
+function addFiles(fs){const multi=edItem.kind==='project';for(const f of fs){if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type))continue;if(f.size>32*1024*1024){status('One file is over 32 MB and was skipped.');continue}
+ const it={file:f,src:URL.createObjectURL(f)};if(multi)edImgs.push(it);else edImgs=[it]}drawImgs()}
+function drawImgs(){const multi=edItem.kind==='project';$('#edImgs').innerHTML=edImgs.map((x,i)=>`<div><img src="${esc(x.src)}" alt=""><button type="button" class="rm" data-rm="${i}" aria-label="Remove image">✕</button>${multi&&i?`<button type="button" class="cv" data-cv="${i}" aria-label="Make cover">★</button>`:''}${multi&&!i?'<small>Cover</small>':''}</div>`).join('');
+ $('#edImgs').onclick=e=>{const r=e.target.closest('[data-rm]'),c=e.target.closest('[data-cv]');if(r)edImgs.splice(+r.dataset.rm,1);if(c){const[x]=edImgs.splice(+c.dataset.cv,1);edImgs.unshift(x)}drawImgs()}}
+const status=t=>{const s=$('#edSt');if(s)s.textContent=t};
+function closeEd(){if(busy)return;$('#ed').classList.remove('open');document.body.style.overflow=M.classList.contains('open')?'hidden':'';edImgs.forEach(x=>x.file&&URL.revokeObjectURL(x.src))}
+F.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const fd=new FormData(F),k=edItem.kind,t=(fd.get('title')||'').trim();
+ if(!t){status('Please add a '+(k==='photo'?'caption':'title')+'.');return}
+ if(k==='photo'&&!edImgs.length){status('Please add an image.');return}
+ const link=(fd.get('link')||'').trim();if(link&&!okLink(link)){status('The link must start with https://');return}
+ busy=true;$('#edSave').disabled=true;
+ try{const refs=[];const toUp=edImgs.filter(x=>x.file).length;let n=0;
+  for(const x of edImgs){if(x.ref){refs.push(x.ref);continue}if(!assets)throw new Error('Uploads are not available here.');n++;status(`Uploading image ${n} of ${toUp}…`);const a=await assets.upload(x.file);refs.push('/_blob/'+a.id)}
+  status('Saving…');
+  const prev=ALL.find(x=>x.id===edItem.id)||{};const doc={kind:k,order:edItem.order,title:t,imgs:refs,updated:Date.now()};if(k==='project'){for(const f of['extra','groups','story'])if(prev[f]&&prev[f].length)doc[f]=prev[f];doc.badge=(fd.get('badge')||'').trim()}
+  if(k==='project')Object.assign(doc,{sub:fd.get('sub').trim(),cats:fd.getAll('cats'),place:fd.get('place').trim(),area:fd.get('area').trim(),m2:+fd.get('m2')||0,tools:fd.get('tools').trim(),focus:fd.get('focus').trim(),materials:fd.get('materials').trim(),desc:fd.get('desc').trim(),pts:fd.get('pts').split('\n').map(s=>s.trim()).filter(Boolean)});
+  if(k==='article')Object.assign(doc,{date:fd.get('date')||'',where:fd.get('where').trim(),link,excerpt:fd.get('excerpt').trim()});
+  if(k==='photo')doc.type=fd.get('type')==='Photo'?'Photo':'Sketch';
+  await db.collection('items').doc(edItem.id).set(doc);
+  OV[edItem.id]=clean(doc,edItem.id);busy=false;closeEd();merge();
+ }catch(err){busy=false;$('#edSave').disabled=false;status(err&&err.code==='quota_exceeded'?'Storage is full — remove some items first.':'Could not save: '+((err&&err.message)||'please try again.'))}});
+async function doDelete(){busy=true;status('Removing…');try{const ref=db.collection('items').doc(edItem.id);
+ if(edItem.builtin)await ref.set({kind:edItem.kind,hidden:true});else await ref.delete();
+ if(edItem.builtin)OV[edItem.id]={...clean({kind:edItem.kind},edItem.id),hidden:true};else delete OV[edItem.id];busy=false;closeEd();merge()}
+ catch(err){busy=false;status('Could not remove: '+((err&&err.message)||'please try again.'))}}
+$('#ownerBar').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)openEd(null,b.dataset.add)});
+
+async function boot(){const use=n=>window.claude&&typeof window.claude.use==='function'?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ db=await use('db');if(!db)return;
+ let timer=setTimeout(()=>{if(editor)$('#ownerNote').textContent='Saved changes can’t be reached right now — showing the built-in work.'},10000);
+ db.collection('items').onSnapshot(snap=>{const o={};for(const d of snap.docs){const c=clean(d.data()||{},d.id);if(c)o[d.id]=c}OV=o;merge();if(!snap.metadata.fromCache)clearTimeout(timer)},()=>clearTimeout(timer));
+ const user=await use('user');const can=user?await user.canEdit().catch(()=>false):false;
+ if(can){editor=true;assets=await use('assets');$('#ownerBar').classList.add('on');if(!assets)$('#ownerNote').textContent='Image uploads aren’t available in this view — text edits still save.';renderAll()}}
+
+$('#sort').value=st.sort;setView(st.view);merge();route();boot();
+}
+</script>
+</body>
+</html>
