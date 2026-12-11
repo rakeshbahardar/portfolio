@@ -256,7 +256,7 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
 .nav nav a.navcta{color:var(--bg);background:var(--ink);padding:8px 16px;border-radius:999px;margin-left:6px}.nav nav a.navcta:hover{color:var(--bg);opacity:.88}
 @media(max-width:640px){.nav{flex-wrap:wrap;gap:0;position:relative}.nav nav{margin-left:0;gap:0 16px}}
 </style>
-<header class="nav"><b><i></i>Rakesh Bahardar</b><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#sketches">Sketches</a><a href="#contact" class="navcta">Let&#39;s talk</a></nav></header>
+<header class="nav"><b><i></i>Rakesh Bahardar</b><nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#sketches">Sketches</a><a href="#instagram">Instagram</a><a href="#contact" class="navcta">Let&#39;s talk</a></nav></header>
 
 <style>
 .hero{padding:clamp(48px,7vw,104px) max(5vw,16px) clamp(32px,4vw,56px)}
@@ -345,7 +345,7 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
 
 <section class="band" id="work" style="padding-top:clamp(32px,4vw,56px)">
   <div class="wrap">
-    <div class="owner" id="ownerBar"><span id="ownerNote">Only you see this. Add work and it appears on the site right away.</span><button class="btn dark" data-add="project">+ Project</button><button class="btn" data-add="article">+ Article</button><button class="btn" data-add="photo">+ Sketch or photo</button></div>
+    <div class="owner" id="ownerBar"><span id="ownerNote">Only you see this. Add work and it appears on the site right away.</span><button class="btn dark" data-add="project">+ Project</button><button class="btn" data-add="article">+ Article</button><button class="btn" data-add="photo">+ Sketch or photo</button><button class="btn" data-add="reel">+ Instagram post</button></div>
     <div class="sh"><div><div class="lab">Selected work, 2019 – present</div><h2>Work</h2></div><p>Design, interiors, documentation and research — from homes and cafés in Kathmandu to a village study in Kaski and a commercial hub in Biratnagar. Open any project for drawings, specs and the full set of images.</p></div>
     <div class="ctrl" role="toolbar" aria-label="Project controls">
       <div class="chips" id="chips"></div>
@@ -464,6 +464,35 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
     <div class="pgrid" id="pgrid"></div>
   </div>
 </section>
+
+<style>
+.ig{border-top:1px solid var(--line)}
+.ig .sh a.btn{flex:none}
+.ser{margin-top:34px}.ser h3{font-size:20px;display:flex;align-items:baseline;gap:10px;margin-bottom:14px}.ser h3 small{font-size:14px;font-weight:400;color:var(--mute)}
+.ser p.sd{color:var(--mute);margin:-8px 0 14px;font-size:15px}
+.rrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.rc{flex:0 0 200px;scroll-snap-align:start;text-decoration:none;color:inherit;display:grid;gap:8px;cursor:pointer}
+.rv{position:relative;width:200px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#e9ddd0,#c9b8a4)}
+.rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv iframe{position:absolute;left:0;top:0;width:326px;height:580px;border:0;transform:scale(.6135);transform-origin:0 0;pointer-events:none;background:#fff}
+.rv .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:#0008;color:#fff;display:grid;place-items:center;font-size:18px;transition:transform .2s}
+.rc:hover .play{transform:scale(1.1)}
+.rv .tag{position:absolute;left:8px;top:8px;background:#000a;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
+.rc b{font-weight:500;font-size:15px;line-height:1.3}
+.rc.soon .rv{display:grid;place-items:center;text-align:center;padding:16px;color:#5b4838;font-size:14px}
+.rmod{position:fixed;inset:0;z-index:70;background:#000c;display:none;place-items:center;padding:16px}.rmod.open{display:grid}
+.rbox{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:12px;width:min(420px,100%);max-height:94vh}
+.rbox iframe{width:100%;height:min(72vh,640px);border:0;border-radius:8px;background:#fff}
+.rbox .acts{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+</style>
+<section class="band ig" id="instagram">
+  <div class="wrap">
+    <div class="sh"><div><div class="lab">@_wandering_architect</div><h2>On Instagram</h2></div><p>Short films and posts from site, studio and the road — how buildings are made, a day in the life of an architect, and places worth seeing.</p></div>
+    <a class="btn dark" href="https://www.instagram.com/_wandering_architect/" target="_blank" rel="noopener">Follow on Instagram</a>
+    <div id="series"></div>
+  </div>
+</section>
+<div class="rmod" id="rmod" role="dialog" aria-modal="true" aria-label="Instagram preview"><div class="rbox"><iframe id="rframe" title="Instagram post" allow="autoplay; encrypted-media" allowfullscreen></iframe><div class="acts"><a class="btn dark" id="rgo" href="#" target="_blank" rel="noopener">Watch on Instagram</a><button class="btn" id="rclose">Close</button></div></div></div>
 
 <style>
 .about{border-top:1px solid var(--line)}
@@ -589,7 +618,10 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
 .imgs div{position:relative;aspect-ratio:4/3;background:var(--soft)}.imgs img{width:100%;height:100%;object-fit:cover}
 .imgs button{position:absolute;top:4px;min-width:30px;min-height:30px;border:0;border-radius:999px;background:var(--card);cursor:pointer;font-size:13px}.imgs .rm{right:4px}.imgs .cv{left:4px}
-.imgs small{position:absolute;left:4px;bottom:4px;background:var(--ink);color:var(--bg);font-size:11px;padding:1px 6px}
+.imgs div[draggable]{cursor:grab}.imgs div.drag{opacity:.4}.imgs div.over{outline:2px solid var(--acc);outline-offset:2px}
+.imgs .ml,.imgs .mr{top:auto;bottom:4px}.imgs .ml{left:4px}.imgs .mr{right:4px}.imgs .cv{left:4px}
+.imgs .pos{position:absolute;right:40px;top:6px;background:var(--ink);color:var(--bg);font-size:11px;padding:1px 6px;border-radius:999px}
+.imgs small{position:absolute;left:4px;top:8px;background:var(--ink);color:var(--bg);font-size:11px;padding:1px 6px}
 .drop{border:1px dashed var(--line);border-radius:8px;padding:16px;text-align:center;color:var(--mute);font-size:15px}
 .ed .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.ed .acts .st{margin-right:auto;font-size:14px;color:var(--mute)}
 .btn.warn{color:var(--acc);border-color:var(--acc)}
@@ -657,11 +689,13 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const okImg=r=>typeof r==='string'&&/^(img\/[\w.-]+|\/_blob\/[\w.-]+)$/.test(r);
 const okLink=u=>typeof u==='string'&&/^https:\/\//.test(u);
+const IGRE=/^https:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/;const okIG=u=>typeof u==='string'&&IGRE.test(u);
+const SERIES=['Education series','Daily life','Travel photography','Carousels'];
 const str=(v,n=4000)=>typeof v==='string'?v.slice(0,n):'';
-function clean(d,id){const k=['project','article','photo'].includes(d.kind)?d.kind:null;if(!k)return null;
- return{id,kind:k,hidden:!!d.hidden,order:Number.isFinite(+d.order)?+d.order:0,title:str(d.title,200),sub:str(d.sub,200),cats:Array.isArray(d.cats)?d.cats.filter(c=>CATS.includes(c)):[],place:str(d.place,200),area:str(d.area,60),m2:Number.isFinite(+d.m2)?+d.m2:0,tools:str(d.tools,200),focus:str(d.focus,200),materials:str(d.materials,200),desc:str(d.desc),pts:Array.isArray(d.pts)?d.pts.map(x=>str(x,600)).filter(Boolean):[],imgs:Array.isArray(d.imgs)?d.imgs.filter(okImg):[],date:str(d.date,10),where:str(d.where,200),link:okLink(d.link)?d.link:'',excerpt:str(d.excerpt,1200),type:d.type==='Photo'?'Photo':'Sketch',badge:str(d.badge,60),extra:Array.isArray(d.extra)?d.extra.filter(x=>Array.isArray(x)).map(x=>[str(x[0],60),str(x[1],300)]).filter(x=>x[0]&&x[1]).slice(0,20):[],groups:Array.isArray(d.groups)?d.groups.map(g=>({name:str(g&&g.name,40),imgs:Array.isArray(g&&g.imgs)?g.imgs.filter(okImg):[],caps:Array.isArray(g&&g.caps)?g.caps.map(c=>str(c,160)):[]})).filter(g=>g.name&&g.imgs.length).slice(0,8):[],story:Array.isArray(d.story)?d.story.slice(0,20).map(x=>({h:str(x&&x.h,200),p:str(x&&x.p,3000),list:Array.isArray(x&&x.list)?x.list.map(y=>str(y,600)).filter(Boolean):[],bars:Array.isArray(x&&x.bars)?x.bars.filter(b=>Array.isArray(b)).map(b=>[str(b[0],120),Number.isFinite(+b[1])?+b[1]:0,str(b[2],40)]):[]})).filter(x=>x.h):[]}}
-let OV={};let ALL=[];
-function merge(){const m=new Map(DEF.map(d=>[d.id,clean(d,d.id)]));for(const[id,d]of Object.entries(OV)){if(d)m.set(id,d)}ALL=[...m.values()].filter(x=>x&&!x.hidden);renderAll()}
+function clean(d,id){const k=['project','article','photo','reel'].includes(d.kind)?d.kind:null;if(!k)return null;
+ return{id,kind:k,hidden:!!d.hidden,order:Number.isFinite(+d.order)?+d.order:0,title:str(d.title,200),sub:str(d.sub,200),cats:Array.isArray(d.cats)?d.cats.filter(c=>CATS.includes(c)):[],place:str(d.place,200),area:str(d.area,60),m2:Number.isFinite(+d.m2)?+d.m2:0,tools:str(d.tools,200),focus:str(d.focus,200),materials:str(d.materials,200),desc:str(d.desc),pts:Array.isArray(d.pts)?d.pts.map(x=>str(x,600)).filter(Boolean):[],imgs:Array.isArray(d.imgs)?d.imgs.filter(okImg):[],date:str(d.date,10),where:str(d.where,200),link:okLink(d.link)?d.link:'',excerpt:str(d.excerpt,1200),type:d.type==='Photo'?'Photo':'Sketch',series:SERIES.includes(d.series)?d.series:SERIES[0],ig:okIG(d.link)?d.link:'',badge:str(d.badge,60),extra:Array.isArray(d.extra)?d.extra.filter(x=>Array.isArray(x)).map(x=>[str(x[0],60),str(x[1],300)]).filter(x=>x[0]&&x[1]).slice(0,20):[],groups:Array.isArray(d.groups)?d.groups.map(g=>({name:str(g&&g.name,40),imgs:Array.isArray(g&&g.imgs)?g.imgs.filter(okImg):[],caps:Array.isArray(g&&g.caps)?g.caps.map(c=>str(c,160)):[]})).filter(g=>g.name&&g.imgs.length).slice(0,8):[],story:Array.isArray(d.story)?d.story.slice(0,20).map(x=>({h:str(x&&x.h,200),p:str(x&&x.p,3000),list:Array.isArray(x&&x.list)?x.list.map(y=>str(y,600)).filter(Boolean):[],bars:Array.isArray(x&&x.bars)?x.bars.filter(b=>Array.isArray(b)).map(b=>[str(b[0],120),Number.isFinite(+b[1])?+b[1]:0,str(b[2],40)]):[]})).filter(x=>x.h):[]}}
+let OV={},OVF={};let ALL=[];
+function merge(){const m=new Map(DEF.map(d=>[d.id,clean(d,d.id)]));for(const src of[OVF,OV])for(const[id,d]of Object.entries(src)){if(d)m.set(id,d)}ALL=[...m.values()].filter(x=>x&&!x.hidden);renderAll()}
 const items=k=>ALL.filter(x=>x.kind===k);
 let st={cat:'All',q:'',sort:'feat',view:'grid',pcat:'All'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('rb-work2')||'{}'))}catch(e){}
@@ -711,7 +745,7 @@ $('#pchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!
 const pg=$('#pgrid');const openPh=e=>act(e,()=>{const f=e.target.closest('.ph-item');if(f){e.preventDefault();openPhotos(+f.dataset.i)}});
 pg.addEventListener('click',openPh);pg.addEventListener('keydown',openPh);
 
-function renderAll(){chips();renderP();renderA();renderPh();if(curP){const p=ALL.find(x=>x.id===curP.id);p?openP(p.id,gi):closeV()}else if(location.hash.startsWith('#p-')&&!M.classList.contains('open'))route()}
+function renderAll(){chips();renderP();renderA();renderPh();renderR();if(curP){const p=ALL.find(x=>x.id===curP.id);p?openP(p.id,gi):closeV()}else if(location.hash.startsWith('#p-')&&!M.classList.contains('open'))route()}
 
 /* viewer */
 const M=$('#modal'),tr=$('#track');let curP=null,gi=0,imgs=[],lastFocus=null;
@@ -728,7 +762,7 @@ function openP(id,start=0){const p=ALL.find(x=>x.id===id&&x.kind==='project');if
  $('#specs').innerHTML=[['Location',p.place],['Area',p.area],['Typology',p.cats.join(', ')],...p.extra,['Software',p.tools],['Focus',p.focus],['Materials',p.materials]].filter(s=>s[1]).map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('');
  $('#mbody').hidden=false;
  const gf=p.groups.flatMap(g=>g.imgs),useG=gf.length&&gf.join('|')===p.imgs.join('|');let list;gStarts=[];
- if(useG){list=[];p.groups.forEach(g=>{gStarts.push([g.name,list.length]);g.imgs.forEach((src,k)=>list.push({src,cap:g.caps[k]||''}))})}else list=p.imgs.map(s=>({src:s}));
+ if(useG){list=[];p.groups.forEach(g=>{gStarts.push([g.name,list.length]);g.imgs.forEach((src,k)=>list.push({src,cap:g.caps[k]||''}))})}else{const cm={};p.groups.forEach(g=>g.imgs.forEach((src,k)=>{cm[src]=g.caps[k]||''}));list=p.imgs.map(s=>({src:s,cap:cm[s]||''}))}
  $('#gchips').innerHTML=gStarts.map(([n,i],k)=>`<button class="chip" data-gi="${i}" aria-pressed="false">${esc(n)}<small>${(k+1<gStarts.length?gStarts[k+1][1]:list.length)-i}</small></button>`).join('');$('#gchips').hidden=!gStarts.length;
  fill(list,start)}
 function openPhotos(i){curP=null;gStarts=[];$('#gchips').hidden=true;$('#mBar').textContent='Sketches & Photography';$('#mbody').hidden=true;fill(pshown.map(p=>({src:p.imgs[0],cap:p.title+' — '+p.type})),i)}
@@ -749,6 +783,20 @@ const route=()=>{const h=location.hash.slice(1);if(h.startsWith('p-'))openP(h.sl
 addEventListener('hashchange',route);
 
 $('#thesis').addEventListener('click',e=>{const b=e.target.closest('[data-thg]');if(!b)return;openP('experience');const g=gStarts.find(x=>x[0]===b.dataset.thg);if(g)requestAnimationFrame(()=>requestAnimationFrame(()=>jump(g[1])))});
+/* instagram */
+const canEmbed=!(window.claude&&typeof window.claude.use==='function');
+const SDESC={'Education series':'How buildings are made — rammed earth, materials and details, explained simply.','Daily life':'A day in the life of an architect, from studio to site.','Travel photography':'Places, light and architecture from the road.','Carousels':'Swipe-through stories, drawings and process.'};
+const igEmbed=u=>{const m=IGRE.exec(u||'');if(!m)return'';const t=m[2]==='reels'?'reel':m[2];return`https://www.instagram.com/${t}/${m[3]}/embed/`};
+function renderR(){const R=items('reel').filter(r=>r.ig).sort((a,b)=>a.order-b.order);
+ $('#series').innerHTML=SERIES.map(se=>{const L=R.filter(r=>r.series===se);
+  return`<div class="ser"><h3>${se}<small>${L.length?L.length+(L.length>1?' posts':' post'):''}</small></h3><p class="sd">${SDESC[se]}</p><div class="rrow">${L.length?L.map(r=>`<a class="rc" href="${esc(r.ig)}" target="_blank" rel="noopener" data-rid="${esc(r.id)}">${editor?`<span class="edit" role="button" tabindex="0" data-edit="${esc(r.id)}">Edit</span>`:''}<div class="rv">${r.imgs[0]?`<img src="${esc(r.imgs[0])}" alt="" loading="lazy">`:canEmbed?`<iframe src="${esc(igEmbed(r.ig))}" loading="lazy" tabindex="-1" title="" scrolling="no"></iframe>`:''}<span class="tag">${se==='Carousels'?'Carousel':'Reel'}</span><span class="play">▶</span></div><b>${esc(r.title)}</b></a>`).join('')
+   :`<a class="rc soon" href="https://www.instagram.com/_wandering_architect/" target="_blank" rel="noopener"><div class="rv">New posts coming soon — follow @_wandering_architect</div></a>`}</div></div>`}).join('')}
+$('#series').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]');if(ed){e.preventDefault();e.stopPropagation();openEd(ed.dataset.edit);return}
+ const c=e.target.closest('.rc[data-rid]');if(!c||!canEmbed)return;const r=ALL.find(x=>x.id===c.dataset.rid);if(!r)return;e.preventDefault();
+ $('#rframe').src=igEmbed(r.ig);$('#rgo').href=r.ig;$('#rmod').classList.add('open');document.body.style.overflow='hidden';$('#rclose').focus()});
+const rClose=()=>{$('#rmod').classList.remove('open');$('#rframe').src='about:blank';document.body.style.overflow=''};
+$('#rclose').onclick=rClose;$('#rmod').addEventListener('click',e=>{if(e.target.id==='rmod')rClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rmod').classList.contains('open'))rClose()});
 /* enquiry helper */
 const qBody=()=>{const n=$('#qName').value.trim(),t=$('#qType').value,l=$('#qLoc').value.trim(),m=$('#qMsg').value.trim();return{sub:'Project enquiry: '+t+(l?' — '+l:''),body:`Hello Rakesh,\n\n${m||'I would like to talk about a project.'}\n\nProject type: ${t}${l?'\nLocation: '+l:''}\n\n${n?'Thanks,\n'+n:'Thanks'}`}};
 const qUpd=()=>{const q=qBody();$('#qMail').href='mailto:rakeshbahardar1@gmail.com?subject='+encodeURIComponent(q.sub)+'&body='+encodeURIComponent(q.body)};
@@ -762,7 +810,7 @@ function field(n,l,v,t='text',extra=''){return`<label>${l}<input name="${n}" typ
 function openEd(id,kind){if(!editor||!db)return;const it=id?ALL.find(x=>x.id===id):null;kind=it?it.kind:kind;edItem={id:it?it.id:kind[0]+'-'+Date.now().toString(36),kind,isNew:!it,builtin:!!(it&&DEF.some(d=>d.id===it.id)),order:it?it.order:-Math.floor(Date.now()/1000)};
  const v=it||{title:'',sub:'',cats:[],place:'',area:'',m2:0,tools:'',focus:'',materials:'',desc:'',pts:[],imgs:[],date:'',where:'',link:'',excerpt:'',type:'Sketch'};
  edImgs=v.imgs.map(r=>({ref:r,src:r}));
- const name={project:'project',article:'article',photo:'sketch or photo'}[kind];
+ const name={project:'project',article:'article',photo:'sketch or photo',reel:'Instagram post'}[kind];
  let h=`<h3>${it?'Edit':'Add'} ${name}</h3>`;
  if(kind==='project')h+=field('title','Project name *',v.title,'text','required maxlength="200"')+`<div class="two">${field('sub','Short subtitle',v.sub)}${field('badge','Badge (e.g. B.Arch Thesis · 2025)',v.badge||'')}</div>`
   +`<div><div class="lab" style="margin-bottom:6px">Typology</div><div class="cats">${CATS.map(c=>`<label><input type="checkbox" name="cats" value="${c}" ${v.cats.includes(c)?'checked':''}>${c}</label>`).join('')}</div></div>`
@@ -772,9 +820,10 @@ function openEd(id,kind){if(!editor||!db)return;const it=id?ALL.find(x=>x.id===i
   +`<label>Description<textarea name="desc">${esc(v.desc)}</textarea></label><label>Key points — one per line<textarea name="pts" style="min-height:80px">${esc(v.pts.join('\n'))}</textarea></label>`;
  if(kind==='article')h+=field('title','Title *',v.title,'text','required maxlength="200"')+`<div class="two">${field('date','Published (month)',v.date,'month')}${field('where','Published on',v.where,'text','placeholder="Medium · Substack · LinkedIn"')}</div>`
   +field('link','Link to the article (https://…)',v.link,'url','placeholder="https://"')+`<label>Short summary<textarea name="excerpt">${esc(v.excerpt)}</textarea></label>`;
+ if(kind==='reel')h+=`<div class="two">${field('title','Title *',v.title,'text','required maxlength="200"')}<label>Series<select name="series">${SERIES.map(x=>`<option ${(v.series||SERIES[0])===x?'selected':''}>${x}</option>`).join('')}</select></label></div>`+field('link','Instagram link * (reel or post)',v.ig||v.link||'','url','placeholder="https://www.instagram.com/reel/…"');
  if(kind==='photo')h+=`<div class="two">${field('title','Caption *',v.title,'text','required maxlength="200"')}<label>Type<select name="type"><option ${v.type==='Sketch'?'selected':''}>Sketch</option><option ${v.type==='Photo'?'selected':''}>Photo</option></select></label></div>`;
  const multi=kind==='project';
- h+=`<div><div class="lab" style="margin-bottom:6px">${multi?'Images — the first one is the cover':kind==='article'?'Cover image (optional)':'Image *'}</div><div class="imgs" id="edImgs"></div>
+ h+=`<div><div class="lab" style="margin-bottom:6px">${multi?'Images — drag to rearrange, or use the arrows; the first one is the cover':kind==='article'?'Cover image (optional)':kind==='reel'?'Cover image (optional — otherwise the Instagram preview is shown)':'Image *'}</div><div class="imgs" id="edImgs"></div>
   <label class="drop" style="margin-top:8px;cursor:pointer">Choose or drop ${multi?'images':'an image'} (JPEG, PNG, WebP)<input type="file" id="edFile" accept="image/jpeg,image/png,image/webp,image/gif" ${multi?'multiple':''} hidden></label></div>
   <div class="acts"><span class="st" id="edSt"></span>${it?`<button type="button" class="btn warn" id="edDel">${edItem.builtin?'Remove from site':'Delete'}</button>`:''}<button type="button" class="btn" id="edCancel">Cancel</button><button class="btn dark" id="edSave">Save</button></div>`;
  F.innerHTML=h;drawImgs();$('#ed').classList.add('open');document.body.style.overflow='hidden';F.querySelector('input').focus();
@@ -784,14 +833,26 @@ function openEd(id,kind){if(!editor||!db)return;const it=id?ALL.find(x=>x.id===i
  const del=$('#edDel');if(del)del.onclick=()=>{if(del.dataset.sure){doDelete()}else{del.dataset.sure=1;del.textContent='Click again to confirm'}}}
 function addFiles(fs){const multi=edItem.kind==='project';for(const f of fs){if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type))continue;if(f.size>32*1024*1024){status('One file is over 32 MB and was skipped.');continue}
  const it={file:f,src:URL.createObjectURL(f)};if(multi)edImgs.push(it);else edImgs=[it]}drawImgs()}
-function drawImgs(){const multi=edItem.kind==='project';$('#edImgs').innerHTML=edImgs.map((x,i)=>`<div><img src="${esc(x.src)}" alt=""><button type="button" class="rm" data-rm="${i}" aria-label="Remove image">✕</button>${multi&&i?`<button type="button" class="cv" data-cv="${i}" aria-label="Make cover">★</button>`:''}${multi&&!i?'<small>Cover</small>':''}</div>`).join('');
- $('#edImgs').onclick=e=>{const r=e.target.closest('[data-rm]'),c=e.target.closest('[data-cv]');if(r)edImgs.splice(+r.dataset.rm,1);if(c){const[x]=edImgs.splice(+c.dataset.cv,1);edImgs.unshift(x)}drawImgs()}}
+let dragI=-1;
+function drawImgs(){const multi=edItem.kind==='project',n=edImgs.length;$('#edImgs').innerHTML=edImgs.map((x,i)=>`<div ${multi?`draggable="true" data-i="${i}"`:''}><img src="${esc(x.src)}" alt="" draggable="false"><button type="button" class="rm" data-rm="${i}" aria-label="Remove image">✕</button>${multi?`<span class="pos">${i+1}</span>${i?`<button type="button" class="ml" data-mv="${i}" data-d="-1" aria-label="Move earlier">←</button>`:''}${i<n-1?`<button type="button" class="mr" data-mv="${i}" data-d="1" aria-label="Move later">→</button>`:''}${i?`<button type="button" class="cv" data-cv="${i}" aria-label="Make cover" title="Make cover">★</button>`:'<small>Cover</small>'}`:''}</div>`).join('');
+ const box=$('#edImgs');
+ box.onclick=e=>{const r=e.target.closest('[data-rm]'),c=e.target.closest('[data-cv]'),m=e.target.closest('[data-mv]');
+  if(r)edImgs.splice(+r.dataset.rm,1);
+  if(c){const[x]=edImgs.splice(+c.dataset.cv,1);edImgs.unshift(x)}
+  if(m){const i=+m.dataset.mv,j=i+(+m.dataset.d);if(j>=0&&j<edImgs.length){[edImgs[i],edImgs[j]]=[edImgs[j],edImgs[i]]}}
+  if(r||c||m)drawImgs()};
+ if(!multi)return;
+ box.ondragstart=e=>{const t=e.target.closest('[data-i]');if(!t)return;dragI=+t.dataset.i;t.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragI))}catch(x){}};
+ box.ondragend=()=>{dragI=-1;box.querySelectorAll('.drag,.over').forEach(t=>t.classList.remove('drag','over'))};
+ box.ondragover=e=>{if(dragI<0)return;e.preventDefault();const t=e.target.closest('[data-i]');box.querySelectorAll('.over').forEach(x=>x!==t&&x.classList.remove('over'));if(t)t.classList.add('over')};
+ box.ondrop=e=>{if(dragI<0)return;e.preventDefault();e.stopPropagation();const t=e.target.closest('[data-i]');if(!t)return;const to=+t.dataset.i;if(to!==dragI){const[x]=edImgs.splice(dragI,1);edImgs.splice(to,0,x)}dragI=-1;drawImgs()}}
 const status=t=>{const s=$('#edSt');if(s)s.textContent=t};
 function closeEd(){if(busy)return;$('#ed').classList.remove('open');document.body.style.overflow=M.classList.contains('open')?'hidden':'';edImgs.forEach(x=>x.file&&URL.revokeObjectURL(x.src))}
 F.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const fd=new FormData(F),k=edItem.kind,t=(fd.get('title')||'').trim();
  if(!t){status('Please add a '+(k==='photo'?'caption':'title')+'.');return}
  if(k==='photo'&&!edImgs.length){status('Please add an image.');return}
- const link=(fd.get('link')||'').trim();if(link&&!okLink(link)){status('The link must start with https://');return}
+ if(k==='reel'&&!okIG((fd.get('link')||'').trim())){status('Paste a link to an Instagram reel or post, like https://www.instagram.com/reel/…');return}
+ const link=(fd.get('link')||'').trim();if(k!=='reel'&&link&&!okLink(link)){status('The link must start with https://');return}
  busy=true;$('#edSave').disabled=true;
  try{const refs=[];const toUp=edImgs.filter(x=>x.file).length;let n=0;
   for(const x of edImgs){if(x.ref){refs.push(x.ref);continue}if(!assets)throw new Error('Uploads are not available here.');n++;status(`Uploading image ${n} of ${toUp}…`);const a=await assets.upload(x.file);refs.push('/_blob/'+a.id)}
@@ -800,6 +861,7 @@ F.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const fd
   if(k==='project')Object.assign(doc,{sub:fd.get('sub').trim(),cats:fd.getAll('cats'),place:fd.get('place').trim(),area:fd.get('area').trim(),m2:+fd.get('m2')||0,tools:fd.get('tools').trim(),focus:fd.get('focus').trim(),materials:fd.get('materials').trim(),desc:fd.get('desc').trim(),pts:fd.get('pts').split('\n').map(s=>s.trim()).filter(Boolean)});
   if(k==='article')Object.assign(doc,{date:fd.get('date')||'',where:fd.get('where').trim(),link,excerpt:fd.get('excerpt').trim()});
   if(k==='photo')doc.type=fd.get('type')==='Photo'?'Photo':'Sketch';
+  if(k==='reel'){doc.series=fd.get('series');doc.link=(fd.get('link')||'').trim()}
   await db.collection('items').doc(edItem.id).set(doc);
   OV[edItem.id]=clean(doc,edItem.id);busy=false;closeEd();merge();
  }catch(err){busy=false;$('#edSave').disabled=false;status(err&&err.code==='quota_exceeded'?'Storage is full — remove some items first.':'Could not save: '+((err&&err.message)||'please try again.'))}});
@@ -809,6 +871,7 @@ async function doDelete(){busy=true;status('Removing…');try{const ref=db.colle
  catch(err){busy=false;status('Could not remove: '+((err&&err.message)||'please try again.'))}}
 $('#ownerBar').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)openEd(null,b.dataset.add)});
 
+fetch('data/items.json').then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a))return;const o={};for(const d of a){if(d&&typeof d.id==='string'&&/^[\w.:@+~-]{1,120}$/.test(d.id)){const c=clean(d,d.id);if(c)o[d.id]=c}}OVF=o;merge()}).catch(()=>{});
 async function boot(){const use=n=>window.claude&&typeof window.claude.use==='function'?window.claude.use(n).catch(()=>null):Promise.resolve(null);
  db=await use('db');if(!db)return;
  let timer=setTimeout(()=>{if(editor)$('#ownerNote').textContent='Saved changes can’t be reached right now — showing the built-in work.'},10000);

@@ -1,0 +1,322 @@
+[
+ {
+  "id": "a-himalayas",
+  "kind": "article",
+  "order": 0,
+  "title": "Building in the Himalayas: Reflections from the 2026 Construction Season",
+  "date": "2026-12",
+  "where": "Medium · Substack · LinkedIn",
+  "link": "https://medium.com/@rakeshbahardar1/building-in-the-himalayas-reflections-from-the-2026-construction-season-b6cac514d3cb",
+  "excerpt": "Reflections from a construction season on site in Upper Mustang — building with earth, timber and local craftsmen at altitude.",
+  "imgs": []
+ },
+ {
+  "id": "experience",
+  "kind": "project",
+  "order": 1,
+  "title": "Experience Center",
+  "sub": "Where entertainment meets commerce",
+  "badge": "B.Arch Thesis · 2025",
+  "cats": [
+   "Commercial",
+   "Academic"
+  ],
+  "place": "Biratnagar, Koshi Province",
+  "area": "12,096 m² site · 39,902 m² built-up",
+  "m2": 12096,
+  "tools": "AutoCAD, Revit, Enscape, Photoshop",
+  "focus": "Research, programming, design and documentation",
+  "extra": [
+   [
+    "Degree",
+    "Bachelor of Architecture"
+   ],
+   [
+    "Institution",
+    "Cosmos College of Management and Technology, Pokhara University"
+   ],
+   [
+    "Supervisor",
+    "Ar. Kailash Suwal"
+   ],
+   [
+    "Completed",
+    "August 2025"
+   ],
+   [
+    "Site",
+    "126 × 96 m, tropical savanna climate"
+   ],
+   [
+    "Levels",
+    "Ground + 12 floors, two basements"
+   ]
+  ],
+  "desc": "My B.Arch thesis: a commercial building for Biratnagar that brings retail, entertainment and nature together in one urban hub. It rethinks the shopping mall through biophilic design, natural ventilation and daylight, interactive programmes such as AR/VR and gaming zones, and public plazas open to every income group — turning the city’s industrial core into a green civic destination.",
+  "pts": [],
+  "groups": [
+   {
+    "name": "Views",
+    "imgs": [
+     "img/exp-hero.jpg",
+     "img/th-north.jpg",
+     "img/th-east.jpg",
+     "img/th-south.jpg",
+     "img/th-west.jpg",
+     "img/exp-1.jpg",
+     "img/exp-2.jpg",
+     "img/exp-3.jpg",
+     "img/exp-4.jpg",
+     "img/exp-5.jpg",
+     "img/exp-6.jpg"
+    ],
+    "caps": [
+     "Street view",
+     "North elevation view",
+     "East elevation view",
+     "South elevation view",
+     "West elevation view",
+     "Interior atrium",
+     "Terraces",
+     "Green atrium",
+     "Plaza",
+     "Podium terraces",
+     "Facade"
+    ]
+   },
+   {
+    "name": "Axonometric",
+    "imgs": [
+     "img/th-axo-2.jpg",
+     "img/th-axo-1.jpg",
+     "img/th-axo-3.jpg",
+     "img/th-axo-4.jpg",
+     "img/th-axo-5.jpg",
+     "img/exp-axon.jpg",
+     "img/th-site.jpg",
+     "img/exp-plan.jpg"
+    ],
+    "caps": [
+     "Axonometric — landscape and massing",
+     "Axonometric — massing model",
+     "Axonometric — line study",
+     "Aerial — plazas and site",
+     "Aerial — line study",
+     "Exploded floor-by-floor axonometric",
+     "Rendered site plan",
+     "Site plan"
+    ]
+   },
+   {
+    "name": "Sections",
+    "imgs": [
+     "img/th-sec-1.jpg",
+     "img/th-sec-2.jpg",
+     "img/th-sec-3.jpg",
+     "img/th-sec-4.jpg",
+     "img/th-sec-5.jpg",
+     "img/th-sec-6.jpg"
+    ],
+    "caps": [
+     "Section 1",
+     "Section 1, rendered",
+     "Section 2",
+     "Section 2, rendered",
+     "Section 3",
+     "Section 3, rendered"
+    ]
+   },
+   {
+    "name": "Sheets",
+    "imgs": [
+     "img/th-poster.jpg",
+     "img/th-sh-master.jpg",
+     "img/th-sh-site.jpg",
+     "img/th-sh-lb.jpg",
+     "img/th-sh-ub.jpg",
+     "img/th-sh-ff.jpg",
+     "img/th-sh-34.jpg",
+     "img/th-sh-56.jpg",
+     "img/th-sh-712.jpg",
+     "img/th-sh-plaza1.jpg",
+     "img/th-sh-plaza2.jpg",
+     "img/th-sh-elev.jpg",
+     "img/th-sh-sec.jpg",
+     "img/th-sh-green.jpg"
+    ],
+    "caps": [
+     "A1 presentation poster",
+     "Master plan",
+     "Site plan",
+     "Lower basement plan",
+     "Upper basement plan",
+     "First and second floor plans",
+     "Third and fourth floor plans",
+     "Fifth and sixth floor plans",
+     "Seventh to twelfth floor plans",
+     "Plaza network — main and market plazas",
+     "Community plaza, kids’ play and pool",
+     "Elevations",
+     "Sections",
+     "Green strategies"
+    ]
+   }
+  ],
+  "story": [
+   {
+    "h": "The brief",
+    "p": "Biratnagar is Koshi Province’s largest and fastest-growing city, built on jute and sugar mills — yet it has few places to gather and play. Its malls are retail-only, with no cinemas, arcades, family attractions or real public space. The thesis asks what a commercial building could be if it were also the city’s living room.",
+    "list": [
+     "Create a central landmark for Biratnagar’s cultural and urban identity.",
+     "Design a family-friendly place for social and recreational life.",
+     "Combine natural beauty with technology in an innovative public space."
+    ]
+   },
+   {
+    "h": "Site and climate",
+    "list": [
+     "12,096 m² (126 × 96 m) in the city’s industrial core.",
+     "Tropical savanna climate: April peaks at 36.8 °C, January falls to 12.8 °C.",
+     "Southwest monsoon winds from June to September; northwest winds the rest of the year.",
+     "Long axis east–west, with north–south openings for cross-ventilation."
+    ]
+   },
+   {
+    "h": "Programme",
+    "p": "39,902 m² built-up, weighted toward rentable space to keep the centre commercially viable, with entertainment and activity woven through it.",
+    "bars": [
+     [
+      "Rental — offices, co-working, retail",
+      21412,
+      "21,412 m²"
+     ],
+     [
+      "Circulation — corridors, ramps, lifts, escalators",
+      10472,
+      "10,472 m²"
+     ],
+     [
+      "Entertainment — cinema, gaming, restaurants, kids’ play",
+      4887,
+      "4,887 m²"
+     ],
+     [
+      "Services",
+      2077,
+      "2,077 m²"
+     ],
+     [
+      "Activity — gym, rock climbing",
+      989,
+      "989 m²"
+     ],
+     [
+      "Food court",
+      65,
+      "65 m²"
+     ]
+    ]
+   },
+   {
+    "h": "Concept: a commercial hub that breathes",
+    "p": "The form is curvilinear for three reasons: it gives the complex a distinct identity, curves feel open and inviting, and the curvature follows the wind to improve natural ventilation and comfort on the plazas. Retail and public functions fill the terraced podium up to the seventh floor; offices with private terraces rise in the tower from the seventh to the twelfth.",
+    "list": [
+     "Read the site: roads, climate, wind, neighbours and user flows.",
+     "Map problems and opportunities: pollution, harsh sun and poor airflow against ventilation corridors, busy entrances and shade.",
+     "Respond strategically: orient for wind, place seating in comfortable zones, shape form and landscape to move air.",
+     "Generate the curvilinear form.",
+     "Integrate materials, facade detail, greenery and green chimneys."
+    ]
+   },
+   {
+    "h": "Master plan: four plazas",
+    "list": [
+     "Main plaza — the heart of the complex, held by the surrounding wings.",
+     "Market plaza — the urban gateway, aligned with the main road.",
+     "Community plaza — a calm green courtyard at the rear for slower movement and wellness.",
+     "Kids’ play plaza and swimming pool — an active family edge."
+    ]
+   },
+   {
+    "h": "Climate-responsive design",
+    "list": [
+     "Wind corridors: 10-metre voids cut through the massing channel prevailing winds into the central atrium and plazas.",
+     "Wind towers: seven vertical shafts drive stack and Bernoulli ventilation; two rise to the roof for cross-flow, reducing mechanical cooling.",
+     "High-performance glass: low-e double-glazed units (SHGC about 0.25–0.4), south overhangs and east–west fins against solar gain.",
+     "Green vegetation and creepers, tree planting, green roofs, green pavement and soil-recharge pockets."
+    ]
+   },
+   {
+    "h": "Method",
+    "p": "Literature review; precedent studies of Civil Mall, Labim Mall, Central Mall, Select CITYWALK and Groove @ CentralWorld; site, climate and population analysis; programme formulation; then concept design tested with CFD, solar and daylight simulation and refined through iteration."
+   }
+  ],
+  "imgs": [
+   "img/exp-hero.jpg",
+   "img/exp-6.jpg",
+   "img/exp-axon.jpg",
+   "img/th-north.jpg",
+   "img/th-east.jpg",
+   "img/th-south.jpg",
+   "img/th-west.jpg",
+   "img/exp-1.jpg",
+   "img/exp-2.jpg",
+   "img/exp-3.jpg",
+   "img/exp-4.jpg",
+   "img/exp-5.jpg",
+   "img/th-site.jpg",
+   "img/th-sec-1.jpg",
+   "img/th-sec-4.jpg",
+   "img/th-sec-5.jpg",
+   "img/th-poster.jpg",
+   "img/th-sh-master.jpg",
+   "img/th-sh-site.jpg",
+   "img/th-sh-lb.jpg",
+   "img/th-sh-ub.jpg",
+   "img/th-sh-ff.jpg",
+   "img/th-sh-34.jpg",
+   "img/th-sh-56.jpg",
+   "img/th-sh-712.jpg",
+   "img/th-sh-plaza1.jpg",
+   "img/th-sh-plaza2.jpg",
+   "img/th-sh-elev.jpg",
+   "img/th-sh-sec.jpg",
+   "img/th-sh-green.jpg"
+  ]
+ },
+ {
+  "id": "cafe",
+  "kind": "project",
+  "hidden": true
+ },
+ {
+  "id": "pati",
+  "kind": "project",
+  "hidden": true
+ },
+ {
+  "id": "thimi",
+  "kind": "project",
+  "hidden": true
+ },
+ {
+  "id": "ph-misc-1",
+  "kind": "photo",
+  "hidden": true
+ },
+ {
+  "id": "ph-misc-2",
+  "kind": "photo",
+  "hidden": true
+ },
+ {
+  "id": "ph-misc-3",
+  "kind": "photo",
+  "hidden": true
+ },
+ {
+  "id": "ph-misc-4",
+  "kind": "photo",
+  "hidden": true
+ }
+]
