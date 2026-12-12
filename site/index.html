@@ -475,7 +475,8 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
 .rv{position:relative;width:200px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#e9ddd0,#c9b8a4)}
 .rv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .rv iframe{position:absolute;left:0;top:0;width:326px;height:580px;border:0;transform:scale(.6135);transform-origin:0 0;pointer-events:none;background:#fff}
-.rv .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:48px;height:48px;border-radius:50%;background:#0008;color:#fff;display:grid;place-items:center;font-size:18px;transition:transform .2s}
+.rv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rv .play{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:12px;transition:transform .2s}
 .rc:hover .play{transform:scale(1.1)}
 .rv .tag{position:absolute;left:8px;top:8px;background:#000a;color:#fff;font-size:12px;padding:2px 8px;border-radius:999px}
 .rc b{font-weight:500;font-size:15px;line-height:1.3}
@@ -687,13 +688,13 @@ for(const d of DEF)if(d.groups&&!d.imgs)d.imgs=d.groups.flatMap(g=>g.imgs);
 const CATS=['Commercial','Residential','Interior','Earthen','Conservation','Practice','Academic'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const okImg=r=>typeof r==='string'&&/^(img\/[\w.-]+|\/_blob\/[\w.-]+)$/.test(r);
+const okImg=r=>typeof r==='string'&&/^(img\/[\w.-]+(\/[\w.-]+)?|\/_blob\/[\w.-]+)$/.test(r);
 const okLink=u=>typeof u==='string'&&/^https:\/\//.test(u);
 const IGRE=/^https:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/([\w-]+)/;const okIG=u=>typeof u==='string'&&IGRE.test(u);
 const SERIES=['Education series','Daily life','Travel photography','Carousels'];
 const str=(v,n=4000)=>typeof v==='string'?v.slice(0,n):'';
 function clean(d,id){const k=['project','article','photo','reel'].includes(d.kind)?d.kind:null;if(!k)return null;
- return{id,kind:k,hidden:!!d.hidden,order:Number.isFinite(+d.order)?+d.order:0,title:str(d.title,200),sub:str(d.sub,200),cats:Array.isArray(d.cats)?d.cats.filter(c=>CATS.includes(c)):[],place:str(d.place,200),area:str(d.area,60),m2:Number.isFinite(+d.m2)?+d.m2:0,tools:str(d.tools,200),focus:str(d.focus,200),materials:str(d.materials,200),desc:str(d.desc),pts:Array.isArray(d.pts)?d.pts.map(x=>str(x,600)).filter(Boolean):[],imgs:Array.isArray(d.imgs)?d.imgs.filter(okImg):[],date:str(d.date,10),where:str(d.where,200),link:okLink(d.link)?d.link:'',excerpt:str(d.excerpt,1200),type:d.type==='Photo'?'Photo':'Sketch',series:SERIES.includes(d.series)?d.series:SERIES[0],ig:okIG(d.link)?d.link:'',badge:str(d.badge,60),extra:Array.isArray(d.extra)?d.extra.filter(x=>Array.isArray(x)).map(x=>[str(x[0],60),str(x[1],300)]).filter(x=>x[0]&&x[1]).slice(0,20):[],groups:Array.isArray(d.groups)?d.groups.map(g=>({name:str(g&&g.name,40),imgs:Array.isArray(g&&g.imgs)?g.imgs.filter(okImg):[],caps:Array.isArray(g&&g.caps)?g.caps.map(c=>str(c,160)):[]})).filter(g=>g.name&&g.imgs.length).slice(0,8):[],story:Array.isArray(d.story)?d.story.slice(0,20).map(x=>({h:str(x&&x.h,200),p:str(x&&x.p,3000),list:Array.isArray(x&&x.list)?x.list.map(y=>str(y,600)).filter(Boolean):[],bars:Array.isArray(x&&x.bars)?x.bars.filter(b=>Array.isArray(b)).map(b=>[str(b[0],120),Number.isFinite(+b[1])?+b[1]:0,str(b[2],40)]):[]})).filter(x=>x.h):[]}}
+ return{id,kind:k,hidden:!!d.hidden,order:Number.isFinite(+d.order)?+d.order:0,title:str(d.title,200),sub:str(d.sub,200),cats:Array.isArray(d.cats)?d.cats.filter(c=>CATS.includes(c)):[],place:str(d.place,200),area:str(d.area,60),m2:Number.isFinite(+d.m2)?+d.m2:0,tools:str(d.tools,200),focus:str(d.focus,200),materials:str(d.materials,200),desc:str(d.desc),pts:Array.isArray(d.pts)?d.pts.map(x=>str(x,600)).filter(Boolean):[],imgs:Array.isArray(d.imgs)?d.imgs.filter(okImg):[],date:str(d.date,10),where:str(d.where,200),link:okLink(d.link)?d.link:'',excerpt:str(d.excerpt,1200),type:d.type==='Photo'?'Photo':'Sketch',series:SERIES.includes(d.series)?d.series:SERIES[0],vid:typeof d.vid==='string'&&/^vid\/[\w\/.-]+\.mp4$/.test(d.vid)?d.vid:'',ig:okIG(d.link)?d.link:'',badge:str(d.badge,60),extra:Array.isArray(d.extra)?d.extra.filter(x=>Array.isArray(x)).map(x=>[str(x[0],60),str(x[1],300)]).filter(x=>x[0]&&x[1]).slice(0,20):[],groups:Array.isArray(d.groups)?d.groups.map(g=>({name:str(g&&g.name,40),imgs:Array.isArray(g&&g.imgs)?g.imgs.filter(okImg):[],caps:Array.isArray(g&&g.caps)?g.caps.map(c=>str(c,160)):[]})).filter(g=>g.name&&g.imgs.length).slice(0,8):[],story:Array.isArray(d.story)?d.story.slice(0,20).map(x=>({h:str(x&&x.h,200),p:str(x&&x.p,3000),list:Array.isArray(x&&x.list)?x.list.map(y=>str(y,600)).filter(Boolean):[],bars:Array.isArray(x&&x.bars)?x.bars.filter(b=>Array.isArray(b)).map(b=>[str(b[0],120),Number.isFinite(+b[1])?+b[1]:0,str(b[2],40)]):[]})).filter(x=>x.h):[]}}
 let OV={},OVF={};let ALL=[];
 function merge(){const m=new Map(DEF.map(d=>[d.id,clean(d,d.id)]));for(const src of[OVF,OV])for(const[id,d]of Object.entries(src)){if(d)m.set(id,d)}ALL=[...m.values()].filter(x=>x&&!x.hidden);renderAll()}
 const items=k=>ALL.filter(x=>x.kind===k);
@@ -745,7 +746,7 @@ $('#pchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!
 const pg=$('#pgrid');const openPh=e=>act(e,()=>{const f=e.target.closest('.ph-item');if(f){e.preventDefault();openPhotos(+f.dataset.i)}});
 pg.addEventListener('click',openPh);pg.addEventListener('keydown',openPh);
 
-function renderAll(){chips();renderP();renderA();renderPh();renderR();if(curP){const p=ALL.find(x=>x.id===curP.id);p?openP(p.id,gi):closeV()}else if(location.hash.startsWith('#p-')&&!M.classList.contains('open'))route()}
+function renderAll(){chips();renderP();renderA();renderPh();renderR();wireVids();if(curP){const p=ALL.find(x=>x.id===curP.id);p?openP(p.id,gi):closeV()}else if(location.hash.startsWith('#p-')&&!M.classList.contains('open'))route()}
 
 /* viewer */
 const M=$('#modal'),tr=$('#track');let curP=null,gi=0,imgs=[],lastFocus=null;
@@ -789,8 +790,11 @@ const SDESC={'Education series':'How buildings are made — rammed earth, materi
 const igEmbed=u=>{const m=IGRE.exec(u||'');if(!m)return'';const t=m[2]==='reels'?'reel':m[2];return`https://www.instagram.com/${t}/${m[3]}/embed/`};
 function renderR(){const R=items('reel').filter(r=>r.ig).sort((a,b)=>a.order-b.order);
  $('#series').innerHTML=SERIES.map(se=>{const L=R.filter(r=>r.series===se);
-  return`<div class="ser"><h3>${se}<small>${L.length?L.length+(L.length>1?' posts':' post'):''}</small></h3><p class="sd">${SDESC[se]}</p><div class="rrow">${L.length?L.map(r=>`<a class="rc" href="${esc(r.ig)}" target="_blank" rel="noopener" data-rid="${esc(r.id)}">${editor?`<span class="edit" role="button" tabindex="0" data-edit="${esc(r.id)}">Edit</span>`:''}<div class="rv">${r.imgs[0]?`<img src="${esc(r.imgs[0])}" alt="" loading="lazy">`:canEmbed?`<iframe src="${esc(igEmbed(r.ig))}" loading="lazy" tabindex="-1" title="" scrolling="no"></iframe>`:''}<span class="tag">${/\/(reel|reels|tv)\//.test(r.ig)?'Reel':'Carousel'}</span><span class="play">▶</span></div><b>${esc(r.title)}</b></a>`).join('')
+  return`<div class="ser"><h3>${se}<small>${L.length?L.length+(L.length>1?' posts':' post'):''}</small></h3><p class="sd">${SDESC[se]}</p><div class="rrow">${L.length?L.map(r=>`<a class="rc" href="${esc(r.ig)}" target="_blank" rel="noopener" data-rid="${esc(r.id)}">${editor?`<span class="edit" role="button" tabindex="0" data-edit="${esc(r.id)}">Edit</span>`:''}<div class="rv">${r.vid?`<video muted loop playsinline preload="none" poster="${esc(r.imgs[0]||'')}" data-src="${esc(r.vid)}"></video>`:r.imgs[0]?`<img src="${esc(r.imgs[0])}" alt="" loading="lazy">`:canEmbed?`<iframe src="${esc(igEmbed(r.ig))}" loading="lazy" tabindex="-1" title="" scrolling="no"></iframe>`:''}<span class="tag">${/\/(reel|reels|tv)\//.test(r.ig)?'Reel':'Carousel'}</span><span class="play">▶</span></div><b>${esc(r.title)}</b></a>`).join('')
    :`<a class="rc soon" href="https://www.instagram.com/_wandering_architect/" target="_blank" rel="noopener"><div class="rv">New posts coming soon — follow @_wandering_architect</div></a>`}</div></div>`}).join('')}
+const vio='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const en of es){const v=en.target;if(en.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}else if(!v.paused)v.pause()}},{rootMargin:'120px 0px',threshold:.25}):null;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function wireVids(){document.querySelectorAll('#series video[data-src]').forEach(v=>{if(reduced||!vio)return;vio.observe(v)})}
 $('#series').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]');if(ed){e.preventDefault();e.stopPropagation();openEd(ed.dataset.edit);return}
  const c=e.target.closest('.rc[data-rid]');if(!c||!canEmbed)return;const r=ALL.find(x=>x.id===c.dataset.rid);if(!r)return;e.preventDefault();
  $('#rframe').src=igEmbed(r.ig);$('#rgo').href=r.ig;$('#rmod').classList.add('open');document.body.style.overflow='hidden';$('#rclose').focus()});
