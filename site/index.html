@@ -275,7 +275,7 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
   <h1>Rakesh Bahardar</h1>
   <div class="row"><p>Architectural and interior design, documentation and site supervision — with a growing focus on rammed earth and vernacular construction in the Himalaya.</p>
   <div class="facts"><div>Based in<span>Kathmandu, working across Nepal</span></div><div>Recent<span>Rammed earth, Upper Mustang</span></div><div>B.Arch<span>Cosmos College, 2025</span></div></div></div>
-  <div class="hcta"><a class="btn dark" href="#contact">Connect with me</a><a class="btn" href="#work">See the work</a><span class="lab">Open to commissions and collaborations</span></div>
+  <div class="hcta"><a class="btn dark" href="#contact">Connect with me</a><a class="btn" href="#work">See the work</a><a class="btn" id="cvBtn" href="cv/Rakesh-Bahardar-CV.pdf" download="Rakesh-Bahardar-CV.pdf">Download CV</a><span class="lab">Open to commissions and collaborations</span></div>
   <figure class="plate"><img id="heroImg" src="img/th-axo-2.jpg" alt="Experience Center axonometric"><figcaption id="heroCap">Experience Center — B.Arch thesis, axonometric</figcaption></figure>
 </section>
 
@@ -520,10 +520,9 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
       </div>
     </div>
     <div class="tl">
-      <article><div class="when">2026 – present</div><div><h3>Site Architect</h3><div class="org">Guru Shimiti · Upper Mustang</div><ul><li>Rammed earth building from design coordination through on-site execution.</li><li>Contractors, suppliers and craftsmen; BOQs, procurement and construction documents.</li><li>Timber, EPS/XPS insulation, RCC and earthen wall works; inspections and quality.</li></ul></div></article>
-      <article><div class="when">2025 – 2026</div><div><h3>Architectural Designer</h3><div class="org">MRS And Engineering · Kathmandu</div><ul><li>Residential, commercial, housing and interior projects, concept to presentation.</li><li>Working and detail drawings, 3D renders, BOQ, site visits and client coordination.</li></ul></div></article>
-      <article><div class="when">2023 – 2024</div><div><h3>Intern Architect</h3><div class="org">Shah Consult International · Kathmandu</div><ul><li>Residential redesign and municipal drawings; site measurement and documentation; pati detailing.</li></ul></div></article>
-      <article><div class="when">Ongoing</div><div><h3>Executive member</h3><div class="org">Urban Sketchers Kathmandu</div><ul><li>Helping plan locations for the group's sketchwalks.</li></ul></div></article>
+      <article><div class="when">2026 – present</div><div><h3>Site Architect</h3><div class="org">Guru Shimiti · Upper Mustang</div><ul><li>Oversee construction of a rammed earth building, from design coordination through on-site execution.</li><li>Coordinate contractors, suppliers and craftsmen to keep workmanship to specification.</li><li>Prepare quantity estimates, BOQs, procurement schedules and construction documents.</li><li>Supervise timber construction, EPS/XPS insulation, reinforced concrete and rammed earth walls.</li><li>Run site inspections, resolve technical issues on site and keep construction quality in check.</li><li>Document the build and share it as educational content online.</li></ul></div></article>
+      <article><div class="when">2025 – 2026</div><div><h3>Architectural Designer</h3><div class="org">MRS And Engineering · Kathmandu</div><ul><li>Exterior design of an apartment building in a Tibetan theme.</li><li>Interior design with a hip-hop theme.</li><li>Municipal drawings for multiple residential and commercial designs.</li><li>Detail working drawings for projects.</li><li>3D models and renders, client meetings, design revisions and quantity estimates.</li></ul></div></article>
+      <article><div class="when">2023 – 2024</div><div><h3>Intern Architect</h3><div class="org">Shah Consult International · Kathmandu</div><ul><li>Led a small factory and office design from concept to completion: drafting, municipal drawings and BOQ.</li><li>Redesigned an existing house to the client’s brief and produced its municipal drawings.</li><li>Interior planning and visualisation for a tea house; site measurement and documentation.</li><li>Improved pati details for a commercial complex.</li></ul></div></article>
       <article><div class="when">2025</div><div><h3>Bachelor in Architecture</h3><div class="org">Cosmos College of Management and Technology</div></div></article>
     </div>
   </div>
@@ -1119,5 +1118,17 @@ const wait=setInterval(()=>{if(!document.getElementById('intro')){clearInterval(
 }
 </script>
 
+<script>
+/* Download CV: a plain link on GitHub Pages; inside claude.ai the artifact viewer saves it through its downloads capability */
+{const b=document.getElementById('cvBtn');let pdf=null;
+ if(b&&window.claude&&window.claude.use){
+  fetch(b.getAttribute('href')).then(r=>r.ok?r.blob():null).then(x=>{pdf=x}).catch(()=>{});
+  b.addEventListener('click',async e=>{e.preventDefault();
+   try{const d=await window.claude.use('downloads');if(!d)throw{code:'unavailable'};
+    const data=pdf||await (await fetch(b.getAttribute('href'))).blob();
+    await d.save({filename:'Rakesh-Bahardar-CV.pdf',data});
+   }catch(err){if(err&&err.code==='declined')return;b.textContent='CV unavailable here';setTimeout(()=>b.textContent='Download CV',2500)}});
+ }}
+</script>
 </body>
 </html>
