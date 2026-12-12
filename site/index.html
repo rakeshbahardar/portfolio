@@ -567,7 +567,7 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
       <div class="qa"><a class="btn lt" id="qMail" href="mailto:rakeshbahardar1@gmail.com">Email this enquiry</a><button type="button" class="btn" id="qCopy">Copy message</button><span id="qSt" role="status"></span></div>
       <p class="qn">This opens your email app with the message filled in. If it doesn’t, copy the message and send it to rakeshbahardar1@gmail.com.</p>
     </form>
-    <div class="foot"><span>© Rakesh Bahardar</span><span><a href="#" id="replay">Replay intro</a></span></div>
+    <div class="foot"><span>© Rakesh Bahardar</span><span><a href="#" id="replay">Replay intro</a> · <a href="#" id="mBack">Show mascot</a></span></div>
   </div>
 </section>
 
@@ -886,5 +886,106 @@ async function boot(){const use=n=>window.claude&&typeof window.claude.use==='fu
 $('#sort').value=st.sort;setView(st.view);merge();route();boot();
 }
 </script>
+<style>
+/* Mascot: an original toy-block figure of Rakesh, top-right */
+.masc{position:fixed;right:18px;top:80px;z-index:40;display:flex;align-items:flex-start;gap:6px;pointer-events:none;opacity:0;transform:translateY(-10px);transition:opacity .5s,transform .5s}
+.masc.on{opacity:1;transform:none}
+.masc .fig{pointer-events:auto;cursor:pointer;width:92px;height:118px;background:none;border:0;padding:0;position:relative}
+.masc .fig:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:12px}
+.masc svg{width:100%;height:100%;overflow:visible;display:block}
+.masc .x{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:12px;line-height:1;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s}
+.masc:hover .x,.masc .x:focus-visible{opacity:1}
+.bub{pointer-events:auto;max-width:230px;margin-top:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px 4px 14px 14px;padding:10px 13px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px -12px #0004;opacity:0;transform:scale(.92) translateX(6px);transform-origin:top right;transition:opacity .25s,transform .25s}
+.bub.on{opacity:1;transform:none}
+.bub small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+#mz *{transform-box:fill-box}
+#mArmR{transform-origin:15% 10%}#mArmL{transform-origin:85% 10%}#mHead{transform-origin:50% 90%}
+#mTool,#mPencil{opacity:0}
+.fig.wave #mArmR{animation:wave .45s ease-in-out 4 alternate}
+.fig.jump #mz{animation:hop .5s cubic-bezier(.3,1.6,.5,1) 2}
+.fig.look #mHead{animation:look 2.4s ease-in-out}
+.fig.ram #mTool{opacity:1}.fig.ram #mArmR,.fig.ram #mArmL{animation:ramA .38s ease-in-out 6 alternate}.fig.ram #mTool{animation:ramT .38s ease-in-out 6 alternate}
+.fig.sketch #mPencil{opacity:1}.fig.sketch #mArmR{animation:sk .25s ease-in-out 10 alternate}.fig.sketch #mHead{transform:rotate(6deg)}
+.fig.nod #mHead{animation:nod .35s ease-in-out 4 alternate}
+#mz{animation:breathe 3s ease-in-out infinite}
+@keyframes wave{from{transform:rotate(-150deg)}to{transform:rotate(-115deg)}}
+@keyframes hop{50%{transform:translateY(-14px)}}
+@keyframes look{20%,40%{transform:rotate(-10deg)}60%,80%{transform:rotate(10deg)}}
+@keyframes ramA{from{transform:rotate(-20deg)}to{transform:rotate(-55deg)}}
+@keyframes ramT{from{transform:translateY(-8px)}to{transform:translateY(6px)}}
+@keyframes sk{from{transform:rotate(-40deg)}to{transform:rotate(-55deg)}}
+@keyframes nod{to{transform:rotate(8deg)}}
+@keyframes breathe{50%{transform:translateY(1.5px)}}
+@media(max-width:640px){.masc{top:auto;bottom:14px;right:10px}.masc .fig{width:70px;height:90px}.bub{max-width:190px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.masc *{animation:none!important}}
+</style>
+<div class="masc" id="masc" aria-live="polite">
+  <div class="bub" id="mBub" role="status"></div>
+  <button class="fig" id="mFig" aria-label="Rakesh mascot — click for a fact about Rakesh">
+    <svg viewBox="0 0 92 118" aria-hidden="true">
+      <ellipse cx="46" cy="114" rx="24" ry="3.5" fill="#000" opacity=".12"/>
+      <g id="mz">
+        <!-- legs and boots -->
+        <rect x="31" y="78" width="13" height="26" rx="3" fill="#2f3440"/><rect x="48" y="78" width="13" height="26" rx="3" fill="#2f3440"/>
+        <rect x="29" y="101" width="16" height="9" rx="3" fill="#5b4636"/><rect x="47" y="101" width="16" height="9" rx="3" fill="#5b4636"/>
+        <!-- left arm (viewer's right) -->
+        <g id="mArmL"><rect x="62" y="48" width="11" height="26" rx="5" fill="#6b7a4b"/><circle cx="67.5" cy="76" r="5" fill="#b9805a"/></g>
+        <!-- body: jacket with zip and pocket -->
+        <rect x="27" y="46" width="38" height="36" rx="6" fill="#6b7a4b"/>
+        <path d="M46 48v32" stroke="#56633b" stroke-width="2"/><rect x="51" y="62" width="9" height="7" rx="1.5" fill="#56633b"/>
+        <rect x="27" y="74" width="38" height="7" rx="2" fill="#3a3f4b"/>
+        <!-- scarf -->
+        <path d="M33 44h26l-3 9H36z" fill="#2f4f86"/><path d="M38 47l2 3M46 46l2 3M53 47l2 3" stroke="#e8eef8" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- head -->
+        <g id="mHead">
+          <rect x="31" y="18" width="30" height="28" rx="9" fill="#b9805a"/>
+          <rect x="34" y="27" width="24" height="7" rx="3" fill="#1d1f24"/><path d="M46 29v3" stroke="#b9805a" stroke-width="1.5"/>
+          <path d="M40 40q6 4 12 0" stroke="#5a3a28" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- bucket hat -->
+          <path d="M24 22q22-6 44 0l-4 4H28z" fill="#a8946a"/><rect x="31" y="9" width="30" height="15" rx="6" fill="#b9a377"/><rect x="31" y="19" width="30" height="3" fill="#8f7d55"/>
+        </g>
+        <!-- rammer tool -->
+        <g id="mTool"><rect x="17" y="30" width="3" height="62" rx="1.5" fill="#8a6a45"/><rect x="11" y="90" width="15" height="9" rx="2" fill="#6d7178"/></g>
+        <!-- right arm (viewer's left) -->
+        <g id="mArmR"><rect x="19" y="48" width="11" height="26" rx="5" fill="#6b7a4b"/><circle cx="24.5" cy="76" r="5" fill="#b9805a"/>
+          <g id="mPencil"><rect x="22" y="77" width="4" height="15" rx="1" fill="#e0805a"/><path d="M22 92h4l-2 4z" fill="#333"/></g></g>
+      </g>
+    </svg>
+    <span class="x" id="mX" role="button" tabindex="0" aria-label="Hide mascot">×</span>
+  </button>
+</div>
+<script>
+{
+const masc=document.getElementById('masc'),fig=document.getElementById('mFig'),bub=document.getElementById('mBub');
+let hidden=false;try{hidden=localStorage.getItem('rb-mascot')==='off'}catch(e){}
+const FACTS=[
+ ['Hi! Hello!','I’m Rakesh — welcome to my portfolio.','wave'],
+ ['Namaste! I’m an architect based in Lalitpur, Nepal.','','nod'],
+ ['In 2026 I spent seven months building with rammed earth in Upper Mustang — at 3,500 m.','See it under Work → Rammed Earth Residence','ram'],
+ ['Rammed earth walls are made from the soil they stand on, packed layer by layer.','','ram'],
+ ['My B.Arch thesis: a green 12-storey experience centre for Biratnagar.','Click “Open the thesis” above','jump'],
+ ['That thesis site is 12,096 m² — shaped by wind corridors and green chimneys.','','look'],
+ ['I documented an 80-year-old Gurung village in Lwang, Kaski.','','sketch'],
+ ['I sketch around Kathmandu with Urban Sketchers Kathmandu.','','sketch'],
+ ['I’ve made 20 short educational reels on how buildings are made.','Scroll down to “On Instagram”','wave'],
+ ['Fun fact: I saw snow for the first time in Mustang.','','jump'],
+ ['Planning a home or interior? Tell me about your site!','The enquiry form is at the bottom','wave']];
+let i=0,busy=null,cycle=null;
+function act(a){fig.classList.remove('wave','jump','look','ram','sketch','nod');void fig.offsetWidth;fig.classList.add(a);clearTimeout(busy);busy=setTimeout(()=>fig.classList.remove(a),2600)}
+function say(k){const f=FACTS[k];bub.innerHTML='';const t=document.createElement('span');t.textContent=f[0];bub.appendChild(t);if(f[1]){const s=document.createElement('small');s.textContent=f[1];bub.appendChild(s)}bub.classList.add('on');act(f[2]);
+ clearTimeout(say.t);say.t=setTimeout(()=>bub.classList.remove('on'),5200)}
+function next(){i=(i+1)%FACTS.length;say(i)}
+function idle(){if(document.hidden||document.querySelector('.modal.open,.ed.open,.rmod.open'))return;if(bub.classList.contains('on'))return;
+ const r=Math.random();if(r<.45)next();else act(['look','jump','nod','wave'][Math.floor(Math.random()*4)])}
+function start(){if(hidden)return;masc.classList.add('on');setTimeout(()=>say(0),500);cycle=setInterval(idle,7000)}
+fig.addEventListener('click',e=>{if(e.target.closest('#mX'))return;next()});
+const hide=e=>{e.stopPropagation();masc.classList.remove('on');clearInterval(cycle);bub.classList.remove('on');try{localStorage.setItem('rb-mascot','off')}catch(x){}setTimeout(()=>masc.remove(),500)};
+document.getElementById('mX').addEventListener('click',hide);document.getElementById('mX').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')hide(e)});
+const mb=document.getElementById('mBack');if(mb)mb.addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem('rb-mascot')}catch(x){}location.reload()});
+/* appear once the opening animation has finished */
+const wait=setInterval(()=>{if(!document.getElementById('intro')){clearInterval(wait);setTimeout(start,600)}},300);
+}
+</script>
+
 </body>
 </html>
