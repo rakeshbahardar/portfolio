@@ -566,7 +566,7 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
       <div class="qa"><a class="btn lt" id="qMail" href="mailto:rakeshbahardar1@gmail.com">Email this enquiry</a><button type="button" class="btn" id="qCopy">Copy message</button><span id="qSt" role="status"></span></div>
       <p class="qn">This opens your email app with the message filled in. If it doesn’t, copy the message and send it to rakeshbahardar1@gmail.com.</p>
     </form>
-    <div class="foot"><span>© Rakesh Bahardar</span><span><a href="#" id="replay">Replay intro</a> · <a href="#" id="mBack">Show mascot</a></span></div>
+    <div class="foot"><span>© Rakesh Bahardar · Anonymous visit stats, no cookies, no personal data</span><span><a href="#" id="replay">Replay intro</a> · <a href="#" id="mBack">Show mascot</a></span></div>
   </div>
 </section>
 
@@ -1130,5 +1130,6 @@ const wait=setInterval(()=>{if(!document.getElementById('intro')){clearInterval(
    }catch(err){if(err&&err.code==='declined')return;b.textContent='CV unavailable here';setTimeout(()=>b.textContent='Download CV',2500)}});
  }}
 </script>
+<script src="js/track.js" defer></script>
 </body>
 </html>
