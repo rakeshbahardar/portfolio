@@ -24,8 +24,8 @@ var q=[],sent=0,MAX=300,lastClickLabel='',sec={},sess=0,lastAct=Date.now(),modal
 var cut=function(s,n){return String(s||'').replace(/\s+/g,' ').trim().slice(0,n||70)};
 function push(type,target,ms,meta){
   if(sent+q.length>=MAX)return;
-  var e={vid:vid,sid:sid,type:type,target:target?cut(target,80):null,ms:Math.max(0,Math.min(3600000,Math.round(ms||0)))};
-  if(meta)e.meta=meta;q.push(e);
+  var e={vid:vid,sid:sid,type:type,target:target?cut(target,80):null,ms:Math.max(0,Math.min(3600000,Math.round(ms||0))),meta:meta||null};   // every row needs the same keys, or the batch is refused
+  q.push(e);
 }
 function flush(){
   // turn the running counters into events, then send everything in one request
