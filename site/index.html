@@ -815,10 +815,10 @@ f.addEventListener('submit',async e=>{
  const t=$('#qType').value,l=$('#qLoc').value.trim();
  btn.disabled=true;say('Sending…');
  try{
-  const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({_subject:'Portfolio enquiry: '+t+(l?' — '+l:''),_replyto:email,_template:'table',_captcha:'false',name,email,project_type:t,location:l||'—',message:msg})});
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({access_key:'e5d49178-53c5-4f9d-b9e6-bb0dbb82d058',subject:'Portfolio enquiry: '+t+(l?' — '+l:''),from_name:'Portfolio enquiry',name,email,project_type:t,location:l||'—',message:msg,botcheck:''})});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'failed');
+  if(!r.ok||j.success!==true)throw new Error(j.message||'failed');
   f.reset();say('Thank you — your enquiry has been sent. I will reply to your email soon.');
   document.dispatchEvent(new Event('rb-enquiry-sent'));
  }catch(err){say('Could not send just now. Please email '+TO+' directly.',1)}
