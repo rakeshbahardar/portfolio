@@ -560,11 +560,12 @@ if(!alive){}else if(window.THREE)startGL();else{const sEl=document.createElement
     </div>
     <form class="qf" id="qf" novalidate>
       <h3>Project enquiry</h3>
-      <div class="two"><label>Your name<input id="qName" autocomplete="name"></label><label>Project type<select id="qType"><option>New home</option><option>Interior design</option><option>Commercial or mixed-use</option><option>Drawings and municipal approval</option><option>Earthen or rammed earth building</option><option>Something else</option></select></label></div>
-      <label>Location<input id="qLoc" placeholder="e.g. Kathmandu"></label>
-      <label>About the project<textarea id="qMsg" placeholder="What you'd like to build, rough budget, timeline…"></textarea></label>
-      <div class="qa"><a class="btn lt" id="qMail" href="mailto:rakeshbahardar1@gmail.com">Email this enquiry</a><button type="button" class="btn" id="qCopy">Copy message</button><span id="qSt" role="status"></span></div>
-      <p class="qn">This opens your email app with the message filled in. If it doesn’t, copy the message and send it to rakeshbahardar1@gmail.com.</p>
+      <div class="two"><label>Your name<input id="qName" name="name" autocomplete="name" required></label><label>Your email<input id="qEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label></div>
+      <div class="two"><label>Project type<select id="qType" name="project_type"><option>New home</option><option>Interior design</option><option>Commercial or mixed-use</option><option>Drawings and municipal approval</option><option>Earthen or rammed earth building</option><option>Something else</option></select></label><label>Location<input id="qLoc" name="location" placeholder="e.g. Kathmandu"></label></div>
+      <label>About the project<textarea id="qMsg" name="message" placeholder="What you'd like to build, rough budget, timeline…" required></textarea></label>
+      <input type="text" id="qHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="qa"><button type="submit" class="btn lt" id="qSend">Send enquiry</button><span id="qSt" role="status" aria-live="polite"></span></div>
+      <p class="qn">Goes straight to my inbox, and I will reply to the email you enter. Prefer your own mail app? <a href="mailto:rakeshbahardar1@gmail.com" id="qMail" style="color:inherit">rakeshbahardar1@gmail.com</a></p>
     </form>
     <div class="foot"><span>© Rakesh Bahardar · Anonymous visit stats, no cookies, no personal data</span><span><a href="#" id="replay">Replay intro</a> · <a href="#" id="mBack">Show mascot</a></span></div>
   </div>
@@ -800,11 +801,30 @@ $('#series').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]
 const rClose=()=>{$('#rmod').classList.remove('open');$('#rframe').src='about:blank';document.body.style.overflow=''};
 $('#rclose').onclick=rClose;$('#rmod').addEventListener('click',e=>{if(e.target.id==='rmod')rClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#rmod').classList.contains('open'))rClose()});
-/* enquiry helper */
-const qBody=()=>{const n=$('#qName').value.trim(),t=$('#qType').value,l=$('#qLoc').value.trim(),m=$('#qMsg').value.trim();return{sub:'Project enquiry: '+t+(l?' — '+l:''),body:`Hello Rakesh,\n\n${m||'I would like to talk about a project.'}\n\nProject type: ${t}${l?'\nLocation: '+l:''}\n\n${n?'Thanks,\n'+n:'Thanks'}`}};
-const qUpd=()=>{const q=qBody();$('#qMail').href='mailto:rakeshbahardar1@gmail.com?subject='+encodeURIComponent(q.sub)+'&body='+encodeURIComponent(q.body)};
-['#qName','#qType','#qLoc','#qMsg'].forEach(id=>$(id).addEventListener('input',qUpd));qUpd();
-$('#qCopy').onclick=async()=>{const q=qBody();try{await navigator.clipboard.writeText('To: rakeshbahardar1@gmail.com\nSubject: '+q.sub+'\n\n'+q.body);$('#qSt').textContent='Copied — paste it into an email or message.'}catch(e){$('#qSt').textContent='Couldn’t copy here — select the text and copy it instead.'}};
+/* enquiry form: sends straight to the owner's inbox (no mail app) */
+(function(){
+const f=$('#qf'),st=$('#qSt'),btn=$('#qSend'),TO='rakeshbahardar1@gmail.com';
+const say=(m,bad)=>{st.textContent=m;st.style.color=bad?'#ffb4a2':'';};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if($('#qHp').value)return;                                   // spam trap
+ const name=$('#qName').value.trim(),email=$('#qEmail').value.trim(),msg=$('#qMsg').value.trim();
+ if(!name){say('Please add your name.',1);$('#qName').focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){say('Please enter a valid email so I can reply.',1);$('#qEmail').focus();return}
+ if(msg.length<5){say('Please tell me a little about the project.',1);$('#qMsg').focus();return}
+ const t=$('#qType').value,l=$('#qLoc').value.trim();
+ btn.disabled=true;say('Sending…');
+ try{
+  const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({_subject:'Portfolio enquiry: '+t+(l?' — '+l:''),_replyto:email,_template:'table',_captcha:'false',name,email,project_type:t,location:l||'—',message:msg})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'failed');
+  f.reset();say('Thank you — your enquiry has been sent. I will reply to your email soon.');
+  document.dispatchEvent(new Event('rb-enquiry-sent'));
+ }catch(err){say('Could not send just now. Please email '+TO+' directly.',1)}
+ btn.disabled=false;
+});
+})();
 $('#replay').onclick=e=>{e.preventDefault();try{localStorage.removeItem('rb-intro')}catch(x){}location.hash='intro';location.reload()};
 /* ---------- owner editing ---------- */
 let db=null,assets=null,edItem=null,edImgs=[],busy=false;

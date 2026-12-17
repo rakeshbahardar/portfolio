@@ -101,4 +101,5 @@ document.addEventListener('click',function(ev){
     push('click',where+': '+label,0);
   }catch(e){}
 },true);
+document.addEventListener('rb-enquiry-sent',function(){try{push('enquiry','form sent',0)}catch(e){}});
 })();
