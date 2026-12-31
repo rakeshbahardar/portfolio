@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlanRise: SketchUp plugin that builds walls from your plan · Wandering Architect</title>
+<meta name="claude:search" content="Product page for PlanRise, a SketchUp plugin that turns a DWG or DXF floor plan into editable 3D walls, doors, windows, columns, beams, slabs, stairs and railings. Has benefit cards, an interactive step-by-step tutorial with isometric pictures, a Nepal and international pricing switch, and how-to-buy steps. Clean paper-white layout with graphite text and a terracotta accent.">
+<meta name="description" content="PlanRise reads your DWG or DXF floor plan and builds editable walls, doors, windows, columns, beams, slabs, stairs and railings in SketchUp. 7-day free trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#111213);--card:light-dark(#ffffff,#18191b);--ink:light-dark(#151515,#ecebe7);--mute:light-dark(#6c6b67,#9b9a95);--line:light-dark(#e4e3de,#2a2b2e);--soft:light-dark(#f1f0ec,#1d1e21);--acc:light-dark(#b0502a,#e0805a)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,68px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px;line-height:1.25}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+p{margin:0}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.lab{font-size:14px;color:var(--mute)}
+.btn{min-height:44px;padding:0 20px;border:1px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav b{font-weight:600;white-space:nowrap}.nav b i{display:inline-block;width:8px;height:8px;background:var(--acc);margin-right:10px;vertical-align:1px}
+.nav nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center}
+.nav nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:8px 0}.nav nav a:hover{color:var(--ink)}
+.nav nav a.navcta{color:var(--bg);background:var(--ink);padding:8px 16px;border-radius:999px;margin-left:6px}
+@media(max-width:700px){.nav{flex-wrap:wrap;gap:0;position:relative}.nav nav{margin-left:0;gap:0 16px}}
+.eyebrow{font-size:14px;color:var(--acc);font-weight:600;letter-spacing:.02em;margin-bottom:14px}
+.hero p.lead{font-size:clamp(18px,2vw,22px);color:var(--mute);max-width:640px;margin-top:18px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.hero .acts .lab{margin-left:6px}
+.plate{margin-top:44px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px}
+.plate svg{display:block;width:100%;height:auto;max-height:480px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:32px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px}
+.card h3{margin-bottom:8px}.card p{color:var(--mute);font-size:15px}
+.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head p{color:var(--mute);margin-top:12px;max-width:620px}
+/* tutorials */
+.tut{display:grid;grid-template-columns:210px 1fr;gap:18px;margin-top:30px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px}
+.tut nav{display:flex;flex-direction:column;gap:2px}
+.tut nav button{text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.tut nav button:hover{background:var(--soft)}.tut nav button.on{background:var(--soft);color:var(--acc);font-weight:600}
+.tut nav .mins{float:right;color:var(--mute);font-weight:400;font-size:13px}
+.tut .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.tut .top h3{font-size:22px}.tut .step{color:var(--mute);font-size:14px}
+.tut .pic{background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:10px;display:flex;justify-content:center}
+.tut .pic svg{width:100%;max-width:760px;height:auto}
+.tut h4{margin:0 0 4px;font-size:17px}.tut .sx{color:var(--mute);max-width:620px}
+.tut .bar{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tut .dots{display:flex;gap:6px;flex:1}.tut .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}.tut .dots i.on{background:var(--acc)}
+.tut .bar button{min-height:40px;padding:0 18px;border:1px solid var(--line);background:var(--card);border-radius:999px;cursor:pointer}
+.tut .bar button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tut .bar button:disabled{opacity:.4;cursor:default}
+@media(max-width:760px){.tut{grid-template-columns:1fr}.tut nav{flex-direction:row;flex-wrap:wrap}}
+/* pricing */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);margin-top:22px}
+.seg button{border:0;background:none;padding:8px 18px;border-radius:999px;cursor:pointer}.seg button.on{background:var(--ink);color:var(--bg)}
+.price{display:flex;flex-direction:column;gap:6px}
+.price .amt{font-size:40px;font-weight:600;line-height:1}
+.price .was{color:var(--mute);font-size:14px}
+.price ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.price.feat{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:2px 10px;align-self:flex-start}
+.steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.steps li{counter-increment:s;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px;margin-bottom:10px}
+.pay{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:30px}
+@media(max-width:760px){.pay{grid-template-columns:1fr}}
+.pay .card{display:flex;flex-direction:column;gap:12px}
+.pay img{width:170px;border:1px solid var(--line);border-radius:10px}
+details{border-top:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mute);margin-top:8px;max-width:720px}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:720px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* graphics + motion */
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+html.js .rv.in{opacity:1;transform:none}
+.nav nav a.on:not(.navcta){color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.btn{transition:transform .15s,box-shadow .15s,background .15s}.btn:hover{transform:translateY(-1px)}
+.ic{display:inline-grid;place-items:center;color:var(--acc)}
+.flow{display:flex;align-items:stretch;gap:6px;margin-top:30px;flex-wrap:wrap}
+.flow .fs{flex:1 1 150px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 12px}
+.flow .fs b{font-weight:600}.flow .fs small,.flow2 small{color:var(--mute);font-size:13px}
+.flow .arr{align-self:center;color:var(--mute);font-size:22px}
+@media(max-width:700px){.flow .arr{display:none}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:700px){.cmp{grid-template-columns:1fr}}
+.cc{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 20px}
+.cc.yes{border-color:var(--acc)}.cc h3{margin-bottom:10px}
+.cr{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.cr:first-of-type{border-top:0}
+.cr i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px}
+.cr i.x{background:color-mix(in srgb,var(--mute) 20%,transparent);color:var(--mute)}.cr i.v{background:var(--acc);color:#fff}
+.cc.no .cr span{color:var(--mute)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));margin-top:14px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--acc)}
+.tile h3{font-size:16px;margin:10px 0 4px}.tile p{font-size:14px;color:var(--mute);line-height:1.45}
+.flow2{list-style:none;margin:26px 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.flow2 li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 10px}
+.flow2 li b{font-weight:600}
+/* form */
+.payrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mini{margin:0;padding-left:20px;color:var(--mute);font-size:14px}
+.pf{display:grid;gap:12px;margin-top:6px;grid-template-columns:1fr 1fr}.pf .drop,.pf button,.pf .st,.pf .wide{grid-column:1/-1}@media(max-width:560px){.pf{grid-template-columns:1fr}}
+.pf label{display:grid;gap:5px;font-size:14px;color:var(--mute)}
+.pf textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:110px}.pf textarea.bad{border-color:#c0392b}.pf input:not([type=file]),.pf select{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pf input:focus,.pf select:focus,.pf textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.pf .bad{border-color:#c0392b!important}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.drop{position:relative;display:grid;gap:4px;border:1.5px dashed var(--line);border-radius:12px;padding:16px;background:var(--bg);text-align:center;transition:border-color .2s,background .2s}
+.drop.over,.drop:hover{border-color:var(--acc);background:var(--soft)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .dt{font-size:14px;color:var(--mute)}.drop .fn{font-weight:600;word-break:break-all}
+.drop .th{max-height:90px;margin:6px auto 0;border-radius:8px;border:1px solid var(--line)}
+.st{font-size:14px;min-height:20px}.st.err{color:#c0392b}.st.ok{color:#2e7d32}
+.lnk{border:0;background:none;color:var(--acc);cursor:pointer;text-decoration:underline;padding:0}
+.pf button[disabled]{opacity:.6;cursor:wait}
+.pay .card.sent form,.pay .card.sent .payrow,.pay .card.sent>.lab{display:none}
+.thanks{display:none;text-align:center;padding:18px 6px}.card.sent .thanks{display:block}
+.thanks .ok{width:54px;height:54px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin:0 auto 10px;font-size:26px}
+
+/* v2: hero, simpler layout, mascot */
+h1{font-size:clamp(34px,5vw,58px)}
+.hero{padding-top:clamp(28px,4vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-copy{order:1}.stage{order:2}}
+.hero p.lead{font-size:clamp(17px,1.8vw,20px)}
+.btn.big{min-height:52px;padding:0 26px;font-size:16px;font-weight:600}
+.hero .acts{margin-top:30px}.trust{margin-top:16px}
+.stage{border-radius:28px;overflow:hidden;background:#efe9dc;box-shadow:0 40px 70px -36px rgba(70,55,30,.5),0 0 0 1px rgba(0,0,0,.06)}
+.stage svg{display:block;width:100%;height:auto}
+.h-rise{transform-box:view-box;transform-origin:0 var(--oy);animation:hrise .8s cubic-bezier(.2,.85,.25,1) both;animation-delay:var(--d)}
+@keyframes hrise{from{transform:scaleY(0)}to{transform:none}}
+.h-fade,.h-chip{animation:hfade .6s ease both;animation-delay:var(--d)}
+@keyframes hfade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.h-plan{opacity:0;animation:hplan 2.3s ease both}
+@keyframes hplan{0%{opacity:0}15%{opacity:1}60%{opacity:1}100%{opacity:0}}
+.band{padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px)}
+.head p{font-size:17px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tile{padding:22px}.tile h3{font-size:17px}.tile p{font-size:15px}
+.buyintro{font-size:17px;color:var(--mute);margin-top:12px;max-width:620px}
+/* mascot helper */
+.mc{position:fixed;right:max(14px,2vw);bottom:14px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100vw - 20px)}
+.mc-fab{width:78px;height:78px;border-radius:50%;border:3px solid #fff;background:#efe9dc;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);cursor:pointer;padding:0;overflow:hidden;position:relative;transition:transform .2s;animation:mcbob 4s ease-in-out infinite}
+.mc-fab:hover{transform:scale(1.07) rotate(-3deg);animation:none}
+.mc-fab svg{width:100%;height:100%;display:block}
+@keyframes mcbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mc-nudge{border:0;cursor:pointer;background:#fff;color:#151515;border-radius:16px 16px 4px 16px;padding:10px 15px;font-size:14px;font-weight:600;box-shadow:0 10px 26px -8px rgba(0,0,0,.35);animation:hfade .4s ease both}
+.mc-panel{width:min(390px,calc(100vw - 24px));height:min(570px,calc(100vh - 118px));display:flex;flex-direction:column;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 70px -18px rgba(0,0,0,.45);overflow:hidden;animation:hfade .25s ease both}
+.mc-hd{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#efe9dc;color:#151515;border-bottom:1px solid rgba(0,0,0,.08)}
+.mc-av{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fff;flex:none;border:2px solid #fff}
+.mc-av svg{width:100%;height:100%;display:block}
+.mc-hd b{display:block;font-size:15px;line-height:1.2}.mc-hd small{display:block;font-size:12.5px;color:#5d5b55;line-height:1.3}
+.mc-x{margin-left:auto;border:0;background:rgba(0,0,0,.07);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;color:#151515;flex:none}
+.mc-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.mc-m{max-width:86%;border-radius:16px;padding:10px 13px;font-size:14.5px;line-height:1.5}
+.mc-m p{margin:0}
+.mc-m.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:5px}
+.mc-m.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:5px}
+.mc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.mc-l,.mc-c{font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.mc-l:hover,.mc-c:hover{border-color:var(--acc);color:var(--acc)}
+.mc-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:0 14px 10px;scrollbar-width:none}.mc-chips::-webkit-scrollbar{display:none}.mc-chips .mc-c{flex:none;white-space:nowrap}
+.mc-chips:empty{display:none}
+.mc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.mc-form input{flex:1;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.mc-form button{min-height:42px;padding:0 16px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.mc-foot{font-size:12px;color:var(--mute);text-align:center;padding:0 12px 10px}
+.mc-q{display:grid;gap:8px;margin-top:10px}
+.mc-q input:not(.hp){min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mc-q .bad{border-color:#c0392b}
+.mc-send{min-height:40px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.mc-send[disabled]{opacity:.6}
+.mc-st{font-size:13px;margin:0}.mc-st.err{color:#c0392b}
+.mc-dots{display:flex;gap:4px;padding:4px 2px}.mc-dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:mcd 1s infinite}
+.mc-dots i:nth-child(2){animation-delay:.15s}.mc-dots i:nth-child(3){animation-delay:.3s}
+@keyframes mcd{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:560px){.mc-panel{height:min(78vh,560px)}.mc-fab{width:66px;height:66px}}
+/* v3: how it works video + smoother tutorials */
+.how{padding-bottom:clamp(20px,3vw,40px)}.tutband{padding-top:clamp(20px,3vw,40px)}
+.howv{margin:30px 0 0;max-width:980px}
+.howv video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px;background:#f5f6fa;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(40,30,20,.45)}
+.howv figcaption{margin-top:12px;max-width:760px}
+.tut{transition:box-shadow .3s}
+#tcol .pic,#tcol h4,#tcol .sx,#tcol .top{transition:opacity .22s ease,transform .22s ease}
+#tcol.swap .pic{opacity:0;transform:translateY(8px) scale(.985)}
+#tcol.swap h4,#tcol.swap .sx,#tcol.swap .top{opacity:0;transform:translateY(5px)}
+.tut .pic svg{transition:opacity .3s}
+.tut nav button{transition:background .25s,color .25s}
+.tut .dots{align-items:center}
+.tut .dots i{position:relative;overflow:hidden;transition:width .35s ease,background .25s}
+.tut .dots i.on{width:34px;border-radius:5px}
+.tut .dots i.on::after{content:"";position:absolute;inset:0;width:0;background:#fff;opacity:.55}
+.tut .dots i.on.run::after{animation:dotfill var(--ad,6500ms) linear forwards}
+@keyframes dotfill{from{width:0}to{width:100%}}
+.tut .bar button{transition:background .2s,transform .15s}.tut .bar button:active{transform:scale(.97)}
+.tut .bar #ap{min-width:68px}
+@media (prefers-reduced-motion:reduce){#tcol .pic,#tcol h4,#tcol .sx,#tcol .top{transition:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="mkSkin" x1="0" x2="1"><stop offset="0" stop-color="#d9a07a"/><stop offset=".6" stop-color="#c98a62"/><stop offset="1" stop-color="#b8784f"/></linearGradient>
+<linearGradient id="mkHat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d3b3"/><stop offset="1" stop-color="#cdb48c"/></linearGradient>
+<linearGradient id="mkBrim" x1="0" x2="1"><stop offset="0" stop-color="#d9c29c"/><stop offset=".5" stop-color="#e8d6b8"/><stop offset="1" stop-color="#c9b08a"/></linearGradient>
+<linearGradient id="mkJk" x1="0" x2="1"><stop offset="0" stop-color="#f6f3ee"/><stop offset=".7" stop-color="#ebe6de"/><stop offset="1" stop-color="#d9d3c9"/></linearGradient>
+<linearGradient id="mkHair" x1="0" x2="1"><stop offset="0" stop-color="#2b2b2e"/><stop offset=".5" stop-color="#3a3a3e"/><stop offset="1" stop-color="#1f1f22"/></linearGradient>
+<pattern id="mkPlaid" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#8d9488"/><path d="M0 1.5h6M0 4.5h6" stroke="#e9ebe6" stroke-width=".9"/><path d="M1.5 0v6M4.5 0v6" stroke="#5c6157" stroke-width=".8"/><path d="M3 0v6" stroke="#a6b38c" stroke-width=".5"/></pattern>
+</defs></svg>
+<header class="nav"><b><i></i>Wandering Architect</b><nav id="mainnav"><a href="../../index.html">Portfolio</a><a href="#benefits">Benefits</a><a href="#how">How it works</a><a href="#tutorials">Tutorials</a><a href="#pricing">Pricing</a><a href="#updates">Download</a><a href="#support">Support</a><a href="#buy" class="navcta">Buy PlanRise</a></nav></header>
+
+<main>
+<section class="band hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">PlanRise · SketchUp plugin by Wandering Architect</div>
+      <h1>Your floor plan, standing up in SketchUp.</h1>
+      <p class="lead">PlanRise turns a DWG or DXF plan into real, editable 3D walls with the doors and windows already cut in.</p>
+      <div class="acts">
+        <a class="btn dark big" href="PlanRise_0.9.5.rbz" download data-rbz>Download the free trial</a>
+        <a class="btn big" href="#how">See how it works</a>
+      </div>
+      <p class="lab trust">7 days free · No card needed · One-time price, no subscription</p>
+    </div>
+    <div class="stage" id="heroPlate"></div>
+  </div>
+</section>
+
+<section class="band soft" id="benefits">
+  <div class="wrap">
+    <div class="head rv"><h2>Why architects use it</h2><p>It removes the slow, repetitive part of going from a CAD plan to a SketchUp model, so you spend your time designing.</p></div>
+    <div class="cmp rv"><div class="cc no"><h3>Without it</h3><div class="cr"><i class="x">✕</i><span>Trace every wall by hand</span></div><div class="cr"><i class="x">✕</i><span>Cut each door and window one by one</span></div><div class="cr"><i class="x">✕</i><span>Change 20 windows, one at a time</span></div><div class="cr"><i class="x">✕</i><span>Count doors and windows by eye</span></div></div><div class="cc yes"><h3>With PlanRise</h3><div class="cr"><i class="v">✓</i><span>Pick the layers, press Build</span></div><div class="cr"><i class="v">✓</i><span>Openings found from your plan</span></div><div class="cr"><i class="v">✓</i><span>Edit the type once, all update</span></div><div class="cr"><i class="v">✓</i><span>Schedule by floor, ready to export</span></div></div></div>
+    <div class="tiles"><div class="tile rv"><span class="ic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l17 9v18l-17 9-17-9V15z"/><path d="M7 15l17 9 17-9M24 24v18"/></svg></span><h3>Walls from your plan</h3><p>Pick layers, press Build. Real walls, not loose faces.</p></div><div class="tile rv"><span class="ic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 42V8h24v34M8 42h32"/><circle cx="31" cy="26" r="1.6" fill="currentColor"/></svg></span><h3>Doors and windows cut in</h3><p>Found from gaps and swings. Typed D1, W1.</p></div><div class="tile rv"><span class="ic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8l22 13-10 2.5 6 11-5 2.5-6-11-7 7z"/></svg></span><h3>Edit with a click</h3><p>Change a wall or opening. Select many at once.</p></div><div class="tile rv"><span class="ic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h32v7H8zM15 16v24M33 16v24M10 40h10M28 40h10"/></svg></span><h3>Columns, beams, slabs, stairs</h3><p>Read from the plan at drawn size. Stairs and railings fit your floor height.</p></div><div class="tile rv"><span class="ic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="9" width="32" height="30" rx="2"/><path d="M8 18h32M8 27h32M20 18v21"/></svg></span><h3>Schedule and DXF</h3><p>Door and window counts by floor. Export to CAD.</p></div><div class="tile rv"><span class="ic"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="24" r="7"/><path d="M22 24h20M35 24v6M42 24v5"/></svg></span><h3>One licence, no subscription</h3><p>Lifetime for one computer. A year of updates included.</p></div></div>
+    <p class="note">Structure sizes (columns, beams, slabs, stairs) are guideline defaults to speed up modelling. They are not a structural design; your engineer decides the real sizes.</p>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <div class="head rv"><h2>How it works</h2><p>From a flat plan to walls, structure and an editable model. Watch it once, then try the free trial on your own plan.</p></div>
+    <figure class="howv rv">
+      <video id="howVid" src="planrise-hero.mp4" poster="planrise-hero-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Screen recording: a floor plan becomes 3D walls, columns, beams, slab, stairs and railing in SketchUp while the PlanRise panel runs"></video>
+      <figcaption class="lab">About 30 seconds. Walls rise from the plan, structure follows, and changing one window type updates every window of that type. Structure sizes are guideline defaults, not structural design.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band tutband" id="tutorials">
+  <div class="wrap">
+    <div class="head"><h2>Tutorials</h2><p>Seven short guides, one per part of the plugin. They play on their own; click anywhere to take over. The same guides open inside SketchUp from Extensions &gt; PlanRise &gt; How it works.</p></div>
+    <div class="tut">
+      <nav id="list" aria-label="Tutorial topics"></nav>
+      <div id="tcol">
+        <div class="top"><h3 id="tt"></h3><span class="step" id="sn"></span></div>
+        <div class="pic" id="pic"></div>
+        <h4 id="st"></h4><p class="sx" id="sx"></p>
+        <div class="bar"><div class="dots" id="dots"></div><button id="ap" type="button" aria-pressed="false">Play</button><button id="back">Back</button><button class="pri" id="next">Next</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="pricing">
+  <div class="wrap">
+    <div class="head"><h2>Pricing</h2><p>Pay once and PlanRise is yours to keep and use forever. No monthly subscription. Try it free for 7 days first.</p></div>
+    <div class="seg" role="group" aria-label="Region"><button id="rNP" onclick="setRegion('NP')">Nepal (Rs)</button><button id="rIN" onclick="setRegion('IN')">International (USD)</button></div>
+    <div class="grid" id="prices"></div>
+    <p class="note">One licence = one computer (a free move once a year). First year of updates included, then optional. Refunds only if PlanRise will not run on your computer. The Early Access price rises when version 1.0 ships.</p>
+  </div>
+</section>
+
+<section class="band" id="buy">
+  <div class="wrap">
+    <div class="head rv"><h2>How to buy</h2><p>Pay, send your machine code, and I email your licence key. Usually within a day.</p></div>
+    <div class="seg" role="group" aria-label="Where are you"><button id="wNP" onclick="setWhere('NP')">I am in Nepal</button><button id="wIN" onclick="setWhere('IN')">Anywhere else</button></div>
+    <div class="pay">
+      <div class="card" id="payNP">
+        <h3>Pay with Khalti, then send the proof</h3>
+        <div class="thanks"><div class="ok">✓</div><h3>Proof received</h3><p class="lab">Thank you. I will check it and email your key to the address you gave, usually within a day.</p></div>
+        <div class="payrow">
+          <img src="khalti-qr.png" alt="Khalti QR code to pay Rakesh Bahardar" width="150">
+          <ol class="mini"><li>Open Khalti and scan the code.</li><li>Pay the price shown for your plan.</li><li>Upload the payment screenshot or PDF here.</li></ol>
+        </div>
+        <form class="pf" id="fNP" data-kind="payment" novalidate>
+          <label>Your name<input id="np-name" name="name" autocomplete="name" required></label>
+          <label>Email for your key<input id="np-email" name="email" type="email" autocomplete="email" required></label>
+          <label>Machine code<input id="np-code" name="code" placeholder="From Extensions &gt; PlanRise &gt; Licence" autocomplete="off" required></label>
+          <label>Plan<select id="np-plan" name="plan"><option>Early Access lifetime</option><option>Student</option><option>Studio pack</option></select></label>
+          <div class="drop" id="npDrop"><input id="np-file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><span class="dt"><b>Payment proof</b> (PDF, JPG or PNG, up to 5 MB)</span><span class="fn" id="npFn">Choose a file or drop it here</span><img class="th" id="npTh" alt="" hidden></div>
+          <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn dark" type="submit">Send payment proof</button>
+          <p class="st" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="card" id="payIN">
+        <h3>Ask for a payment link</h3>
+        <div class="thanks"><div class="ok">✓</div><h3>Request received</h3><p class="lab">Thank you. I will reply to your email with a payment link and then your key.</p></div>
+        <p class="lab">I reply with a secure payment link (card, Apple Pay or Google Pay), then your key. Usually within a day.</p>
+        <form class="pf" id="fIN" data-kind="request" novalidate>
+          <label>Your name<input id="in-name" name="name" autocomplete="name" required></label>
+          <label>Email<input id="in-email" name="email" type="email" autocomplete="email" required></label>
+          <label>Country<input id="in-country" name="country" autocomplete="country-name"></label>
+          <label>Machine code (optional now)<input id="in-code" name="code" placeholder="From Extensions &gt; PlanRise &gt; Licence" autocomplete="off"></label>
+          <label>Plan<select id="in-plan" name="plan"><option>Early Access lifetime</option><option>Student</option><option>Studio pack</option></select></label>
+          <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn dark" type="submit">Request a licence</button>
+          <p class="st" role="status" aria-live="polite"></p>
+        </form>
+        <a class="btn" href="https://www.instagram.com/_wandering_architect/" target="_blank" rel="noopener">Or message on Instagram</a>
+      </div>
+    </div>
+    <p class="note">Your details are used only to send your licence and are not shared. If sending fails, write to <b>rakeshbahardar1@gmail.com</b> <button class="lnk" type="button" onclick="copyMail(this)">Copy address</button></p>
+  </div>
+</section>
+
+<section class="band" id="updates">
+  <div class="wrap">
+    <div class="head rv"><h2>Download and updates</h2><p>The newest PlanRise is always here. Your licence and your models are never touched by an update.</p></div>
+    <div class="pay">
+      <div class="card" id="relcard">
+        <h3>PlanRise <span id="relv">0.9.5</span></h3>
+        <p class="lab" id="reld"></p>
+        <p class="lab" id="relmine" hidden></p>
+        <a class="btn dark big" id="reldl" href="PlanRise_0.9.5.rbz" download>Download PlanRise</a>
+        <p class="lab">For SketchUp 2019 or newer. Free for 7 days, then it needs a licence.</p>
+        <h4 style="margin-top:6px">What is new</h4>
+        <ul class="mini" id="reln"></ul>
+      </div>
+      <div class="card">
+        <h3>How to install or update</h3>
+        <ol class="mini">
+          <li>Download the file on the left. Do not unzip it.</li>
+          <li>In SketchUp choose <b>Extensions &gt; Extension Manager</b>, then <b>Install Extension</b>.</li>
+          <li>Pick the downloaded <b>.rbz</b> file and accept the prompt.</li>
+          <li>Restart SketchUp. Your licence stays as it is.</li>
+        </ol>
+        <p class="lab">If you are newer than the version here, you already have the latest.</p>
+        <p class="lab">Your first year of updates is included. After that you can keep using the version you have, or renew updates for Rs 600 or $35 a year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="support">
+  <div class="wrap">
+    <div class="head rv"><h2>Report a problem or ask for help</h2><p>Tell me what happened and I will write back. Opening this from SketchUp fills in your versions for you.</p></div>
+    <div class="pay">
+      <div class="card" id="reportcard">
+        <h3>What went wrong?</h3>
+        <div class="thanks"><div class="ok">✓</div><h3>Report received</h3><p class="lab">Thank you. I will reply to your email, usually within a day.</p></div>
+        <p class="lab" id="rpctx" hidden></p>
+        <form class="pf" id="fPB" data-kind="problem" novalidate>
+          <label>Your name<input id="pb-name" name="name" autocomplete="name" required></label>
+          <label>Email for the reply<input id="pb-email" name="email" type="email" autocomplete="email" required></label>
+          <label class="wide">What happened?<textarea id="pb-msg" name="message" rows="5" maxlength="900" placeholder="What you did, what you expected and what you saw instead." required></textarea></label>
+          <input type="hidden" id="pb-plan" name="plan">
+          <input type="hidden" id="pb-code" name="code">
+          <div class="drop" id="pbDrop"><input id="pb-file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><span class="dt"><b>Screenshot</b> (optional: PDF, JPG or PNG, up to 5 MB)</span><span class="fn" id="pbFn">Choose a file or drop it here</span><img class="th" id="pbTh" alt="" hidden></div>
+          <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn dark" type="submit">Send report</button>
+          <p class="st" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Other ways to reach me</h3>
+        <p class="lab">Instagram messages are usually the fastest.</p>
+        <a class="btn" href="https://www.instagram.com/_wandering_architect/" target="_blank" rel="noopener">Message on Instagram</a>
+        <p class="lab">Or email <b>rakeshbahardar1@gmail.com</b> <button class="lnk" type="button" onclick="copyMail(this)">Copy address</button></p>
+        <h4 style="margin-top:6px">Before you write</h4>
+        <ul class="mini"><li>A plan that comes in far too small or too big: use <b>Fix scale</b> in PlanRise.</li><li>Walls missing: check that your plan lines are on a layer PlanRise can see, and that the plan is imported, not just linked.</li><li>Locked after 7 days: that is the trial ending, see <a href="#buy">How to buy</a>.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Good to know</h2></div>
+    <div style="margin-top:22px">
+      <details><summary>What do I need?</summary><p>SketchUp 2019 or newer. PlanRise has been tested on Windows with SketchUp 2024. Mac and other versions are still being tested, so try the free trial first and tell me how it goes.</p></details>
+      <details><summary>What kinds of plans does it read?</summary><p>DWG or DXF plans imported into SketchUp, with walls drawn as parallel lines. It also reads columns, door blocks, window lines and stairs drawn in the plan. If a plan comes in at the wrong size, the Fix scale button corrects it.</p></details>
+      <details><summary>What happens when the trial ends?</summary><p>The panel locks until you activate a licence. Your models and everything PlanRise built stay in your SketchUp file; nothing is deleted.</p></details>
+      <details><summary>How do updates work?</summary><p>When a new version is out, PlanRise shows a Download button in its panel, which opens the <a href="#updates">download section</a> on this page. Install it the same way as the first time. Your first year of updates is included. After that you can keep using the version you have, or renew updates for a small yearly fee.</p></details>
+      <details><summary>Does PlanRise send anything about me?</summary><p>Only if you allow it. The first time you open PlanRise it asks whether it may count your computer anonymously. If you tap Allow, it sends once a day a scrambled computer ID (your machine code cannot be read back from it), the PlanRise and SketchUp versions, your system (Windows or Mac), and whether you are on trial or licensed. It never sends your models, files, drawings, name or licence key. Tap No thanks, or switch it Off in Settings, and nothing is sent. The only other thing PlanRise ever fetches is the daily check for a new version.</p></details>
+      <details><summary>Something is not working. What do I do?</summary><p>Use the <a href="#support">report form</a> on this page. In SketchUp, Extensions &gt; PlanRise &gt; Updates &amp; support opens it with your versions filled in. You can also message me on Instagram.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>© Rakesh Bahardar · PlanRise by Wandering Architect</span><span><a href="../../index.html">Back to the portfolio</a> · rakeshbahardar1@gmail.com <button class="lnk" type="button" onclick="copyMail(this)">Copy</button></span></footer>
+<div class="mc" id="mc">
+  <button class="mc-nudge" id="mcNudge" type="button" hidden>Questions? Ask me!</button>
+  <section class="mc-panel" id="mcPanel" hidden role="dialog" aria-label="Ask the Wandering Architect mascot about PlanRise">
+    <div class="mc-hd"><span class="mc-av"><svg viewBox="13 2 74 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="28" y="58" width="44" height="42" rx="9" fill="url(#mkJk)"/><rect x="28" y="86" width="44" height="6" fill="#55585e"/><rect x="28" y="92" width="44" height="7" rx="3" fill="#ece8e1"/><path d="M33 59 L66 92" stroke="#3b3d42" stroke-width="3.2" stroke-linecap="round"/><rect x="61" y="88" width="15" height="12" rx="3" fill="#7d8f57"/><rect x="61" y="88" width="15" height="4" rx="2" fill="#6c7d4a"/><rect x="42" y="60" width="7" height="26" rx="2" fill="url(#mkPlaid)"/><rect x="50" y="60" width="7" height="22" rx="2" fill="url(#mkPlaid)"/><rect x="32" y="50" width="36" height="13" rx="6.5" fill="url(#mkPlaid)"/><rect x="32" y="50" width="36" height="13" rx="6.5" fill="none" stroke="#000" stroke-opacity=".12"/><path d="M28 30 Q28 16 50 16 Q72 16 72 30 L73 46 Q70 52 64 50 L36 50 Q30 52 27 46Z" fill="url(#mkHair)"/><rect x="35" y="21" width="30" height="31" rx="12" fill="url(#mkSkin)"/><path d="M35 27 Q50 22 65 27 L65 24 Q50 19 35 24Z" fill="#2b2b2e"/><rect x="38" y="29" width="9" height="2.4" rx="1.2" fill="#2a2a2c"/><rect x="53" y="29" width="9" height="2.4" rx="1.2" fill="#2a2a2c"/><ellipse cx="42.5" cy="35.5" rx="4.4" ry="3.2" fill="#fbfaf7"/><ellipse cx="57.5" cy="35.5" rx="4.4" ry="3.2" fill="#fbfaf7"/><circle cx="43.3" cy="36" r="2.2" fill="#3a2418"/><circle cx="58.3" cy="36" r="2.2" fill="#3a2418"/><circle cx="43.9" cy="35.3" r=".6" fill="#fff"/><circle cx="58.9" cy="35.3" r=".6" fill="#fff"/><path d="M38 34.8 Q42.5 31 47 34.8 L47 33 Q42.5 30 38 33Z" fill="#c4835c"/><path d="M53 34.8 Q57.5 31 62 34.8 L62 33 Q57.5 30 53 33Z" fill="#c4835c"/><path d="M50 35 Q48 40 47.6 42.2 Q50 44.4 52.4 42.2 Q52 40 50 35Z" fill="#c07e57"/><ellipse cx="50" cy="42.6" rx="3.4" ry="2.3" fill="#c98a62"/><ellipse cx="49.2" cy="41.9" rx="1" ry=".7" fill="#e0ad89" opacity=".8"/><path d="M45.5 47 Q50 45.6 54.5 47 Q50 48.2 45.5 47Z" fill="#b8655a"/><path d="M46 47.4 Q50 50 54 47.4 Q50 48.6 46 47.4Z" fill="#c9776b"/><path d="M33 24 L37 52" stroke="#2b2b2e" stroke-width=".9"/><path d="M67 24 L63 52" stroke="#2b2b2e" stroke-width=".9"/><path d="M14 26 Q50 14 86 26 Q86 30 80 30 L20 30 Q14 30 14 26Z" fill="url(#mkBrim)"/><path d="M31 25 Q31 6 50 6 Q69 6 69 25Z" fill="url(#mkHat)"/><path d="M31 21 Q50 18 69 21 L69 25 Q50 22 31 25Z" fill="#d2bb94"/><ellipse cx="44" cy="11" rx="7" ry="2.5" fill="#fff" opacity=".22"/></svg></span><div><b>Wandering Architect</b><small>Quick answers about PlanRise</small></div><button class="mc-x" id="mcClose" type="button" aria-label="Close chat">&times;</button></div>
+    <div class="mc-log" id="mcLog" aria-live="polite"></div>
+    <div class="mc-chips" id="mcChips"></div>
+    <form class="mc-form" id="mcForm"><input id="mcIn" placeholder="Type your question" aria-label="Your question" autocomplete="off" maxlength="200"><button type="submit">Send</button></form>
+    <div class="mc-foot">Answers come from a built-in FAQ. Rakesh replies personally to the rest.</div>
+  </section>
+  <button class="mc-fab" id="mcBtn" type="button" aria-label="Ask a question about PlanRise" aria-expanded="false" aria-controls="mcPanel"><svg viewBox="13 2 74 72" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="28" y="58" width="44" height="42" rx="9" fill="url(#mkJk)"/><rect x="28" y="86" width="44" height="6" fill="#55585e"/><rect x="28" y="92" width="44" height="7" rx="3" fill="#ece8e1"/><path d="M33 59 L66 92" stroke="#3b3d42" stroke-width="3.2" stroke-linecap="round"/><rect x="61" y="88" width="15" height="12" rx="3" fill="#7d8f57"/><rect x="61" y="88" width="15" height="4" rx="2" fill="#6c7d4a"/><rect x="42" y="60" width="7" height="26" rx="2" fill="url(#mkPlaid)"/><rect x="50" y="60" width="7" height="22" rx="2" fill="url(#mkPlaid)"/><rect x="32" y="50" width="36" height="13" rx="6.5" fill="url(#mkPlaid)"/><rect x="32" y="50" width="36" height="13" rx="6.5" fill="none" stroke="#000" stroke-opacity=".12"/><path d="M28 30 Q28 16 50 16 Q72 16 72 30 L73 46 Q70 52 64 50 L36 50 Q30 52 27 46Z" fill="url(#mkHair)"/><rect x="35" y="21" width="30" height="31" rx="12" fill="url(#mkSkin)"/><path d="M35 27 Q50 22 65 27 L65 24 Q50 19 35 24Z" fill="#2b2b2e"/><rect x="38" y="29" width="9" height="2.4" rx="1.2" fill="#2a2a2c"/><rect x="53" y="29" width="9" height="2.4" rx="1.2" fill="#2a2a2c"/><ellipse cx="42.5" cy="35.5" rx="4.4" ry="3.2" fill="#fbfaf7"/><ellipse cx="57.5" cy="35.5" rx="4.4" ry="3.2" fill="#fbfaf7"/><circle cx="43.3" cy="36" r="2.2" fill="#3a2418"/><circle cx="58.3" cy="36" r="2.2" fill="#3a2418"/><circle cx="43.9" cy="35.3" r=".6" fill="#fff"/><circle cx="58.9" cy="35.3" r=".6" fill="#fff"/><path d="M38 34.8 Q42.5 31 47 34.8 L47 33 Q42.5 30 38 33Z" fill="#c4835c"/><path d="M53 34.8 Q57.5 31 62 34.8 L62 33 Q57.5 30 53 33Z" fill="#c4835c"/><path d="M50 35 Q48 40 47.6 42.2 Q50 44.4 52.4 42.2 Q52 40 50 35Z" fill="#c07e57"/><ellipse cx="50" cy="42.6" rx="3.4" ry="2.3" fill="#c98a62"/><ellipse cx="49.2" cy="41.9" rx="1" ry=".7" fill="#e0ad89" opacity=".8"/><path d="M45.5 47 Q50 45.6 54.5 47 Q50 48.2 45.5 47Z" fill="#b8655a"/><path d="M46 47.4 Q50 50 54 47.4 Q50 48.6 46 47.4Z" fill="#c9776b"/><path d="M33 24 L37 52" stroke="#2b2b2e" stroke-width=".9"/><path d="M67 24 L63 52" stroke="#2b2b2e" stroke-width=".9"/><path d="M14 26 Q50 14 86 26 Q86 30 80 30 L20 30 Q14 30 14 26Z" fill="url(#mkBrim)"/><path d="M31 25 Q31 6 50 6 Q69 6 69 25Z" fill="url(#mkHat)"/><path d="M31 21 Q50 18 69 21 L69 25 Q50 22 31 25Z" fill="#d2bb94"/><ellipse cx="44" cy="11" rx="7" ry="2.5" fill="#fff" opacity=".22"/></svg></button>
+</div>
+
+
+<script>
+// ---- prices: change them here only ----
+var PRICES={
+  IN:[
+    {n:'Early Access lifetime',a:'$59',w:'$89 from version 1.0',tag:'Best value now',feat:1,l:['1 computer','Free updates for 1 year','Yearly update renewal $35']},
+    {n:'Student',a:'50% off',w:'Send a photo of your college ID',l:['Same licence, half price']},
+    {n:'Studio pack',a:'$149',w:'3 computers, about 16% off three singles',l:['One studio, three computers','Free updates for 1 year']}
+  ],
+  NP:[
+    {n:'Early Access lifetime',a:'Rs 999',w:'Rs 1,500 from version 1.0',tag:'Best value now',feat:1,l:['1 computer','Free updates for 1 year','Yearly update renewal Rs 600']},
+    {n:'Student',a:'Rs 500',w:'Send a photo of your college ID',l:['Same licence, student price']},
+    {n:'Studio pack',a:'Rs 2,500',w:'3 computers, about 17% off three singles',l:['One studio, three computers','Free updates for 1 year']}
+  ]};
+function setRegion(r){
+  document.getElementById('rNP').className=r==='NP'?'on':'';document.getElementById('rIN').className=r==='IN'?'on':'';
+  document.getElementById('prices').innerHTML=PRICES[r].map(function(p){return '<div class="card price'+(p.feat?' feat':'')+'">'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+'<h3>'+p.n+'</h3><div class="amt">'+p.a+'</div><div class="was">'+p.w+'</div><ul>'+p.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('');
+  window.curRegion=r;try{localStorage.setItem('pr_region',r)}catch(e){}}
+(function(){var r='IN';try{r=localStorage.getItem('pr_region')||''}catch(e){}
+  if(!r){var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');r=/Katmandu|Kathmandu/.test(tz)?'NP':'IN'}
+  setRegion(r)})();
+
+// ---- motion, nav highlight, region ----
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=((i%4)*60)+'ms';io.observe(e)});
+  var links={};[].forEach.call(document.querySelectorAll('#mainnav a[href^="#"]'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  var so=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){for(var k in links)links[k].classList.toggle('on',k===x.target.id)}})},{rootMargin:'-45% 0px -50% 0px'});
+  ['benefits','tutorials','pricing','buy'].forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s)});
+})();
+function setWhere(w){
+  $('wNP').className=w==='NP'?'on':'';$('wIN').className=w==='IN'?'on':'';
+  $('payNP').hidden=w!=='NP';$('payIN').hidden=w!=='IN';
+  var g=document.querySelector('#buy .pay');g.style.gridTemplateColumns='minmax(0,720px)';
+}
+(function(){var r='IN';try{r=localStorage.getItem('pr_region')||''}catch(e){}
+  if(!r){var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');r=/Katmandu|Kathmandu/.test(tz)?'NP':'IN'}
+  setWhere(r)})();
+var _sr=setRegion;setRegion=function(r){_sr(r);setWhere(r)};
+function copyMail(b){var m='rakeshbahardar1@gmail.com',done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1500)};
+  try{navigator.clipboard.writeText(m).then(done,function(){b.textContent=m})}catch(e){b.textContent=m}}
+
+// ---- release info and prefill from PlanRise ----
+// RELEASE: the newest version offered on this page. latest.json (read by the plugin) carries the same version.
+var RELEASE={version:'0.9.5',date:'2026-12-31',file:'PlanRise_0.9.5.rbz',notes:[
+  'New: PlanRise asks once whether it may count your computer anonymously. It is off until you allow it, and you can change it in Settings.',
+  'A slab no longer comes out with tiny extra slabs at the corners when columns and beams are already there.',
+  'The railing round a stair opening stays open only where the stair arrives.',
+  'Feet-and-inches: the door and window row in the Walls tab fits the panel width.']};
+(function(){
+  var q={};try{(location.search||'').replace(/^\?/,'').split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)q[p.slice(0,i)]=decodeURIComponent(p.slice(i+1).replace(/\+/g,' '))})}catch(e){}
+  var v=/^\d{1,3}(\.\d{1,3}){1,3}$/.test(q.v||'')?q.v:'',su=/^[\w .()\-]{1,40}$/.test(q.su||'')?q.su:'',os=/^(Windows|Mac)$/.test(q.os||'')?q.os:'',code=/^[A-Za-z0-9\-]{4,40}$/.test(q.code||'')?q.code:'';
+  function $(i){return document.getElementById(i)}
+  $('relv').textContent=RELEASE.version;
+  try{$('reld').textContent='Released '+new Date(RELEASE.date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}catch(e){$('reld').textContent='Released '+RELEASE.date}
+  $('reldl').href=RELEASE.file;
+  [].forEach.call(document.querySelectorAll('a[data-rbz]'),function(a){a.href=RELEASE.file});
+  $('reln').innerHTML=RELEASE.notes.map(function(n){return '<li>'+n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>'}).join('');
+  function newer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);for(var i=0;i<Math.max(x.length,y.length);i++){var d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false}
+  if(v){var m=$('relmine');m.hidden=false;
+    m.textContent=newer(RELEASE.version,v)?'You have version '+v+'. A newer version is ready below.':'You have version '+v+'. You already have the latest.'}
+  var ctx=[v&&'PlanRise '+v,su,os].filter(Boolean).join(' · ');
+  if(ctx){var c=$('rpctx');c.hidden=false;c.textContent='Sent from '+ctx+'. This is included in your report.'}
+  $('pb-plan').value=ctx.slice(0,200);$('pb-code').value=code;
+  if(code){['np-code','in-code'].forEach(function(id){var e=$(id);if(e&&!e.value)e.value=code})}
+})();
+
+// ---- proof / request forms ----
+// PROOF: where the public site sends forms (Supabase). Filled in when the site goes live.
+var PROOF={url:'https://rlghnramnokuxildvhtz.supabase.co',key:'sb_publishable_A4ve0i4ISArqtEXTN-12fg_sfTe2VDK',bucket:'planrise-proofs',table:'planrise_proofs'};
+var MAXB=5*1024*1024,OKT={'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png'};
+function withTimeout(p,ms){return Promise.race([p,new Promise(function(_,j){setTimeout(function(){j(new Error('timeout'))},ms)})])}
+async function sendRecord(rec,file){
+  var id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);rec.id=id;rec.at=new Date().toISOString();
+  // 1) Supabase inbox (public site and artifact alike)
+  if(PROOF.url){
+    try{
+      var H={apikey:PROOF.key,Authorization:'Bearer '+PROOF.key},r0=Object.assign({},rec);
+      if(file){var ext=OKT[file.type],path=id+'.'+ext;
+        var u=await withTimeout(fetch(PROOF.url+'/storage/v1/object/'+PROOF.bucket+'/'+path,{method:'POST',headers:Object.assign({'Content-Type':file.type,'x-upsert':'false'},H),body:file}),30000);
+        if(!u.ok)throw new Error('upload');r0.file=path}
+      var r=await withTimeout(fetch(PROOF.url+'/rest/v1/'+PROOF.table,{method:'POST',headers:Object.assign({'Content-Type':'application/json',Prefer:'return=minimal'},H),body:JSON.stringify(r0)}),15000);
+      if(!r.ok)throw new Error('save');return 'public'}catch(e){}
+  }
+  // 2) fallback: Claude artifact storage (works for the signed-in owner while the page is a private artifact)
+  if(window.claude&&window.claude.use){
+    try{var db=await withTimeout(window.claude.use('db'),4000);
+      if(db){var r2=Object.assign({},rec);
+        if(file){var as=await withTimeout(window.claude.use('assets'),4000);if(!as)throw new Error('no assets');var up=await as.upload(file);r2.fileId=up.id;r2.fileName=file.name}
+        await db.collection('proofs').doc(id).set(r2);return 'artifact'}}catch(e){}
+  }
+  throw new Error('offline');
+}
+function wireForm(f){
+  var st=f.querySelector('.st'),btn=f.querySelector('button[type=submit]'),card=f.closest('.card'),inp=f.querySelector('input[type=file]'),file=null;
+  var drop=f.querySelector('.drop'),fn=f.querySelector('.fn'),th=f.querySelector('.th');
+  function msg(t,c){st.textContent=t;st.className='st '+(c||'')}
+  function pick(fl){file=null;if(th){th.hidden=true;th.removeAttribute('src')}
+    if(!fl){if(fn)fn.textContent='Choose a file or drop it here';return}
+    if(!OKT[fl.type]){msg('Please choose a PDF, JPG or PNG file.','err');if(inp)inp.value='';return}
+    if(fl.size>MAXB){msg('That file is over 5 MB. Please choose a smaller one.','err');if(inp)inp.value='';return}
+    file=fl;msg('');fn.textContent=fl.name+' ('+Math.max(1,Math.round(fl.size/1024))+' KB)';
+    if(th&&fl.type.indexOf('image')===0){try{th.src=URL.createObjectURL(fl);th.hidden=false}catch(e){}}}
+  if(inp){inp.addEventListener('change',function(){pick(inp.files[0])});
+    ['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(){drop.classList.add('over')})});
+    ['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(){drop.classList.remove('over')})})}
+  f.addEventListener('submit',async function(ev){ev.preventDefault();
+    var fd=new FormData(f),rec={kind:f.dataset.kind},bad=[];
+    if(fd.get('website'))return;
+    ['name','email','country','code','plan'].forEach(function(k){if(fd.has(k))rec[k]=String(fd.get(k)||'').trim().slice(0,200)});
+    if(fd.has('message'))rec.message=String(fd.get('message')||'').trim().slice(0,1000);
+    [].forEach.call(f.querySelectorAll('input,select,textarea'),function(e){e.classList.remove('bad')});
+    function need(n){var e=f.elements[n];if(e&&!String(e.value).trim()){e.classList.add('bad');bad.push(n)}}
+    need('name');need('email');if(f.dataset.kind==='payment')need('code');if(f.dataset.kind==='problem')need('message');
+    if(rec.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.email)){f.elements.email.classList.add('bad');bad.push('email')}
+    if(bad.length){msg('Please fill in the highlighted fields.','err');return}
+    if(f.dataset.kind==='payment'&&!file){msg('Please add the payment screenshot or PDF.','err');return}
+    btn.disabled=true;var old=btn.textContent;btn.textContent='Sending\u2026';msg('');
+    try{await sendRecord(rec,file);card.classList.add('sent');f.reset();pick(null)}
+    catch(e){msg('Could not send from here. Please email rakeshbahardar1@gmail.com with these details'+(file?' and the screenshot':'')+'.','err');
+      try{navigator.clipboard.writeText('PlanRise '+rec.kind+'\nName: '+rec.name+'\nEmail: '+rec.email+'\nCountry: '+(rec.country||'')+'\nMachine code: '+(rec.code||'')+'\nPlan: '+rec.plan+(rec.message?'\nMessage: '+rec.message:''))}catch(x){}}
+    btn.disabled=false;btn.textContent=old})}
+[].forEach.call(document.querySelectorAll('form.pf'),wireForm);
+
+// ---- hero picture ----
+/* PlanRise hero: a small dollhouse that rises from a floor plan. Pure SVG, drawn from real geometry. */
+function planriseHero(){
+  var U=27,V=15.6,W=29,CX=282,CY=104;
+  function P(x,y,z){return [CX+(x-y)*U, CY+(x+y)*V-(z||0)*W]}
+  function pts(a){return a.map(function(p){var q=P(p[0],p[1],p[2]);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')}
+  function poly(a,f,s,sw,extra){return '<polygon points="'+pts(a)+'" fill="'+f+'"'+(s?' stroke="'+s+'" stroke-width="'+(sw||.7)+'" stroke-linejoin="round"':'')+(extra||'')+'/>'}
+  var fadeMode=false;var items=[];            // painter list: {k:key, s:svg, d:delay, rise:bool}
+  var T=.3,H=2.7,LOW=1.0;  // wall thickness, full height, cut-away height
+  var C={top:'#ffffff',r:'#d8cfbf',l:'#ece6dc',line:'#bdb4a4'};
+  function box(x0,y0,z0,x1,y1,z1,c,o){
+    o=o||{};var top=c.top||C.top,r=c.r||C.r,l=c.l||C.l,ln=c.line===undefined?C.line:c.line;
+    var s=poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],l,ln,.6)+
+          poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],r,ln,.6)+
+          poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],top,ln,.6);
+    var fd=o.fade!==undefined?o.fade:fadeMode;items.push({k:(x0+x1)/2+(y0+y1)/2+(z0+z1)*.01+(o.bias||0),s:s,d:o.d||0,rise:fd?false:o.rise!==false,fade:!!fd,oy:P((x0+x1)/2,(y0+y1)/2,0)[1]});
+  }
+  function flat(a,f,k,extra){items.push({k:k,s:poly(a,f,null,0,extra),d:0,rise:false})}
+  // ---- walls: split into chunks so the painter order stays right ----
+  var wallD=0;
+  function chunks(a,b,fn){var n=Math.max(1,Math.ceil((b-a)/3)),st=(b-a)/n;for(var i=0;i<n;i++)fn(a+i*st,a+(i+1)*st)}
+  function wallAlongX(y,x0,x1,h,ops,delay){ // wall occupying y..y+T, running along x
+    ops=(ops||[]).slice().sort(function(a,b){return a.a-b.a});var cur=x0;
+    function solid(a,b,z0,z1){chunks(a,b,function(p,q){box(p,y,z0,q,y+T,z1,{},{d:delay+(p-x0)*.03})})}
+    ops.forEach(function(o){
+      solid(cur,o.a,0,h);
+      if(o.s>0)solid(o.a,o.b,0,o.s);
+      if(o.h<h)solid(o.a,o.b,o.h,h);
+      window_(o,'x',y);cur=o.b});
+    solid(cur,x1,0,h)}
+  function wallAlongY(x,y0,y1,h,ops,delay){
+    ops=(ops||[]).slice().sort(function(a,b){return a.a-b.a});var cur=y0;
+    function solid(a,b,z0,z1){chunks(a,b,function(p,q){box(x,p,z0,x+T,q,z1,{},{d:delay+(p-y0)*.03})})}
+    ops.forEach(function(o){
+      solid(cur,o.a,0,h);
+      if(o.s>0)solid(o.a,o.b,0,o.s);
+      if(o.h<h)solid(o.a,o.b,o.h,h);
+      window_(o,'y',x);cur=o.b});
+    solid(cur,y1,0,h)}
+  function window_(o,axis,pos){
+    if(o.type!=='win'||o.h>H)return;
+    var m=pos+T/2,g=axis==='x'?[[o.a,m,o.s],[o.b,m,o.s],[o.b,m,o.h],[o.a,m,o.h]]:[[m,o.a,o.s],[m,o.b,o.s],[m,o.b,o.h],[m,o.a,o.h]];
+    var mid=(o.a+o.b)/2,mu=axis==='x'?[[mid,m,o.s],[mid,m,o.h]]:[[m,mid,o.s],[m,mid,o.h]];
+    var sh=axis==='x'?[[o.a+.15,m,o.h],[o.a+.55,m,o.h],[o.a+.15,m,o.s+.5],[o.a+.0,m,o.s+.5]]:null;
+    var s=poly(g,'url(#hGlass)','#ffffff',1.6)+
+      '<line x1="'+P(mu[0][0],mu[0][1],mu[0][2])[0].toFixed(1)+'" y1="'+P(mu[0][0],mu[0][1],mu[0][2])[1].toFixed(1)+'" x2="'+P(mu[1][0],mu[1][1],mu[1][2])[0].toFixed(1)+'" y2="'+P(mu[1][0],mu[1][1],mu[1][2])[1].toFixed(1)+'" stroke="#fff" stroke-width="1.4"/>';
+    // sill
+    if(axis==='x')box(o.a-.06,pos,o.s-.05,o.b+.06,pos+T+.07,o.s,{top:'#fff',l:'#f4f0e8',r:'#e0d8ca'},{fade:true,d:1.1,bias:.05});
+    else box(pos,o.a-.06,o.s-.05,pos+T+.07,o.b+.06,o.s,{top:'#fff',l:'#f4f0e8',r:'#e0d8ca'},{fade:true,d:1.1,bias:.05});
+    items.push({k:(axis==='x'?(o.a+o.b)/2+pos:pos+(o.a+o.b)/2)+.02,s:s,d:1.1,rise:false,fade:true})}
+  // ---- base slab, floors, shadows ----
+  var S=.25;
+  var slab=poly([[-S,9+S,-.28],[12+S,9+S,-.28],[12+S,9+S,0],[-S,9+S,0]],'#c9ced3',null)+
+           poly([[12+S,-S,-.28],[12+S,9+S,-.28],[12+S,9+S,0],[12+S,-S,0]],'#aeb5bd',null)+
+           poly([[-S,-S,0],[12+S,-S,0],[12+S,9+S,0],[-S,9+S,0]],'#f4efe6','#d8d1c3',.8);
+  var floors=
+    poly([[0,0,0],[7.5,0,0],[7.5,9,0],[0,9,0]],'url(#hWood)',null)+
+    poly([[7.5,0,0],[12,0,0],[12,4.5,0],[7.5,4.5,0]],'#eadfcc',null)+
+    poly([[7.5,4.5,0],[12,4.5,0],[12,9,0],[7.5,9,0]],'#dce7ee',null);
+  // floor boards and bath tiles
+  var fl='';for(var i=1;i<9;i++)fl+='<polyline points="'+pts([[0,i,0],[7.5,i,0]])+'" fill="none" stroke="#c9a877" stroke-opacity=".35" stroke-width=".6"/>';
+  for(var i=1;i<6;i++)fl+='<polyline points="'+pts([[7.5+i*.75,4.5,0],[7.5+i*.75,9,0]])+'" fill="none" stroke="#b7c7d2" stroke-width=".6"/>';
+  for(var i=1;i<6;i++)fl+='<polyline points="'+pts([[7.5,4.5+i*.75,0],[12,4.5+i*.75,0]])+'" fill="none" stroke="#b7c7d2" stroke-width=".6"/>';
+  // ambient shade along the two back walls
+  var amb=poly([[0,0,0],[12,0,0],[12,1.1,0],[0,1.1,0]],'#000',null,0,' opacity=".07"')+poly([[0,1.1,0],[1.1,1.1,0],[1.1,9,0],[0,9,0]],'#000',null,0,' opacity=".07"');
+  // plan outlines (shown first, then fade as the walls rise)
+  var pl='',rect=function(x0,y0,x1,y1){return '<polygon points="'+pts([[x0,y0,.02],[x1,y0,.02],[x1,y1,.02],[x0,y1,.02]])+'" fill="none"/>'};
+  pl+=rect(0,0,12,9)+rect(.3,.3,11.7,8.7)+'<polygon points="'+pts([[7.5,0,.02],[7.8,0,.02],[7.8,9,.02],[7.5,9,.02]])+'" fill="none"/>'+rect(7.8,4.5,12,4.8);
+  // ---- walls ----
+  // back walls (full height) and cut-away front walls
+  wallAlongX(0,0,12,H,[{a:1.7,b:3.5,s:.9,h:2.2,type:'win'},{a:4.4,b:6.2,s:.9,h:2.2,type:'win'},{a:8.8,b:10.8,s:.9,h:2.2,type:'win'}],.1);
+  wallAlongY(0,T,9,H,[{a:2.6,b:5.0,s:.9,h:2.2,type:'win'},{a:6.0,b:6.9,s:0,h:2.1,type:'door'}],.1);
+  wallAlongX(9-T,0,12,LOW,[],.5);
+  wallAlongY(12-T,T,9-T,LOW,[],.5);
+  // partition: runs right into the back wall (y=0); one doorway into the bedroom and one into the common washroom, both from the living room
+  wallAlongY(7.5,0,9-T,LOW,[{a:2.9,b:3.8,s:0,h:LOW,type:'gap'},{a:6.3,b:7.2,s:0,h:LOW,type:'gap'}],.9);
+  wallAlongX(4.5,7.5+T,12-T,LOW,[],.9);
+  // door leaf (open into the room), on the west wall
+  (function(){var hx=T,hy=6.0,w=.9,a=58*Math.PI/180,ex=hx+w*Math.sin(a),ey=hy+w*Math.cos(a);
+    var leaf=poly([[hx,hy,0],[ex,ey,0],[ex,ey,2.1],[hx,hy,2.1]],'#b9824f','#8f5f36',.9)+
+             poly([[hx+.0,hy+.12,.15],[ex-.02,ey-.1,.15],[ex-.02,ey-.1,1.0],[hx+.0,hy+.12,1.0]],'#c89363',null,0,' opacity=".6"')+
+             '<circle cx="'+P(ex-.06,ey-.06,1.0)[0].toFixed(1)+'" cy="'+P(ex-.06,ey-.06,1.0)[1].toFixed(1)+'" r="1.6" fill="#f1d9a8"/>';
+    items.push({k:hx+hy+.4,s:leaf,d:1.3,rise:false,late:true,fade:true})})();
+  // open door leaves for the two cut-away doorways (hinge x,y; swing angle in the plan; width; height)
+  function leaf(hx,hy,ang,w,ht,delay){var ex=hx+w*Math.cos(ang),ey=hy+w*Math.sin(ang);
+    var s=poly([[hx,hy,0],[ex,ey,0],[ex,ey,ht],[hx,hy,ht]],'#b9824f','#8f5f36',.9)+
+          poly([[hx+(ex-hx)*.12,hy+(ey-hy)*.12,.12],[hx+(ex-hx)*.88,hy+(ey-hy)*.88,.12],[hx+(ex-hx)*.88,hy+(ey-hy)*.88,ht-.14],[hx+(ex-hx)*.12,hy+(ey-hy)*.12,ht-.14]],'#c89363',null,0,' opacity=".6"')+
+          '<circle cx="'+P(ex-(ex-hx)*.1,ey-(ey-hy)*.1,ht*.48)[0].toFixed(1)+'" cy="'+P(ex-(ex-hx)*.1,ey-(ey-hy)*.1,ht*.48)[1].toFixed(1)+'" r="1.4" fill="#f1d9a8"/>';
+    items.push({k:(hx+ex)/2+(hy+ey)/2+.35,s:s,d:delay,rise:false,fade:true})}
+  leaf(7.5+T,2.9,30*Math.PI/180,.9,LOW,2.3);          // bedroom door, swings into the bedroom
+  leaf(7.5+T,7.2,-62*Math.PI/180,.9,LOW,2.4);          // washroom door, swings into the washroom
+  // ---- furniture ----
+  fadeMode=true;
+  var wood={top:'#e0c196',l:'#d2b283',r:'#bb9a6b',line:'#a98657'};
+  var blue={top:'#8aa7c0',l:'#7596b2',r:'#5f7f9b',line:'#55738d'};
+  var blueD={top:'#7596b2',l:'#668aa8',r:'#557690',line:'#4a6a84'};
+  var white={top:'#ffffff',l:'#f1ede6',r:'#ddd6c9',line:'#cfc7b8'};
+  function shadow(x0,y0,x1,y1){items.push({k:-5,s:poly([[x0+.12,y0+.12,.01],[x1+.32,y0+.12,.01],[x1+.32,y1+.32,.01],[x0+.12,y1+.32,.01]],'#000',null,0,' opacity=".11"'),d:0,rise:false,fade:true})}
+  // rug
+  items.push({k:-4,s:poly([[1.4,3.4,.01],[5.8,3.4,.01],[5.8,7.4,.01],[1.4,7.4,.01]],'#c97a5c',null)+poly([[1.7,3.7,.01],[5.5,3.7,.01],[5.5,7.1,.01],[1.7,7.1,.01]],'#e2a68a',null)+poly([[2.0,4.0,.01],[5.2,4.0,.01],[5.2,6.8,.01],[2.0,6.8,.01]],'#c97a5c',null,0,' opacity=".35"'),d:0,rise:false,fade:true});
+  // sofa (faces the viewer, against the north wall)
+  shadow(1.7,1.0,4.9,2.2);
+  box(1.8,1.55,0,4.8,2.35,.42,blue,{rise:false,bias:.3,d:0});
+  box(1.8,.95,0,4.8,1.55,.95,blue,{rise:false,bias:.2});
+  box(1.65,.95,0,1.8,2.35,.62,blueD,{rise:false,bias:.3});
+  box(4.8,.95,0,4.95,2.35,.62,blueD,{rise:false,bias:.3});
+  box(1.9,1.6,.42,3.25,2.3,.55,{top:'#9db8cf',l:'#86a3bc',r:'#7190a9',line:'#668399'},{rise:false,bias:.4});
+  box(3.35,1.6,.42,4.7,2.3,.55,{top:'#9db8cf',l:'#86a3bc',r:'#7190a9',line:'#668399'},{rise:false,bias:.4});
+  box(2.0,1.0,.55,2.9,1.45,.9,{top:'#d98c6a',l:'#c9795a',r:'#b56a4e',line:'#a85f45'},{rise:false,bias:.5});
+  // coffee table
+  shadow(2.7,4.2,4.3,5.2);
+  box(2.7,4.2,.28,4.3,5.2,.36,wood,{rise:false,bias:.3});
+  box(2.78,4.28,0,2.92,4.42,.28,wood,{rise:false,bias:.2});box(4.08,4.28,0,4.22,4.42,.28,wood,{rise:false,bias:.2});
+  box(2.78,4.98,0,2.92,5.12,.28,wood,{rise:false,bias:.4});box(4.08,4.98,0,4.22,5.12,.28,wood,{rise:false,bias:.4});
+  box(3.2,4.45,.36,3.5,4.75,.5,{top:'#fff',l:'#f1ede6',r:'#ddd6c9'},{rise:false,bias:.6});
+  // kitchenette by the partition
+  shadow(5.5,.3,7.4,1.2);
+  box(5.4,.3,0,7.4,1.15,.9,{top:'#f6f4ef',l:'#7d8b97',r:'#6b7885',line:'#5f6b77'},{rise:false,bias:.2});
+  box(5.4,.3,.9,7.4,1.15,.96,{top:'#f6f4ef',l:'#efece5',r:'#d6d1c6'},{rise:false,bias:.3});
+  // plant
+  box(.6,.55,0,1.1,1.05,.38,{top:'#c98563',l:'#b87352',r:'#a1634a',line:'#8f5740'},{rise:false,bias:.2});
+  (function(){var q=P(.85,.8,.5);
+    var lf='<path d="M'+q[0].toFixed(1)+' '+(q[1]-2).toFixed(1)+' L'+(q[0]-9).toFixed(1)+' '+(q[1]-26).toFixed(1)+' M'+q[0].toFixed(1)+' '+(q[1]-2).toFixed(1)+' L'+(q[0]+10).toFixed(1)+' '+(q[1]-24).toFixed(1)+'" stroke="#5d8a4a" stroke-width="2" fill="none"/>'+
+      [[0,-30,14],[-12,-20,11],[12,-19,11],[-3,-16,10]].map(function(c){return '<circle cx="'+(q[0]+c[0]).toFixed(1)+'" cy="'+(q[1]+c[1]).toFixed(1)+'" r="'+c[2]+'" fill="url(#hLeaf)"/>'}).join('');
+    items.push({k:.85+.8+.9,s:lf,d:0,rise:false,fade:true})})();
+  // bed
+  shadow(8.3,.35,10.5,2.7);
+  box(8.3,.35,0,10.5,2.7,.3,{top:'#c79a68',l:'#b88b59',r:'#a47a4c',line:'#946d42'},{rise:false,bias:.2});
+  box(8.3,.35,.3,10.5,.55,1.1,{top:'#c79a68',l:'#b88b59',r:'#a47a4c',line:'#946d42'},{rise:false,bias:.25});
+  box(8.36,.55,.3,10.44,2.64,.6,white,{rise:false,bias:.3});
+  box(8.5,.65,.6,9.3,1.25,.74,{top:'#f4f6f8',l:'#e5e9ee',r:'#d3d9e0'},{rise:false,bias:.5});
+  box(9.5,.65,.6,10.3,1.25,.74,{top:'#f4f6f8',l:'#e5e9ee',r:'#d3d9e0'},{rise:false,bias:.5});
+  box(8.36,1.55,.6,10.44,2.64,.68,{top:'#d98c6a',l:'#c9795a',r:'#b56a4e',line:'#a85f45'},{rise:false,bias:.6});
+  // bath: fixtures stand against the two back walls (the partition and the north wall), never against the front walls
+  shadow(10.1,4.95,11.6,6.5);
+  box(10.15,4.95,0,11.6,6.5,.55,white,{rise:false,bias:.2});
+  items.push({k:10.9+5.7+.5,s:poly([[10.32,5.12,.56],[11.43,5.12,.56],[11.43,6.33,.56],[10.32,6.33,.56]],'#bfe0f2','#a8cde3',.6),d:0,rise:false,fade:true});
+  box(7.9,7.35,0,8.5,8.0,.42,white,{rise:false,bias:.2});          // toilet bowl
+  box(7.9,7.42,.42,8.08,7.93,.95,white,{rise:false,bias:.3});      // cistern against the partition
+  box(7.9,5.35,0,8.35,6.05,.8,white,{rise:false,bias:.2});         // vanity unit
+  items.push({k:8.1+5.7+.9,s:poly([[8.0,5.5,.81],[8.27,5.5,.81],[8.27,5.9,.81],[8.0,5.9,.81]],'#bfe0f2','#a8cde3',.6),d:0,rise:false,fade:true});  // basin
+  // painter order, then build groups
+  items.sort(function(a,b){return a.k-b.k});
+  var body='';
+  items.forEach(function(it,i){
+    if(it.fade){body+='<g class="h-fade" style="--d:'+(it.d||(1.5+i*.012)).toFixed(2)+'s">'+it.s+'</g>';return}
+    body+=it.rise?'<g class="h-rise" style="--d:'+(it.d).toFixed(2)+'s;--oy:'+it.oy.toFixed(1)+'px">'+it.s+'</g>':it.s});
+  // callouts
+  function chip(tx,ty,cx,cy,txt,delay){
+    var w=txt.length*6.7+24,h=26,g='<g class="h-chip" style="--d:'+delay+'s">';
+    g+='<line x1="'+cx.toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(tx+w/2).toFixed(1)+'" y2="'+(ty+h).toFixed(1)+'" stroke="#b0502a" stroke-width="1.2"/>';
+    g+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="3.4" fill="#b0502a" stroke="#fff" stroke-width="1.5"/>';
+    g+='<rect x="'+tx+'" y="'+ty+'" width="'+w.toFixed(0)+'" height="'+h+'" rx="13" fill="#fff" stroke="#e3ddd1"/>';
+    g+='<text x="'+(tx+w/2).toFixed(1)+'" y="'+(ty+17.5)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#2b2a27" font-family="Instrument Sans,system-ui,sans-serif">'+txt+'</text></g>';return g}
+  var win=P(3.0,.16,1.6),door=P(.5,6.45,1.7),wl=P(0.16,3.8,1.6);
+  var chips=chip(398,14,win[0],win[1],'Window W1 · 1.8 × 1.3 m',2.3)+chip(8,64,door[0],door[1],'Door D1 · 0.9 × 2.1 m',2.5);
+  var defs='<defs>'+
+    '<linearGradient id="hGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f1fa"/><stop offset=".55" stop-color="#a9d0ea"/><stop offset="1" stop-color="#86b8dc"/></linearGradient>'+
+    '<linearGradient id="hWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd7b6"/><stop offset="1" stop-color="#dcbf93"/></linearGradient>'+
+    '<radialGradient id="hLeaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a6d58a"/><stop offset="1" stop-color="#5f9a4c"/></radialGradient>'+
+    '<radialGradient id="hStage" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe6dc"/></radialGradient>'+
+    '<filter id="hBlur" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="10"/></filter></defs>';
+  var g0=P(-S+.9,9+S+.9,-.28),g1=P(12+S+.9,9+S+.9,-.28),g2=P(12+S+.9,-S+.9,-.28),g3=P(-S+.9,-S+.9,-.28);
+  var ground='<polygon points="'+[g0,g1,g2,P(12+S,-S,-.28),P(-S,-S,-.28),P(-S,9+S,-.28)].map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'" fill="#3b3a36" opacity=".2" filter="url(#hBlur)"/>';
+  var inner=ground+slab+floors+fl+amb+'<g class="h-plan" fill="none" stroke="#3f7fb5" stroke-width="1.3" stroke-dasharray="5 4">'+pl+'</g>'+body+chips;
+  return '<svg viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A floor plan turning into a 3D room with a door and windows">'+defs+'<rect width="640" height="470" fill="url(#hStage)"/>'+inner+'</svg>';
+}
+
+document.getElementById('heroPlate').innerHTML=planriseHero();
+
+// ---- tutorials (same pictures and text as the guides inside the plugin) ----
+var TOPICS=[{"id":"start","title":"Getting started","mins":2,"steps":[{"pic":"import","title":"Import your plan","text":"In SketchUp choose File > Import and pick your floor plan (DWG or DXF). Draw nothing yet: PlanRise reads the plan lines for you."},{"pic":"panel","title":"Open PlanRise","text":"Click the PlanRise toolbar button, or Extensions > PlanRise > Open panel. The panel stays beside your model while you work."},{"pic":"find","title":"Find the walls","text":"Select the plan, press Find in plan, tick the layers that hold wall lines and press Find walls. Walls show in red, openings in yellow."},{"pic":"build","title":"Build them","text":"Untick anything that is not a wall, then press Build checked walls. You get real walls with openings cut, all still editable."},{"pic":"next","title":"Then add the rest","text":"Give openings door and window types in Openings, add columns, beams, slabs, stairs and railings in Structure, and see counts in Schedule."}]},{"id":"walls","title":"Walls from a plan","mins":2,"steps":[{"pic":"find","title":"Pick the wall layers","text":"Find in plan lists every layer in your selection with its line count. Layers with \"wall\" in the name are ticked for you; change the ticks if needed."},{"pic":"preview","title":"Check the preview","text":"Red is a wall, yellow an opening. Orange rings mark places where plan lines do not quite meet; PlanRise bridges them for reading and leaves your drawing alone."},{"pic":"stairs_skip","title":"Stairs are left out","text":"Stair treads drawn on a wall layer are recognised and skipped, so they do not turn into thin walls. The panel tells you how many lines it skipped."},{"pic":"edit","title":"Edit any wall","text":"Click a wall in the list or the model to change its thickness or height. Select several to change them together."},{"pic":"floors","title":"Floors","text":"Select the walls of one level and press Make floor (GF, FF ...). Structure and stairs then work floor by floor."}]},{"id":"openings","title":"Doors and windows","mins":2,"steps":[{"pic":"gaps","title":"Openings come from gaps","text":"Every gap in a wall becomes an opening. Door swings in the plan help PlanRise tell doors from windows."},{"pic":"types","title":"Give them types","text":"In Openings, press Set types. Openings of the same size share a type such as D1 or W1, with width, height, sill, style and finish."},{"pic":"change_type","title":"Change a type, change them all","text":"Edit a type once and every door or window of that type updates in the model, sizes and all."},{"pic":"model","title":"Use your own model","text":"Select a door or window component (from 3D Warehouse, for example) and press Use selected model on a type. PlanRise fits it to each opening."},{"pic":"lintel","title":"Lintels","text":"Turn on Settings > Lintels over doors and windows to add a 150 mm lintel above every opening. Turn it off to remove them."}]},{"id":"schedule","title":"Schedule","mins":1,"steps":[{"pic":"schedule","title":"Counts and sizes","text":"The Schedule tab lists every door and window type with its size and how many there are, by floor."},{"pic":"parse","title":"Read a schedule from the drawing","text":"If your plan has a door and window schedule as text, PlanRise can read the types and sizes from it; press Add its types to bring them in."},{"pic":"export","title":"Export","text":"Press Export DXF to get the plan with walls and openings for your CAD drawings."}]},{"id":"structure","title":"Columns, beams and slabs","mins":2,"steps":[{"pic":"types_struct","title":"Structure types","text":"Add column, beam and slab types with their sizes. In Nepal, Add NBC 205:2024 starter set gives common sizes. These are starting sizes, not a structural design."},{"pic":"columns","title":"Columns","text":"If your plan has columns drawn in it, press From plan: they go in at their drawn size and place. Otherwise press Add at wall corners, or Place by clicking."},{"pic":"beams","title":"Beams","text":"Add along walls puts a beam on top of every wall between columns. Change the type to resize them all."},{"pic":"slab","title":"Slabs and cut-outs","text":"Slab over walls covers each floor. Cut voids from plan, or draw a stair box, to leave holes for stairs and voids."}]},{"id":"stairs","title":"Stairs and railings","mins":2,"steps":[{"pic":"stair","title":"Stairs from the plan","text":"In the Stairs part of Structure press From plan lines to read the stair in your plan, or Draw stair box. PlanRise works out risers and goings for the floor height."},{"pic":"stair_cut","title":"The slab opens for you","text":"A stair cuts its hole in the slab above automatically."},{"pic":"railing","title":"Railings","text":"Press On slabs for terrace, balcony and stair-opening railings, or Draw railing for your own, in four styles: simple steel, steel pickets, glass with a wood rail and classic timber."}]},{"id":"settings","title":"Settings and licence","mins":1,"steps":[{"pic":"settings","title":"Region and units","text":"Choose Nepal or International and metric or imperial (feet and inches) with the gear button. Sizes show and type in your units."},{"pic":"lintel","title":"Lintels and wall defaults","text":"Set the thickness and height for new walls, the lintel level, and whether lintels are drawn."},{"pic":"licence","title":"Trial and licence","text":"You get 7 days free. To buy, send the machine code shown under Extensions > PlanRise > Licence; paste the key you receive there to activate."},{"pic":"update","title":"Updates","text":"PlanRise checks for new versions once a day and installs them with one click while your free-updates period lasts."}]}];
+
+var T=[],cur=0,step=0;
+function $(i){return document.getElementById(i)}
+// ---- 3D (isometric) drawing helpers: every picture is a 320 x 170 view ----
+// World units are metres; x runs right-down, y runs left-down, z is up.
+function svg(b){return '<svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,sans-serif" font-size="11">'+b+'</svg>'}
+function r(x,y,w,h,f,s,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(f||'none')+'" stroke="'+(s||'none')+'" stroke-width="1.5" rx="'+(rx||0)+'"/>'}
+function l(x1,y1,x2,y2,s,w,d){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(s||'#1d4ed8')+'" stroke-width="'+(w||1.5)+'"'+(d?' stroke-dasharray="'+d+'"':'')+'/>'}
+function t(x,y,s,c,a,w){return '<text x="'+x+'" y="'+y+'" fill="'+(c||'#334155')+'"'+(a?' text-anchor="'+a+'"':'')+(w?' font-weight="'+w+'"':'')+'>'+s+'</text>'}
+function arrow(x1,y,x2){return l(x1,y,x2-6,y,'#6b7785',2)+'<path d="M'+(x2-8)+' '+(y-5)+' L'+x2+' '+y+' L'+(x2-8)+' '+(y+5)+'z" fill="#6b7785"/>'}
+function btn(x,y,w,s){return r(x,y,w,20,'#2563eb','',5)+t(x+w/2,y+14,s,'#fff','middle','600')}
+
+var V={ox:0,oy:0,s:20};                       // current view: origin and pixels per metre
+function at(ox,oy,s){V={ox:ox,oy:oy,s:s};return ''}
+function P(x,y,z){return [V.ox+(x-y)*0.866*V.s, V.oy+(x+y)*0.5*V.s-(z||0)*V.s]}
+function pts(a){return a.map(function(p){var q=P(p[0],p[1],p[2]);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ')}
+function poly(a,f,s,w,op){return '<polygon points="'+pts(a)+'" fill="'+f+'" stroke="'+(s||'#475569')+'" stroke-width="'+(w||0.9)+'" stroke-linejoin="round"'+(op?' fill-opacity="'+op+'"':'')+'/>'}
+function gl(x1,y1,x2,y2,col,w,d){var a=P(x1,y1,0),b=P(x2,y2,0);return l(a[0].toFixed(1),a[1].toFixed(1),b[0].toFixed(1),b[1].toFixed(1),col||'#1d4ed8',w||1.3,d)}
+
+// materials: top / face toward the viewer's left / face toward the viewer's right
+var M={wall:['#fdfcf9','#e8e3da','#cdc6b8'],conc:['#dcdde0','#b8bbc0','#9b9fa6'],glass:['#d8ecf8','#a9d0ea','#86b8da'],
+  wood:['#d4a373','#ad7a4c','#8d603a'],red:['#f3a39e','#e5534b','#c23d36'],yel:['#fde68a','#f2c400','#c99f00'],
+  blue:['#bfdbfe','#60a5fa','#3b82f6'],steel:['#cbd5e1','#94a3b8','#64748b'],ground:['#f1f5f9']};
+function box(x,y,z,w,d,h,m,op){m=m||M.wall;
+  return poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],m[1],null,null,op)+
+         poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],m[2],null,null,op)+
+         poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],m[0],null,null,op)}
+function ground(x,y,w,d,f){return poly([[x,y,0],[x+w,y,0],[x+w,y+d,0],[x,y+d,0]],f||'#f1f5f9','#cbd5e1',1)}
+
+// a wall running along x (or along y with dir 'y'), split around openings
+// ops: [{a: start, b: end, sill, head, k:'win'|'door'|'model'}] measured along the wall
+function wall(x,y,len,th,h,ops,dir,m,hl){var o='',p=0;ops=(ops||[]).slice().sort(function(u,v){return u.a-v.a});m=m||M.wall;
+  function B(a,z,L,H,mm,thk,off){thk=thk||th;off=off||0;return dir==='y'?box(x+off,y+a,z,thk,L,H,mm):box(x+a,y+off,z,L,thk,H,mm)}
+  ops.forEach(function(q){if(q.a>p)o+=B(p,0,q.a-p,h,m);
+    if(q.sill>0)o+=B(q.a,0,q.b-q.a,q.sill,m);
+    if(q.k==='win')o+=B(q.a+0.03,q.sill,q.b-q.a-0.06,q.head-q.sill,M.glass,0.05,th/2-0.025);
+    if(q.k==='door'||q.k==='model')o+=B(q.a+0.03,0,q.b-q.a-0.06,q.head,q.k==='model'?M.wood:M.wood,0.05,th/2-0.025);
+    if(q.head<h)o+=B(q.a,q.head,q.b-q.a,h-q.head,q.lt?M.conc:m);p=q.b});
+  if(p<len)o+=B(p,0,len-p,h,m);return o}
+
+// the standard sample room: 4.2 x 3.2 m, 230 mm walls, 2.7 m high, a door and two windows
+function room(ox,oy,s,o){o=o||{};var W=4.2,D=3.2,T=0.23,H=o.h||2.7,m=o.m||M.wall,b=at(ox,oy+H*s,s);   // oy is the top edge of the drawing
+  var front=o.front||[{a:0.6,b:1.5,sill:0,head:2.1,k:'door'},{a:2.4,b:3.6,sill:0.9,head:2.1,k:'win'}];
+  var side=o.side||[{a:1.0,b:2.2,sill:0.9,head:2.1,k:'win'}];
+  b+=ground(-0.6,-0.6,W+1.2,D+1.2,o.gf);
+  b+=wall(0,0,W,T,H,[],'x',m)+wall(0,T,D-T,T,H,[],'y',m);
+  if(o.inside)b+=o.inside;
+  b+=wall(0,D-T,W-T,T,H,front,'x',m)+wall(W-T,0,D,T,H,side,'y',m);
+  return b}
+// the same room as flat drawing lines lying on the ground (an imported plan)
+function planGround(ox,oy,s,col){col=col||'#1d4ed8';var W=4.2,D=3.2,T=0.23,b=at(ox,oy,s);
+  b+=ground(-0.5,-0.5,W+1,D+1,'#f8fafc');
+  var L=[[0,0,W,0],[T,T,W-T,T],[0,0,0,D],[T,T,T,D-T],[0,D,0.6,D],[T,D-T,0.6,D-T],[1.5,D,W,D],[1.5,D-T,W-T,D-T],[W,0,W,1.0],[W-T,T,W-T,1.0],[W,2.2,W,D],[W-T,2.2,W-T,D-T],
+    [0.6,D-T,0.6,D],[1.5,D-T,1.5,D],[W-T,1.0,W,1.0],[W-T,2.2,W,2.2],[2.4,D-0.12,3.6,D-0.12],[W-0.12,1.0,W-0.12,2.2]];
+  L.forEach(function(q){b+=gl(q[0],q[1],q[2],q[3],col)});
+  var a=[];for(var i=0;i<=12;i++){var g=Math.PI/2*i/12;a.push([0.6+0.9*Math.sin(g),D-0.9*Math.cos(g)+0.9-0.9,0])}
+  b+=gl(0.6,D,0.6,D-0.9,'#a8764a',1.3);
+  var pp=[];for(var j=0;j<=12;j++){var k=Math.PI/2*j/12;pp.push([0.6+0.9*Math.sin(k),D-0.9*Math.cos(k),0])}
+  b+='<polyline points="'+pts(pp)+'" fill="none" stroke="#a8764a" stroke-width="1.1" stroke-dasharray="3 2"/>';
+  return b}
+function sw(s){return svg(s)}
+
+var COL={a:'#6b7280'};
+function cols(ox,oy,s,H,list){var b='';(list||[[0,0],[4.2,0],[0,3.2],[4.2,3.2]]).forEach(function(c){b+=box(c[0]-0.18,c[1]-0.18,0,0.36,0.36,H,M.conc)});return b}
+function frame(ox,oy,s,o){o=o||{};var H=2.7,b=at(ox,oy+3.1*s,s);   // oy is the top edgeb+=ground(-0.7,-0.7,5.6,4.6);
+  b+=box(-0.18,-0.18,0,0.36,0.36,H,M.conc);
+  b+=box(0.18,-0.13,H-0.38,3.84,0.26,0.38,o.bm||M.conc);           // back beam along x
+  b+=box(-0.13,0.18,H-0.38,0.26,2.84,0.38,o.bm||M.conc);           // left beam along y
+  b+=box(4.02,-0.18,0,0.36,0.36,H,M.conc)+box(-0.18,3.02,0,0.36,0.36,H,M.conc);
+  b+=box(0.18,3.07,H-0.38,3.84,0.26,0.38,o.bm||M.conc)+box(4.07,0.18,H-0.38,0.26,2.84,0.38,o.bm||M.conc);
+  b+=box(4.02,3.02,0,0.36,0.36,H,M.conc);
+  return b}
+function slab(z,hole,m){var T=0.15,b='',W=4.6,D=3.6,x=-0.2,y=-0.2;
+  if(!hole)return box(x,y,z,W,D,T,m||M.conc);
+  var hx=hole[0],hy=hole[1],hw=hole[2],hd=hole[3];
+  b+=box(x,y,z,W,hy-y,T,m||M.conc)+box(x,hy,z,hx-x,hd,T,m||M.conc);
+  b+=box(hx+hw,hy,z,x+W-hx-hw,hd,T,m||M.conc)+box(x,hy+hd,z,W,y+D-hy-hd,T,m||M.conc);
+  return b}
+function stairBox(x,y,z,n,g,rz,w){var m=M.conc,Y=y+w,sd=[[x,Y,z],[x-n*g,Y,z]],b='';
+  for(var i=n-1;i>=0;i--){sd.push([x-(i+1)*g,Y,z+(i+1)*rz]);sd.push([x-i*g,Y,z+(i+1)*rz])}
+  b+=poly(sd,m[1]);
+  for(var j=n-1;j>=0;j--){var x0=x-(j+1)*g,x1=x-j*g,zt=z+(j+1)*rz;
+    b+=poly([[x1,y,zt-rz],[x1,Y,zt-rz],[x1,Y,zt],[x1,y,zt]],m[2])+poly([[x0,y,zt],[x1,y,zt],[x1,Y,zt],[x0,Y,zt]],m[0])}
+  return b}
+
+// little 3D symbols used beside table rows
+function iDoor(px,py){var b=at(px,py,9);return b+wall(0,0,1.6,0.25,2.4,[{a:0.35,b:1.25,sill:0,head:2.1,k:'door'}],'x')}
+function iWin(px,py){var b=at(px,py,9);return b+wall(0,0,1.8,0.25,2.4,[{a:0.3,b:1.5,sill:0.8,head:2.0,k:'win'}],'x')}
+
+var PICS={
+ 'import':sw(r(14,30,112,110,'#fff','#94a3b8',6)+t(70,52,'File','#334155','middle','600')+t(70,74,'Import...','#2563eb','middle')+r(30,86,80,22,'#eef2ff','#2563eb',4)+t(70,101,'plan.dwg','#1d4ed8','middle')+arrow(134,85,160)+planGround(232,38,19)+t(232,160,'the plan lies flat on the ground','#64748b','middle')),
+ 'panel':sw(r(8,12,172,146,'#fff','#cbd5e1',6)+t(18,28,'SketchUp','#94a3b8')+planGround(92,52,14,'#93c5fd')+r(188,12,124,146,'#fff','#94a3b8',6)+r(196,20,108,18,'#2563eb','',4)+t(250,33,'Find in plan','#fff','middle','600')+'<text x="196" y="54" font-size="8.5" fill="#64748b"><tspan fill="#2563eb" font-weight="600">Walls</tspan>  Open.  Struct.  Sched.</text>'+r(196,64,108,16,'#f1f5f9','',3)+r(196,86,108,16,'#f1f5f9','',3)+r(196,108,108,16,'#f1f5f9','',3)+r(196,130,108,16,'#f1f5f9','',3)),
+ 'find':sw(planGround(78,40,17)+r(166,18,146,134,'#fff','#94a3b8',6)+t(176,37,'Which layers are walls?','#334155','start','600')+r(176,48,10,10,'#2563eb','#2563eb',2)+t(192,57,'WALLS   63 lines')+r(176,68,10,10,'#2563eb','#2563eb',2)+t(192,77,'A-WALL   9 lines')+r(176,88,10,10,'#fff','#94a3b8',2)+t(192,97,'DOOR   936 lines','#94a3b8')+btn(208,120,90,'Find walls')),
+ 'preview':sw(at(100,42,19)+ground(-0.5,-0.5,5.2,4.2,'#f8fafc')+box(0,0,0,4.2,0.23,0.12,M.red)+box(0,0.23,0,0.23,2.97,0.12,M.red)+box(0,2.97,0,0.6,0.23,0.12,M.red)+box(0.6,2.97,0,0.9,0.23,0.12,M.yel)+box(1.5,2.97,0,2.47,0.23,0.12,M.red)+box(3.97,0.23,0,0.23,2.97,0.12,M.red)
+   +(function(){var c=P(4.08,3.08,0);return '<ellipse cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" rx="15" ry="8.5" fill="none" stroke="#f08c00" stroke-width="4"/>'})()
+   +r(214,40,10,10,'#e5534b','',2)+t(230,49,'wall')+r(214,62,10,10,'#f2c400','',2)+t(230,71,'opening')+'<ellipse cx="219" cy="89" rx="6" ry="4" fill="none" stroke="#f08c00" stroke-width="2.5"/>'+t(230,93,'lines that')+t(230,106,'don\u2019t quite meet')),
+ 'build':sw(planGround(56,46,13)+arrow(116,95,140)+room(230,6,17.5)),
+ 'next':sw(r(12,30,90,110,'#fff','#94a3b8',6)+t(57,50,'Openings','#2563eb','middle','600')+iDoor(46,82)+t(57,132,'D1  W1','#334155','middle')
+   +r(115,30,90,110,'#fff','#94a3b8',6)+t(160,50,'Structure','#2563eb','middle','600')+at(150,76,9)+box(-0.18,-0.18,0,0.36,0.36,2.6,M.conc)+box(0.18,-0.13,2.2,3,0.26,0.4,M.conc)+box(2.98,-0.18,0,0.36,0.36,2.6,M.conc)+t(160,132,'C1  B1  S1','#334155','middle')
+   +r(218,30,90,110,'#fff','#94a3b8',6)+t(263,50,'Schedule','#2563eb','middle','600')+t(263,78,'D1  x 3','#334155','middle')+t(263,98,'W1  x 4','#334155','middle')+t(263,118,'W2  x 2','#334155','middle')),
+ 'stairs_skip':sw(at(80,40,19)+ground(-0.4,-0.4,4.0,2.0,'#f8fafc')+(function(){var s='';for(var i=0;i<=10;i++)s+=gl(i*0.3,0,i*0.3,1.2,'#1d4ed8');return s+gl(0,0,3,0,'#1d4ed8')+gl(0,1.2,3,1.2,'#1d4ed8')})()+t(80,150,'stair treads in the plan','#64748b','middle')+arrow(160,85,186)+(function(){var b=at(245,30,0);return ''})()+'<g opacity="0.35">'+at(262,60,13)+stairBox(2.4,0,0,8,0.3,0.18,1.2)+'</g>'+t(252,140,'skipped - not walls','#334155','middle','600')),
+ 'edit':sw(at(32,62,15)+ground(-0.4,-0.4,6,1.2)+wall(0,0,5,0.23,3.0,[],'x')+t(84,150,'thickness and height','#64748b','middle')+r(186,20,126,132,'#fff','#94a3b8',6)+t(196,40,'Wall WL3','#2563eb','start','600')+t(196,64,'Thickness')+r(196,70,106,18,'#f1f5f9','#cbd5e1',3)+t(203,83,'230 mm')+t(196,106,'Height')+r(196,112,106,18,'#f1f5f9','#cbd5e1',3)+t(203,125,'3000 mm')),
+ 'floors':sw(room(118,73,13,{h:2.7,front:[{a:0.6,b:1.5,sill:0,head:2.1,k:'door'}],side:[]})+(function(){V={ox:118,oy:108-3.0*13,s:13};return box(-0.3,-0.3,0,4.8,3.8,0.15,M.conc)+wall(0,0,4.2,0.23,2.7,[],'x')+wall(0,0.23,2.97,0.23,2.7,[],'y')+wall(0,2.97,3.97,0.23,2.7,[{a:2.4,b:3.6,sill:0.9,head:2.1,k:'win'}],'x')+wall(3.97,0,3.2,0.23,2.7,[{a:1,b:2.2,sill:0.9,head:2.1,k:'win'}],'y')})()
+   +t(36,128,'GF','#334155','middle','600')+t(36,88,'FF','#334155','middle','600')+btn(226,74,86,'Make floor')),
+ 'gaps':sw(planGround(104,34,22)+(function(){var c=P(0.6,3.2,0);return '<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="0"/>'})()+t(250,70,'door swing','#334155','middle','600')+t(250,86,'= a door','#a8764a','middle')+t(250,110,'no swing','#334155','middle','600')+t(250,126,'= a window','#64748b','middle')),
+ 'types':sw(r(12,18,296,136,'#fff','#94a3b8',6)+t(64,38,'Type','#64748b')+t(108,38,'Size','#64748b')+t(196,38,'Style','#64748b')+t(270,38,'Count','#64748b')+l(20,45,300,45,'#e2e8f0',1)
+   +iDoor(30,77)+t(64,74,'D1','#2563eb','start','600')+t(108,74,'900 x 2100')+t(196,74,'Flush, teak')+t(278,74,'3')
+   +iWin(30,115)+t(64,112,'W1','#2563eb','start','600')+t(108,112,'1200 x 1500')+t(196,112,'Sliding')+t(278,112,'4')+t(64,140,'W2','#2563eb','start','600')+t(108,140,'600 x 600')+t(196,140,'Fixed')+t(278,140,'2')),
+ 'change_type':sw(r(12,58,84,54,'#fff','#2563eb',6)+t(54,80,'W1','#2563eb','middle','600')+t(54,98,'1500 wide','#334155','middle')+arrow(104,85,130)+room(226,6,17,{side:[{a:0.8,b:2.4,sill:0.9,head:2.1,k:'win'}],front:[{a:0.6,b:1.5,sill:0,head:2.1,k:'door'},{a:2.2,b:3.75,sill:0.9,head:2.1,k:'win'}]})),
+ 'model':sw(r(14,40,72,96,'#fff','#94a3b8',4)+at(28,72,11)+box(0,0,0,0.9,0.06,2.1,M.wood)+(function(){var c=P(0.78,0.06,1.0);return '<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="2" fill="#e2e8f0"/>'})()+t(50,152,'your component','#64748b','middle')+arrow(96,88,122)+room(224,6,17,{front:[{a:0.6,b:1.5,sill:0,head:2.1,k:'model'},{a:2.4,b:3.6,sill:0.9,head:2.1,k:'win'}]})),
+ 'lintel':sw(at(28,58,17)+ground(-0.4,-0.4,6.2,1.2)+wall(0,0,5,0.23,3.0,[{a:1.6,b:3.0,sill:0.9,head:2.1,k:'win',lt:1}],'x')+(function(){V={ox:28,oy:58,s:17};return box(1.45,-0.006,2.1,1.7,0.242,0.15,M.blue)})()+t(255,58,'lintel 150 mm deep','#334155','middle','600')+t(255,76,'bears 150 mm into','#64748b','middle')+t(255,90,'the wall each side','#64748b','middle')+t(255,116,'Settings \u2192 Lintels: On','#2563eb','middle')),
+ 'schedule':sw(r(12,16,296,138,'#fff','#94a3b8',6)+t(24,36,'Schedule','#2563eb','start','600')+t(64,60,'Type','#64748b')+t(108,60,'Size','#64748b')+t(208,60,'GF','#64748b')+t(254,60,'FF','#64748b')+iDoor(28,91)+t(64,88,'D1','#2563eb','start','600')+t(108,88,'900 x 2100')+t(211,88,'3')+t(257,88,'2')+iWin(28,125)+t(64,122,'W1','#2563eb','start','600')+t(108,122,'1200 x 1500')+t(211,122,'4')+t(257,122,'4')+l(20,132,300,132,'#e2e8f0',1)+t(64,147,'Total','#334155','start','600')+t(211,147,'7')+t(257,147,'6')),
+ 'parse':sw(r(14,28,130,114,'#fff','#94a3b8',4)+t(24,48,'DOOR SCHEDULE','#334155','start','600')+t(24,70,'D1  900x2100')+t(24,90,'D2  750x2100')+t(24,110,'W1  1200x1500')+arrow(152,85,178)+r(186,34,124,102,'#eef2ff','#2563eb',6)+t(248,52,'types added','#1d4ed8','middle','600')+iDoor(204,98)+iWin(256,98)+t(248,128,'D1  D2  W1','#334155','middle')),
+ 'export':sw(room(84,6,17)+arrow(176,88,206)+'<path d="M218 36 L290 36 L304 50 L304 140 L218 140z" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>'+t(261,96,'.DXF','#2563eb','middle','600')+t(261,114,'plan for CAD','#64748b','middle')),
+ 'types_struct':sw(r(12,16,296,138,'#fff','#94a3b8',6)+at(40,48,8)+box(-0.18,-0.18,0,0.36,0.36,3,M.conc)+t(70,48,'C1  column  350 x 350')
+   +at(36,82,8)+box(0,0,0,3.2,0.25,0.38,M.conc)+t(70,82,'B1  beam  250 x 380')+at(32,108,6)+box(0,0,0,3,2.4,0.15,M.conc)+t(70,112,'S1  slab  125 thick')+t(24,140,'starting sizes, not a structural design','#b45309')),
+ 'columns':sw(room(130,6,19,{m:['#f8fafc','#eef1f5','#dde3ea'],inside:''})+(function(){V={ox:130,oy:6+2.7*19,s:19};return box(4.0,2.97,0,0.36,0.36,2.75,M.conc)+box(-0.13,2.97,0,0.36,0.36,2.75,M.conc)+box(4.0,-0.13,0,0.36,0.36,2.75,M.conc)})()+t(270,70,'at corners','#334155','middle','600')+t(270,86,'and junctions','#64748b','middle')),
+ 'beams':sw(frame(130,6,19)+t(270,72,'beams join','#334155','middle','600')+t(270,88,'the column tops','#64748b','middle')),
+ 'slab':sw(frame(126,6,17)+slab(2.7,[2.4,0.4,1.4,2.4])+t(272,124,'hole for the stair','#334155','middle','600')+t(272,140,'is left open','#64748b','middle')),
+ 'stair':sw(at(150,96,17)+ground(-3.6,-0.4,4.8,2.0)+stairBox(0.8,0,0,12,0.28,0.17,1.0)+t(255,70,'risers and goings','#334155','middle','600')+t(255,86,'worked out for','#64748b','middle')+t(255,100,'the floor height','#64748b','middle')),
+ 'stair_cut':sw(at(150,70,16)+ground(-1.2,-0.8,5.6,4.4)+stairBox(3.6,0.6,0,9,0.3,0.3,1.0)+slab(2.7,[0.8,0.4,2.9,1.4])+t(266,140,'the stair passes','#334155','middle','600')+t(266,154,'through the cut-out','#64748b','middle')),
+ 'railing':sw((function(){var b='',X=[[18,'glass'],[98,'pickets'],[178,'simple'],[258,'timber']];
+   X.forEach(function(q,i){b+=at(q[0],92,16)+box(0,0,-0.15,3.0,0.8,0.15,M.conc);
+     if(i===0)b+=box(0.1,0.3,0,2.8,0.04,0.95,M.glass,0.7)+box(0.05,0.27,0.95,2.9,0.1,0.06,M.wood);
+     if(i===1){for(var k=0;k<=12;k++)b+=box(0.1+k*0.23,0.3,0,0.04,0.04,1.0,M.steel);b+=box(0.05,0.28,1.0,2.95,0.08,0.05,M.steel)}
+     if(i===2){b+=box(0.1,0.3,0,0.06,0.06,1.0,M.steel)+box(2.84,0.3,0,0.06,0.06,1.0,M.steel)+box(0.1,0.31,0.5,2.8,0.04,0.04,M.steel)+box(0.05,0.29,1.0,2.9,0.07,0.05,M.steel)}
+     if(i===3){for(var k2=0;k2<=4;k2++)b+=box(0.1+k2*0.68,0.28,0,0.09,0.09,1.0,M.wood);b+=box(0.05,0.25,1.0,2.95,0.14,0.07,M.wood)}
+     b+=t(q[0]+16,150,q[1],'#334155','middle','600')});return b})()),
+ 'settings':sw(room(48,41,7)+r(100,20,206,130,'#fff','#94a3b8',6)+t(114,45,'Region')+r(190,33,104,18,'#f1f5f9','#cbd5e1',3)+t(197,46,'Nepal')+t(114,75,'Units')+r(190,63,104,18,'#f1f5f9','#cbd5e1',3)+t(197,76,'Metric (mm)')+t(114,105,'Lintels')+r(190,93,104,18,'#f1f5f9','#cbd5e1',3)+t(197,106,'On')+t(114,135,'Saved for every model','#64748b')),
+ 'licence':sw(r(50,22,220,126,'#fff','#94a3b8',6)+t(160,46,'7 days free','#2563eb','middle','600')+t(70,72,'Machine code','#64748b')+r(70,78,180,18,'#f1f5f9','#cbd5e1',3)+t(78,91,'7K2Q-M9XD-PL4H-AW3C','#334155')+btn(70,110,180,'Paste your key')),
+ 'update':sw(room(66,10,12)+r(130,45,180,80,'#fff','#94a3b8',6)+t(220,72,'A new version is ready','#334155','middle','600')+btn(170,88,100,'Install'))
+};
+function paint(){var tp=T[cur];if(!tp)return;var s=tp.steps[step];
+  $('tt').textContent=tp.title;$('sn').textContent='Step '+(step+1)+' of '+tp.steps.length;
+  $('pic').innerHTML=PICS[s.pic]||'';$('st').textContent=s.title;$('sx').textContent=s.text;
+  $('dots').innerHTML=tp.steps.map(function(_,i){return '<i class="'+(i===step?'on':'')+'" data-i="'+i+'"></i>'}).join('');
+  $('back').disabled=step===0&&cur===0;
+  $('next').textContent=step<tp.steps.length-1?'Next':(cur<T.length-1?'Next: '+T[cur+1].title:'Done');
+  Array.prototype.forEach.call(document.querySelectorAll('#list button'),function(b,i){b.className=i===cur?'on':''});afterPaint()}
+var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,AD=6500,autoT=null,autoOn=false,userStop=false,tutSeen=false,swapT=null;
+function show(){var col=$('tcol');if(CALM||!col||!$('pic').innerHTML){paint();return}
+  clearTimeout(swapT);col.classList.add('swap');swapT=setTimeout(function(){paint();requestAnimationFrame(function(){col.classList.remove('swap')})},200)}
+function afterPaint(){clearTimeout(autoT);var d=document.querySelector('#dots i.on');
+  if(autoOn){if(d){d.style.setProperty('--ad',AD+'ms');d.classList.add('run')}autoT=setTimeout(advance,AD)}}
+function advance(){var tp=T[cur];if(step<tp.steps.length-1)step++;else if(cur<T.length-1){cur++;step=0}else{stopAuto();return}show()}
+function setAuto(on){autoOn=on;var a=$('ap');a.textContent=on?'Pause':'Play';a.setAttribute('aria-pressed',on?'true':'false');
+  clearTimeout(autoT);var d=document.querySelector('#dots i.on');if(d){d.classList.remove('run');if(on){void d.offsetWidth;d.style.setProperty('--ad',AD+'ms');d.classList.add('run');autoT=setTimeout(advance,AD)}}}
+function stopAuto(){setAuto(false)}
+function userAct(){userStop=true;stopAuto()}
+function openTopic(i){cur=i;step=0;show()}
+function setGuides(o){T=o.topics;$('list').innerHTML=T.map(function(tp,i){return '<button data-i="'+i+'">'+tp.title+' <span class="mins">'+tp.mins+' min</span></button>'}).join('');
+  var k=0;T.forEach(function(tp,i){if(tp.id===o.start)k=i});openTopic(k)}
+document.addEventListener('click',function(e){var b=e.target.closest('#list button');if(b){userAct();openTopic(+b.dataset.i);return}
+  var d=e.target.closest('.dots i');if(d){userAct();step=+d.dataset.i;show()}});
+$('next').onclick=function(){userAct();var tp=T[cur];if(step<tp.steps.length-1)step++;else if(cur<T.length-1){cur++;step=0}else{cur=0;step=0}show()};
+$('back').onclick=function(){userAct();if(step>0)step--;else if(cur>0){cur--;step=T[cur].steps.length-1}show()};
+$('ap').onclick=function(){if(autoOn){userAct()}else{userStop=false;setAuto(true)}};
+document.addEventListener('keydown',function(e){var tg=e.target&&e.target.tagName;if(!tutSeen||tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('back').click()});
+(function(){var col=$('tcol'),x0=null;if(!col)return;
+  col.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  col.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>55)$(dx<0?'next':'back').click()},{passive:true});
+  var tut=document.querySelector('.tut');
+  if('IntersectionObserver' in window&&tut){new IntersectionObserver(function(en){en.forEach(function(x){tutSeen=x.isIntersecting&&x.intersectionRatio>=.35;
+    if(tutSeen&&!userStop&&!CALM&&!autoOn)setAuto(true);else if(!tutSeen&&autoOn)setAuto(false)})},{threshold:[0,.35,.6]}).observe(tut)}else{tutSeen=true}
+  var hv=$('howVid');if(hv&&!CALM&&'IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(x){
+    if(x.isIntersecting&&x.intersectionRatio>=.6){if(!hv.dataset.touched){var p=hv.play();if(p&&p.catch)p.catch(function(){})}}else{hv.pause()}})},{threshold:[0,.6]}).observe(hv);
+    ['pointerdown','keydown'].forEach(function(ev){hv.addEventListener(ev,function(){hv.dataset.touched='1'})})}
+})();
+
+
+// ---- mascot helper: answers common questions from a built-in FAQ, passes the rest to Rakesh ----
+var MASCOT=(function(){
+  var EMAIL='rakeshbahardar1@gmail.com',IG='https://www.instagram.com/_wandering_architect/';
+  function reg(){return window.curRegion||'IN'}
+  function P(){return PRICES[reg()]}
+  var L={price:{t:'See pricing',h:'#pricing'},buy:{t:'How to buy',h:'#buy'},upd:{t:'Download and updates',h:'#updates'},sup:{t:'Report a problem',h:'#support'},tut:{t:'Watch the tutorials',h:'#tutorials'},ig:{t:'Instagram',h:IG,ext:1},mail:{t:'Copy email',mail:1}};
+  // k: keywords. A word ending in $ must match exactly; others match the start of a word. Longer keywords count more.
+  var KB=[
+  {id:'price',q:'How much does it cost?',k:['price','pricing','cost','how much','expens','cheap','discount','rupee','dollar','usd','npr','affordab','worth'],
+   a:function(){var p=P();return 'Early Access lifetime: '+p[0].a+' for one computer ('+p[0].w+'). Student: '+p[1].a+'. Studio pack for three computers: '+p[2].a+'. It is a one-time payment.'},links:[L.price,L.buy]},
+  {id:'lifetime',q:'Is it a subscription?',k:['lifetime','subscri','monthly','yearly','annual','renew','forever','one time','one-time','pay once','recurring','keep using','expire','every year','each year','per year','pay every','yearly fee','annual fee'],
+   a:'No subscription. You pay once and keep PlanRise forever on your computer. Your first year of updates is included. After that you can keep using the version you have, or renew updates for Rs 600 (Nepal) or $35 (elsewhere) a year. Renewing is optional.',links:[L.price]},
+  {id:'trial',q:'Is there a free trial?',k:['trial','free','demo','download','try it','test it','sample'],
+   a:'Yes: 7 days free, no card needed. Use the Download the free trial button at the top of this page. When the trial ends the panel locks until you activate a licence, but your models and everything PlanRise built stay in your SketchUp file.',links:[]},
+  {id:'buy',q:'How do I pay?',k:['buy','purchas','payment','khalti','qr','proof','invoice','how do i pay','how to pay','checkout','paypal','stripe','esewa','bank','order','visa','mastercard','apple pay','google pay','credit card','debit card','by card','card$','pay by','pay with','payoneer','wise$'],
+   a:'In Nepal: pay with the Khalti QR, then upload your payment screenshot with your machine code in the form. Elsewhere: send a request in the same section and Rakesh replies with a secure payment link. Your licence key then arrives by email, usually within a day.',links:[L.buy]},
+  {id:'machine',q:'What is a machine code, and how many computers?',k:['machine','licen','activat','computer','device','laptop','transfer','new pc','second pc','another pc','two computers','several computers','install on'],
+   a:'A licence works on one computer. Find your machine code in SketchUp under Extensions > PlanRise > Licence and send it with your payment. You can move the licence to a new computer once a year for free. The Studio pack covers three computers.',links:[L.buy]},
+  {id:'compat',q:'Does it work on Mac or newer SketchUp?',k:['mac$','macos','macbook','apple','windows','compatib','sketchup 20','sketchup version','2025','2026','2023','2022','which sketchup','sketchup pro','sketchup free','sketchup make','operating system','linux','web version','ipad'],
+   a:'PlanRise needs SketchUp 2019 or newer. It is tested on Windows with SketchUp 2024. Mac and other versions are still being tested, so try the free trial first and tell Rakesh how it goes.',links:[L.ig]},
+  {id:'files',q:'What plans can it read?',k:['dwg','dxf','autocad','import','scale','layer','pdf','revit','archicad','file type','format','jpg','image','scan','sketch plan','hand drawn','cad'],
+   a:'It reads DWG or DXF plans imported into SketchUp, with walls drawn as parallel lines. It also reads columns, door blocks, window lines and stairs. If a plan comes in at the wrong size, the Fix scale button corrects it. PDFs and pictures are not read.',links:[L.tut]},
+  {id:'features',q:'What can PlanRise do?',k:['what can it','what does it do','what is planrise','what is it','what do you do','feature','capabilit','overview','tell me about','how does it work','how it work','purpose','explain'],
+   a:'It builds walls from your plan with doors and windows cut in, then lets you edit any wall or opening with a click. It also reads columns, beams, slabs with cut-outs, stairs and railings, handles several floors, and makes door and window schedules with DXF export.',links:[L.tut]},
+  {id:'openings',q:'How are doors and windows made?',k:['door','window','opening','swing','sill'],
+   a:'Doors and windows are found from the gaps and swings in your plan and typed D1, W1 and so on. You can change a wall or opening with a click, or select many and change them together.',links:[L.tut]},
+  {id:'structure',q:'Does it do columns, beams and stairs?',k:['column','beam','slab','stair','railing','structur','engineer','rcc','cut-out','cutout','load'],
+   a:'Yes. Columns, beams and slabs are read from the plan at their drawn size, with cut-outs, and stairs and railings are worked out from your floor height. These sizes are guideline defaults to speed up modelling. They are not a structural design; your engineer decides the real sizes.',links:[L.tut]},
+  {id:'floors',q:'Does it handle several floors?',k:['floor','storey','story','level','multi','schedul','export','boq','quantit','count','takeoff'],
+   a:'Yes. Stack the plans for several floors and line them up by their columns. The door and window schedule and the DXF export currently cover up to five levels.',links:[L.tut]},
+  {id:'updates',q:'How do updates work?',k:['update','upgrade','new version','latest','auto'],
+   a:'PlanRise tells you in its panel when a new version is out, and the Download section of this page has it. Install it the same way as the first time. Your first year of updates is included. After that you can keep the version you have, or renew updates for Rs 600 or $35 a year.',links:[L.upd]},
+  {id:'refund',q:'Can I get a refund?',k:['refund','money back','guarantee','return','cancel'],
+   a:'Refunds are given only if PlanRise will not run on your computer. That is why the 7-day free trial comes first: try it on your own plans before you pay.',links:[]},
+  {id:'support',q:'Something is not working. Who do I ask?',k:['bug','problem','issue','error','not working','broken','crash','help','technical support','customer support','support team','get support','contact','email','instagram','reach','talk to','whatsapp','phone','feedback','suggest'],
+   a:'Use the report form in the Support section of this page. In SketchUp, Extensions > PlanRise > Updates & support opens it with your versions filled in. You can also email '+EMAIL+' or message @_wandering_architect on Instagram.',links:[L.sup,L.mail,L.ig]},
+  {id:'student',q:'Is there a student price?',k:['student','student discount','college','university','school','id card','campus'],
+   a:'Students pay half price: Rs 500 in Nepal, or 50% off elsewhere. Send a photo of your college ID with your request.',links:[L.buy]},
+  {id:'who',q:'Who made PlanRise?',k:['who made','who are you','who is rakesh','who built','who created','author','developer','creator','rakesh','wandering','company','kathmandu','nepal made'],
+   a:'PlanRise is made by Rakesh Bahardar, an architect in Kathmandu, under his Wandering Architect brand. He builds it to remove the slow, repetitive part of going from a CAD plan to a SketchUp model.',links:[L.ig]},
+  {id:'models',q:'Can I use my own 3D models?',k:['3d warehouse','warehouse','own model','my model','my own','component','furniture','custom door','custom window','external model','import model'],
+   a:'Yes. You can use your own model, for example a door from the 3D Warehouse, and PlanRise fits it into the opening.',links:[]},
+  {id:'units',q:'Does it use metric or feet and inches?',k:['unit','metric','feet','inch','imperial','nbc','building code','millimet','meter','metre'],
+   a:'Both. Choose metric or feet-and-inches, and Nepal or international settings. Starting sizes follow NBC 205:2024; you should still check them against your project.',links:[]},
+  {id:'safe',q:'Is it safe to install?',k:['safe','virus','trust','secure','signed','malware','legit','scam','genuine'],
+   a:'PlanRise is a SketchUp extension signed through Trimble, the makers of SketchUp, and its updates are signed and encrypted too, so SketchUp can check them before they are installed.',links:[]},
+  {id:'ai',q:'Are you a real person?',k:['are you ai','are you a bot','are you real','are you human','chatgpt','claude','a robot','are you a person','is this ai'],
+   a:'I am the Wandering Architect mascot, a small helper that answers from a built-in FAQ. I am not live AI and not Rakesh typing. For anything I cannot answer, I will pass your question on to him.',links:[]},
+  {id:'hello',q:'',k:['hello$','hi$','hey$','hii$','namaste','good morning','good evening','good afternoon'],
+   a:'Hello! Ask me anything about PlanRise, or tap one of the questions below.',links:[]},
+  {id:'thanks',q:'',k:['thank','thanks','great','nice','cool','awesome','ok$','okay$','perfect'],
+   a:'You are welcome! Ask me anything else about PlanRise whenever you like.',links:[]}
+  ];
+  var CHIPS=['price','trial','buy','compat','files','lifetime','features','machine'];
+  function norm(s){return ' '+String(s).toLowerCase().replace(/[^a-z0-9$\-\s]/g,' ').replace(/\s+/g,' ').trim()+' '}
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+  function hit(t,kw){var exact=/\$$/.test(kw);kw=exact?kw.slice(0,-1):kw;return new RegExp('(^|[^a-z0-9])'+esc(kw)+(exact?'([^a-z0-9]|$)':''),'').test(t)}
+  function score(t,e){var s=0;e.k.forEach(function(kw){if(hit(t,kw)){var w=kw.replace(/\$$/,'');s+=(w.indexOf(' ')>=0||w.length>=7)?3:2}});return s}
+  function answer(q){var t=norm(q),best=null,bs=0;
+    KB.forEach(function(e){var s=score(t,e);if(s>bs){bs=s;best=e}});
+    return bs>=2?best:null}
+  return {KB:KB,CHIPS:CHIPS,answer:answer,reg:reg,EMAIL:EMAIL,IG:IG,text:function(e){return typeof e.a==='function'?e.a():e.a}};
+})();
+
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var btn=$('mcBtn'),panel=$('mcPanel'),log=$('mcLog'),chips=$('mcChips'),form=$('mcForm'),inp=$('mcIn'),nudge=$('mcNudge'),asked={},lastQ='',lastSent=0,opened=false;
+  if(!btn)return;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+  function scroll(){log.scrollTop=log.scrollHeight}
+  function bot(text,links){var b=el('div','mc-m bot'),p=el('p','',text);b.appendChild(p);
+    if(links&&links.length){var r=el('div','mc-links');links.forEach(function(l){
+      if(l.mail){var c=el('button','mc-l',l.t);c.type='button';c.onclick=function(){copyMail(c)};r.appendChild(c)}
+      else{var a=el('a','mc-l',l.t);a.href=l.h;if(l.ext){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',function(){if(window.innerWidth<700)close()});r.appendChild(a)}});b.appendChild(r)}
+    log.appendChild(b);scroll();return b}
+  function me(text){log.appendChild(el('div','mc-m me',text));scroll()}
+  function typing(){var b=el('div','mc-m bot'),d=el('p','mc-dots');d.innerHTML='<i></i><i></i><i></i>';b.appendChild(d);log.appendChild(b);scroll();return b}
+  function showChips(){chips.innerHTML='';
+    var ids=MASCOT.CHIPS.filter(function(id){return !asked[id]}).slice(0,4);
+    ids.forEach(function(id){var e=MASCOT.KB.filter(function(x){return x.id===id})[0];
+      var c=el('button','mc-c',e.q);c.type='button';c.onclick=function(){ask(e.q)};chips.appendChild(c)})}
+  function unknown(q){
+    var b=bot('I am not sure about that one. Leave your email and I will pass your question to Rakesh, who replies personally.');
+    var f=el('form','mc-q');f.noValidate=true;
+    var i=el('input');i.type='email';i.placeholder='Your email';i.setAttribute('aria-label','Your email');i.autocomplete='email';i.maxLength=200;
+    var h=el('input','hp');h.name='website';h.tabIndex=-1;h.autocomplete='off';
+    var s=el('button','mc-send','Send to Rakesh');s.type='submit';
+    var st=el('p','mc-st');st.setAttribute('role','status');
+    f.appendChild(i);f.appendChild(h);f.appendChild(s);f.appendChild(st);b.appendChild(f);
+    f.addEventListener('submit',async function(ev){ev.preventDefault();
+      if(h.value)return;
+      var em=i.value.trim();i.classList.remove('bad');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){i.classList.add('bad');st.textContent='Please enter a valid email.';st.className='mc-st err';return}
+      if(Date.now()-lastSent<30000){st.textContent='Please wait a moment before sending another.';st.className='mc-st err';return}
+      s.disabled=true;s.textContent='Sending\u2026';st.textContent='';
+      try{await sendRecord({kind:'question',name:'Chat visitor',email:em,message:q.slice(0,500)});lastSent=Date.now();
+        f.remove();bot('Thank you. Rakesh has your question and will reply to '+em+'.')}
+      catch(e){s.disabled=false;s.textContent='Send to Rakesh';st.className='mc-st err';st.textContent='Could not send from here. Please email '+MASCOT.EMAIL+' instead.';
+        try{navigator.clipboard.writeText('PlanRise question: '+q)}catch(x){}}});
+    scroll();setTimeout(function(){try{i.focus()}catch(e){}},50)}
+  function ask(q){q=String(q||'').trim().slice(0,200);if(!q)return;me(q);lastQ=q;
+    var t=typing(),e=MASCOT.answer(q);
+    setTimeout(function(){t.remove();
+      if(e){asked[e.id]=1;bot(MASCOT.text(e),e.links)}else unknown(q);
+      showChips()},e?380:520)}
+  function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');nudge.hidden=true;try{sessionStorage.setItem('mc_seen','1')}catch(e){}
+    if(!opened){opened=true;bot('Hi! I am the Wandering Architect mascot. I can answer common questions about PlanRise. Tap one below or type your own. Anything I cannot answer goes to Rakesh.');showChips()}
+    setTimeout(function(){try{inp.focus()}catch(e){}},50)}
+  function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');try{btn.focus()}catch(e){}}
+  btn.addEventListener('click',function(){panel.hidden?open():close()});
+  $('mcClose').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)close()});
+  form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value;inp.value='';ask(v)});
+  var seen=false;try{seen=sessionStorage.getItem('mc_seen')==='1'}catch(e){}
+  if(!seen){setTimeout(function(){if(panel.hidden){nudge.hidden=false;setTimeout(function(){nudge.hidden=true},9000)}},5000)}
+  nudge.addEventListener('click',open);
+  window.__mc={ask:ask,open:open,close:close};
+})();
+
+setGuides({topics:TOPICS,start:'start'});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>

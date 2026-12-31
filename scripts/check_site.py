@@ -27,7 +27,12 @@ if dupes: errors.append(f"duplicate ids: {sorted(dupes)}")
 refs = set(p.refs) | set(re.findall(r"['\"`](img/[\w.-]+\.(?:jpe?g|png|webp)|js/[\w.-]+\.js)['\"`]", html))
 # names built with the I('name') helper in the page script
 refs |= {f"img/{n}.jpg" for n in re.findall(r"['\"]((?:exp|apt|lux|tharu|lwang|cafe|school|res|pati|misc|th|mus)-[\w-]+)['\"]", html)}
-missing = sorted(r for r in refs if not (ROOT / r).is_file())
+def exists(r):
+    r = r.split("#")[0].split("?")[0]
+    if not r: return True
+    f = ROOT / r
+    return (f / "index.html").is_file() if r.endswith("/") else f.is_file()
+missing = sorted(r for r in refs if not exists(r))
 if missing: errors.append("missing files: " + ", ".join(missing))
 big = [f"{f.relative_to(ROOT)} ({f.stat().st_size//1024} KB)" for f in ROOT.rglob("*") if f.is_file() and f.stat().st_size > 5_000_000]
 if big: errors.append("files over 5 MB: " + ", ".join(big))
