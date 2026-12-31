@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>PlanRise usage (owner)</title>
+<style>body{font:15px system-ui,sans-serif;margin:0;background:#f6f4ef;color:#222}main{max-width:980px;margin:0 auto;padding:24px 16px}h1{font-size:22px;margin:0 0 4px}.muted{color:#777;font-size:13px}
+.cards{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.c{background:#fff;border-radius:10px;padding:12px 16px;min-width:130px;box-shadow:0 1px 3px #0001}.c b{display:block;font-size:26px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13px}th,td{padding:7px 9px;text-align:left;border-bottom:1px solid #eee}th{background:#faf8f3}
+input,button{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #ccc}button{background:#c4622d;color:#fff;border:0;cursor:pointer}h2{font-size:16px;margin:20px 0 6px}.err{color:#b00020}</style></head><body><main>
+<h1>PlanRise usage</h1><div class="muted">Anonymous count of computers that allowed it. Private: needs your owner key.</div>
+<div id="gate" style="margin:16px 0"><input id="tok" type="password" placeholder="Owner key" size="34"> <button id="go">Show</button> <span id="err" class="err"></span></div>
+<div id="out" style="display:none">
+<div class="cards"><div class="c"><b id="n">0</b>computers seen</div><div class="c"><b id="act">0</b>active last 7 days</div><div class="c"><b id="lic">0</b>licensed</div><div class="c"><b id="tri">0</b>on trial</div></div>
+<h2>Versions in use</h2><div id="ver" class="muted"></div>
+<h2>Computers</h2><table><thead><tr><th>ID</th><th>State</th><th>PlanRise</th><th>SketchUp</th><th>System</th><th>First seen</th><th>Last seen</th><th>Days</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="muted">Only people who tapped Allow are counted, so the real number of users is higher. To match a licensed row to a customer, use "Computer ID" in the Licence Key Maker.</p></div>
+<script>
+var URL_='https://rlghnramnokuxildvhtz.supabase.co/rest/v1/rpc/planrise_usage',KEY='sb_publishable_A4ve0i4ISArqtEXTN-12fg_sfTe2VDK';
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function d(x){return x?String(x).slice(0,10):''}
+async function load(t){var r=await fetch(URL_,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:t})});
+ if(!r.ok)throw new Error('Wrong key');var a=await r.json();
+ var now=Date.now(),act=0,lic=0,tri=0,vs={};
+ a.forEach(function(x){if(now-new Date(x.last_seen)<7*864e5)act++;if(x.st==='licensed')lic++;if(x.st==='trial')tri++;vs[x.v]=(vs[x.v]||0)+1});
+ n.textContent=a.length;document.getElementById('act').textContent=act;document.getElementById('lic').textContent=lic;document.getElementById('tri').textContent=tri;
+ ver.textContent=Object.keys(vs).sort().map(function(k){return k+': '+vs[k]}).join('  ·  ')||'none yet';
+ rows.innerHTML=a.map(function(x){return '<tr><td>'+e(x.dev)+'</td><td>'+e(x.st)+'</td><td>'+e(x.v)+'</td><td>'+e(x.su)+'</td><td>'+e(x.os)+'</td><td>'+d(x.first_seen)+'</td><td>'+d(x.last_seen)+'</td><td>'+x.pings+'</td></tr>'}).join('')||'<tr><td colspan="8">Nobody yet</td></tr>';
+ gate.style.display='none';out.style.display='block'}
+go.onclick=function(){err.textContent='';load(tok.value.trim()).then(function(){try{sessionStorage.setItem('prk',tok.value.trim())}catch(_){}}).catch(function(x){err.textContent=x.message})};
+tok.onkeydown=function(ev){if(ev.key==='Enter')go.onclick()};
+try{var s=sessionStorage.getItem('prk');if(s){tok.value=s;go.onclick()}}catch(_){}
+</script></main></body></html>
