@@ -497,9 +497,9 @@ function copyMail(b){var m='rakeshbahardar1@gmail.com',done=function(){var o=b.t
 // ---- release info and prefill from PlanRise ----
 // RELEASE: the newest version offered on this page. latest.json (read by the plugin) carries the same version.
 var RELEASE={version:'0.9.11',date:'2027-01-02',file:'PlanRise_0.9.11.rbz',notes:[
-  'Use selected model is back: pick a door or window from 3D Warehouse, press once, and every opening of that type uses it. Windows gain or lose whole panes when you resize, and your model is kept.',
-  'Railings are back on the Stairs and slabs tabs. Schedule and + Gap stay tucked away for now.',
-  'A colour painted on a whole model now survives, and a resize no longer switches your model back to the built-in style.']};
+  'Beams now run from column to column only. Partition walls with no column pair get none.',
+  'Cut voids from plan finds stair-well boxes down to 450 mm wide and says what it found when it cannot cut.',
+  'Fixed: columns outside every floor plan no longer stretch the ground-floor slab into a giant strip.']};
 (function(){
   var q={};try{(location.search||'').replace(/^\?/,'').split('&').forEach(function(p){var i=p.indexOf('=');if(i>0)q[p.slice(0,i)]=decodeURIComponent(p.slice(i+1).replace(/\+/g,' '))})}catch(e){}
   var v=/^\d{1,3}(\.\d{1,3}){1,3}$/.test(q.v||'')?q.v:'',su=/^[\w .()\-]{1,40}$/.test(q.su||'')?q.su:'',os=/^(Windows|Mac)$/.test(q.os||'')?q.os:'',code=/^[A-Za-z0-9\-]{4,40}$/.test(q.code||'')?q.code:'';
